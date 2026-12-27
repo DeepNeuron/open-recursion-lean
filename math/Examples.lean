@@ -84,3 +84,27 @@ example : 1 < |loopValue 1 1 1 1 1| := by norm_num [loopValue]
 #print axioms six_bit_bound
 #print axioms cycle_bound
 end SignedChecks
+
+namespace NetworkChecks
+open OpenRecursion.Math.SharedTriangles
+
+-- Arbitrary signed products on the three faces of a pentagon fan.
+example (a b c d : Bool) (r s t : Polarity) :
+    let f : Blend := ⟨fan a b c d, r, s, t, 2/10, 3/10, 5/10,
+      by norm_num, by norm_num, by norm_num⟩
+    0 < variance f.value →
+    16/9 < 4*f.peak / (variance f.value)^2 := by
+  intro f hv
+  have box := (f.bounded_iff (fan_ready a b c d)).mpr (by norm_num [f])
+  exact f.strict (fan_ready a b c d) box hv
+    (.inl ⟨by norm_num [f], by norm_num [f],
+      by simp [f, fan, edge, ends]; decide⟩)
+
+#print axioms book_ready
+#print axioms fan_ready
+#print axioms tet_ready
+#print axioms Blend.budget
+#print axioms Blend.bounded_iff
+#print axioms Blend.floor
+#print axioms Blend.strict
+end NetworkChecks

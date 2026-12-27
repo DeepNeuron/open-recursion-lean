@@ -400,6 +400,14 @@
     {
       "path": "math/OpenRecursionMath/Interference.lean",
       "packaged_sha256": "d7b616eba929bae63089294439728403c486e40812f867fa7633aa86f5080237"
+    },
+    {
+      "path": "math/OpenRecursionMath/SharedTriangles.lean",
+      "packaged_sha256": "8da49b3c100ca437f4ad48278412b78f4eda172c51fb98a4b704fa77e94229f2"
+    },
+    {
+      "path": "math/OpenRecursionMath/TriangleNetwork.lean",
+      "packaged_sha256": "51711bc37ba73e483c08c3f58ba6db6f087f2105fb9c237ae2dcf5b932a2e77c"
     }
   ]
 }
