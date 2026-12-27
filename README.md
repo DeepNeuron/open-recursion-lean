@@ -42,7 +42,7 @@ dependencies out of the default build.
 | --- | --- |
 | `OpenRecursion` | 19 modules covering accountability, resources, representation, allocation and evidence |
 | `Certificates` | Six computationally intensive finite experiments from PARALLAX-022 through 027 |
-| `OpenRecursionMath` | 17 Mathlib modules including Boolean influence and exclusive interactions, in the [math package](math) |
+| `OpenRecursionMath` | 18 Mathlib modules including Boolean influence and signed interactions, in the [math package](math) |
 
 For the Mathlib package use a separate dependency entry in your Lake project.
 
@@ -121,6 +121,18 @@ a wider class of weighted routes whose site requests conflict pairwise.
 
 The [proof and independent audit](research/triangle-hierarchy) explain the
 single-use assumption and test a family that deliberately violates it.
+
+## Can cancellation lower the score?
+
+[Interference](math/OpenRecursionMath/Interference.lean) proves that any
+bounded real quadratic using only cross-pair edges on three sign pairs
+has ρ ≥ 16/9 when its variance is positive. A four-cycle allows genuine
+cancellation, yet its score is at least 2. The latter bound holds for
+any bipartite quadratic with four signs on one side, allowing zero weights.
+
+The [proof guide and independent searches](research/controlled-interference)
+cover half-weight channel products and equal-magnitude signed graphs.
+The general real-weight problem remains open in this analysis.
 
 ## Check a checkout
 
