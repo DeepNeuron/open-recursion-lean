@@ -3,9 +3,9 @@
 Can many signed face interactions lower the score below 16/9? In the
 oriented model below, all real tetrahedral amplitudes obey this bound.
 The equal-magnitude octahedron attains equality, but the winning polynomial
-separates into two disjoint triangles. Our larger meshes have rigorous
-equal-magnitude obstructions. The unequal-weight searches on these meshes
-remain exploratory.
+separates into two disjoint triangles. The 12-site meshes cannot beat 16/9
+when every magnitude is at least 7/8 of the largest. The more strongly
+distorted cases remain exploratory.
 
 ## Model and results
 
@@ -136,6 +136,34 @@ mean, and every attainable sum has the parity of the cut size.
 This proof uses equal magnitudes. The integer parity step generally
 disappears for unequal amplitudes. The cuts and expectations are replayed
 in [controls.txt](controls.txt). This argument is separate from Lean.
+
+## Stability under unequal amplitudes
+
+On the icosahedron and either torus mesh, **a strict improvement requires
+some magnitude below 7/8 of the maximum**. This includes arbitrary signs.
+Normalize the largest magnitude to one. Find the unit-sign witness above
+on the same support with the same signs, and keep that physical input.
+Write C for its number of active arcs and h for their signed sum. Of the
+C terms, (C+h)/2 are positive. Each positive term can lose at most 1/8.
+A negative term can only become less negative. Therefore
+
+    R ≥ h − (C+h)/16 = (15h−C)/16.
+
+The icosahedron has C = 19, h ≥ 11, so R ≥ 73/8. Both torus cuts have
+C = 22, h ≥ 12, so R ≥ 79/8. Each squared weight contributes to two
+loads. Averaging over twelve sites gives D ≥ S/6. Using S ≤ 60 or S ≤ 72
+in ρ ≥ 4R²/(3S) yields the following strict gaps.
+
+| Mesh | Guaranteed score in the band |
+| --- | ---: |
+| Icosahedron | 5329/2880 ≈ 1.85035 |
+| Torus, with or without the diagonal flip | 6241/3456 ≈ 1.80584 |
+
+Lean proves the perturbation inequality in `robust_cut` and the strict
+scalar comparison in `twelve_site_gap`. The cut counts, the existence of
+the unit-sign witness by averaging and parity, and the reduction to
+the scalar hypotheses are the written parts of this argument. The
+7/8 condition is sufficient and has not been optimized.
 
 ## Topology and defects
 

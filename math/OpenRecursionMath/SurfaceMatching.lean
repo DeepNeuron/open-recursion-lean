@@ -313,5 +313,37 @@ theorem symmetric_split (w : ι → ι → ℝ) (sym : ∀ i j, w i j = w j i)
   rw [cross]
   ring
 
+
+omit [DecidableEq ι] in
+/-- On a fixed cut, keep the signs and perturb all magnitudes inside
+[7/8,1]. A unit-sign witness can lose at most 1/8 per positive term. -/
+theorem robust_cut (s a : ι → ℝ) (unit : ∀ i, s i = 1 ∨ s i = -1)
+    (band : ∀ i, 7/8 ≤ a i ∧ a i ≤ 1) :
+    (15 * (∑ i, s i) - Fintype.card ι) / 16 ≤ ∑ i, s i * a i := by
+  have t (i : ι) : 15 * s i - 1 ≤ 16 * (s i * a i) := by
+    rcases unit i with e | e <;> rw [e] <;> linarith [band i]
+  have u := sum_le_sum (s := univ) (fun i _ => t i)
+  rw [sum_sub_distrib, ← mul_sum, ← mul_sum, sum_const, card_univ, nsmul_eq_mul] at u
+  linarith
+
+/-- Scalar step for the three 12-site meshes. The written cut certificate
+provides a signed sum h on C active arcs. The radius after perturbation
+satisfies the lower bound from robust_cut. -/
+theorem twelve_site_gap (S D R h C : ℝ) (pos : 0 < S) (loadBound : S ≤ 6*D)
+    (witness : (15*h-C)/16 ≤ R)
+    (cases : (S ≤ 60 ∧ 11 ≤ h ∧ C = 19) ∨ (S ≤ 72 ∧ 12 ≤ h ∧ C = 22)) :
+    16/9 < 8*D*R^2/S^2 := by
+  apply (lt_div_iff₀ (pow_pos pos 2)).mpr
+  have dn : 0 < D := by linarith
+  rcases cases with ⟨cap,hr,eq⟩ | ⟨cap,hr,eq⟩
+  · have t := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 73/8)
+      (by linarith : 73/8 ≤ R) 2
+    linarith only [pos,loadBound,mul_le_mul_of_nonneg_left t dn.le,
+      mul_le_mul_of_nonneg_left cap pos.le]
+  · have t := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 79/8)
+      (by linarith : 79/8 ≤ R) 2
+    linarith only [pos,loadBound,mul_le_mul_of_nonneg_left t dn.le,
+      mul_le_mul_of_nonneg_left cap pos.le]
+
 end
 end OpenRecursion.Math.SurfaceMatching

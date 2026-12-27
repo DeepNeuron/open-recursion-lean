@@ -124,4 +124,6 @@ example (w : V → V → ℝ) (box : Box w) (diag : ∀ i, w i i = 0)
 #print axioms fractional
 #print axioms tetra_cut
 #print axioms symmetric_split
+#print axioms robust_cut
+#print axioms twelve_site_gap
 end SurfaceChecks
