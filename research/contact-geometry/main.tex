@@ -1,0 +1,556 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\rank}{rank}
+\setlength{\emergencystretch}{2em}
+\title{Contact sets and local minima of maximum influence on the Boolean cube}
+\author{Deep Prasad}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For real polynomials on the Boolean cube with degree at most $d$ and
+absolute value at most one, we study local minima of the maximum
+squared influence divided by the square of the variance. We construct a matrix whose rows compare values at
+points of saturation and first variations at coordinates of maximum
+influence. Its nullity satisfies a strict upper bound in terms of the
+incidence counts of its Fourier columns. In particular, if a local
+minimizer in $n$ variables is homogeneous of degree $d$, its number of
+points of saturation exceeds $\binom nd-2n+2$. A family of disjoint parity
+averages satisfies the full first-order optimality condition but admits
+explicit improving perturbations. On eight bits one such perturbation
+preserves all saturated values and first improves the ratio at order four.
+We also classify the local minima among normalized four-variable
+homogeneous quadratics with ternary coefficients before normalization.
+Precisely the Boolean-valued candidates are local minima, even against
+arbitrary bounded quadratic perturbations.
+\end{abstract}
+
+\section{The question}
+
+On $Q_n=\{-1,1\}^n$ with uniform measure, consider
+\[
+ f=\frac{x_1x_2+x_3x_4}{2},\qquad
+ f_t=f+\frac{t}{2}(x_1x_4-x_2x_3).
+\]
+For $|t|\le 1$ these polynomials are bounded by one and agree wherever
+$|f|=1$. Every coordinate has the same influence at every $t$.
+Yet the ratio of maximum influence to squared variance falls by a
+factor of two between $t=0$ and $t=1$. The endpoint is the familiar
+signed four-cycle in Filmus's classification \cite{Fil}. What makes
+the path useful here is that $f$ passes the simultaneous first-order
+test for every quadratic perturbation. We ask what further restrictions
+local optimality imposes on the points at which the bound is attained.
+
+Let $1\le d\le n$ and let $\cP_d$ denote the real multilinear
+polynomials of degree at most $d$ on $Q_n$. Write $x^{(i)}$ for $x$
+with its $i$th sign reversed. For $f\in\cP_d$ put
+\[
+ D_i f(x)=\frac{f(x)-f(x^{(i)})}{2},\qquad
+ I_i(f)=\E[(D_i f)^2],\qquad M(f)=\max_i I_i(f).
+\]
+We abbreviate $V=\Var f$ and $M=M(f)$. Our feasible functions satisfy
+$\|f\|_\infty\le 1$ and $V>0$. We minimize
+\[
+ \rho(f)=\frac{d^2 M}{V^2}
+\]
+with the degree cap fixed. Locality refers to the relative topology
+of this feasible set in $\cP_d$.
+
+Aaronson and Ambainis \cite[Conjecture 1.7]{AA} asked for a polynomial
+influence lower bound. Turturean \cite{Tur} proved such a bound.
+Song and Yue \cite[Theorem 1.1]{SY} proved
+$M\ge c V^{5/2}/d^5$ and conjectured the order $V^2/d^2$.
+A uniform positive lower bound for $\rho$ would give the lower-bound
+direction of the latter conjecture. Our results constrain minimizers
+in each fixed dimension. They do not give that uniform bound.
+
+For $S\subseteq[n]$ let $\chi_S(x)=\prod_{j\in S}x_j$ and
+$\widehat f(S)=\E[f\chi_S]$. Orthogonality gives
+\[
+ V=\sum_{S\ne\varnothing}\widehat f(S)^2,\qquad
+ I_i(f)=\sum_{S\ni i}\widehat f(S)^2,\qquad
+ \sum_i I_i(f)=\sum_S |S|\widehat f(S)^2\ge V.
+\]
+Thus $\rho\ge d^2/(nV)$. Compactness of the closed unit ball and
+divergence of this lower bound as $V\to0$ imply that a global minimum
+exists for fixed $n,d$. Every local minimizer has norm one, since
+scaling up by a factor $s>1$ divides $\rho$ by $s^2$.
+
+\section{A rank bound from contacts and active coordinates}
+
+Define the contact set $C=\{x:|f(x)|=1\}$ and the active set
+$A=\{i:I_i(f)=M\}$. For a norm-one feasible $f$, choose $x_0\in C$
+and $i_0\in A$. Take any nonempty family $\F$ of distinct nonempty
+subsets of $[n]$ of size at most $d$. The matrix $R_{\F}$ has columns
+indexed by $S\in\F$ and two groups of rows given by
+\begin{align*}
+ &\big(\chi_S(x)-\chi_S(x_0)\big)_{S\in\F}
+   && (x\in C\setminus\{x_0\}),\\
+ &\big((\mathbf 1_{i\in S}-\mathbf 1_{i_0\in S})\widehat f(S)\big)_{S\in\F}
+   && (i\in A\setminus\{i_0\}).
+\end{align*}
+Its kernel is independent of the two reference choices. Let
+\[
+ k=|\F|-\rank R_{\F},\qquad
+ \Delta_A=\max_{i\in A}|\{S\in\F:i\in S\}|.
+\]
+
+\begin{theorem}\label{thm:rank}
+At a local minimum, if $k>0$, then
+\[
+                 2Mk<V\Delta_A .
+\]
+In particular, when $\Delta_A=0$ the matrix has full column rank.
+\end{theorem}
+
+The differences in the first group allow the perturbation to be
+recentered by a constant. Those in the second allow the active
+influences to have a common, possibly nonzero, derivative. The strict
+inequality will follow from an exact comparison along a line.
+
+\begin{lemma}\label{lem:line}
+Suppose $f$ is a local minimizer. Let $0\ne h\in\cP_d$ vanish on $C$,
+and suppose $B_i=\E[D_i f\,D_i h]$ has one common value $B$ on $A$.
+Put $W=\Var h$, $c=\Cov(f,h)$ and $U=\max_{i\in A}I_i(h)$. Then
+\[
+ B=\frac{2Mc}{V},\qquad
+ V^2 U>2MVW+4Mc^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+We have $W>0$ because $C$ is nonempty. Both signs of a sufficiently
+small $t$ give a feasible $f+th$, by finite slack off $C$.
+Every inactive coordinate remains below the active maximum by
+continuity and the finite strict gaps at zero. Consequently
+\[
+ V_t=V+2ct+Wt^2,\qquad M_t=M+2Bt+Ut^2.
+\]
+Local minimality requires $P(t)=M V_t^2-V^2 M_t\le0$ near zero. Now
+\begin{align*}
+ P(t)&=(4MVc-2V^2B)t\\
+     &\quad +(2MVW+4Mc^2-V^2U)t^2+4McWt^3+MW^2t^4 .
+\end{align*}
+The linear coefficient must vanish since either sign is feasible.
+For the second claim add the comparisons at opposite steps. For
+all sufficiently small nonzero $t$,
+\[
+ 0\ge\frac{P(t)+P(-t)}{2t^2}
+    =2MVW+4Mc^2-V^2U+MW^2t^2 .
+\]
+The last term is strictly positive, proving the strict inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank}]
+Take a vertex $a$ of $\ker R_{\F}\cap[-1,1]^{\F}$.
+At least $k$ coordinates of $a$ have absolute value one. Otherwise a
+nonzero vector of the kernel could be chosen to vanish on all those
+coordinates. Small displacements along it in either direction would
+contradict extremality.
+Set
+\[
+ h(x)=\sum_{S\in\F}a_S\big(\chi_S(x)-\chi_S(x_0)\big).
+\]
+The first group of rows makes $h$ vanish on $C$. The second makes
+$B_i=\sum_{S\in\F,\,i\in S}a_S\widehat f(S)$ independent of $i\in A$. Orthogonality gives $W=\sum_S a_S^2\ge k>0$
+and $U\le\Delta_A$. Lemma~\ref{lem:line} gives
+$2Mk\le2MW<VU\le V\Delta_A$.
+\end{proof}
+
+When $|\F|>0$ but $k=0$, the strict inequality is automatic if
+$\Delta_A>0$ and must be omitted if $\Delta_A=0$. For example, take
+$f=x_1$ in degree one and $\F=\{\{2\}\}$ on two signs. All points
+are contacts and both quantities vanish. This is a genuine minimizer,
+since for any bounded affine function the sum of absolute linear
+coefficients is at most one, so $V\le\sqrt M$.
+
+The argument also gives a way to reject a proposed minimizer. If
+$k>0$ and $2Mk\ge V\Delta_A$, construct $h$ as in the proof.
+A nonzero linear coefficient of $P$ determines an improving sign.
+If it vanishes, the quadratic coefficient is nonnegative, and the
+sign can be chosen to make the cubic term nonnegative. Either way a
+sufficiently short step improves the ratio.
+
+It is essential to compare the active derivatives. In degree one the
+function $(x_1+x_2)/2$ is also a global minimizer by the preceding
+affine bound. Its two contacts have the same value of $x_1-x_2$,
+namely zero, but the two cross terms in this direction are $1/2$
+and $-1/2$. Keeping only the contact rows for the two singleton
+columns would give $k=1$ and $2Mk=V\Delta_A$, falsely rejecting it.
+
+\section{How many contacts are necessary?}
+
+First, let $J=[n]\setminus A$. The projection of $C$ onto $J$
+determines every polynomial in the variables of $J$ of degree at most
+$d$. Indeed, a polynomial vanishing on that projection has zero
+nonconstant coefficients by Theorem~\ref{thm:rank} applied to all
+nonempty allowed subsets of $J$. Its constant term then vanishes as
+well. The case $J=\varnothing$ is immediate. Hence
+\[
+ |\{x|_J:x\in C\}|\ \ge\
+ \sum_{j=0}^{\min(d,|J|)}\binom{|J|}{j}.
+\]
+In particular every assignment on any $d$ or fewer inactive bits occurs
+at a contact, by applying injectivity to its indicator polynomial.
+
+The next consequence applies even when all coordinates are active.
+By homogeneous of degree $d$ we mean that the Walsh expansion is
+supported entirely on level $d$.
+
+\begin{corollary}\label{cor:hom}
+Suppose a local minimizer in $\cP_d$ is homogeneous of degree $d$.
+Let $L$ be a nonempty subset of $\{1,\dots,d\}$ whose members have
+one parity. Write $e=1$ for even parity and $e=0$ for odd parity.
+Then
+\[
+ |C|>
+ \sum_{j\in L}\left(2-\frac{j}{d}\right)\binom nj
+ +2e-2(|A|-1)\mathbf 1_{d\in L}.
+\]
+In particular $|C|>\binom nd-2n+2$. For $d\ge2$, taking
+$L=\{d-1\}$ gives $|C|>(1+1/d)\binom n{d-1}$.
+\end{corollary}
+
+\begin{proof}
+Take all columns whose sizes belong to $L$. Then
+$N=|\F|=\sum_{j\in L}\binom nj$ and
+$\Delta_A=\sum_{j\in L}(j/n)\binom nj>0$.
+Homogeneity gives $nM\ge dV$. Thus Theorem~\ref{thm:rank} yields
+\[
+ k<\frac{V\Delta_A}{2M}
+ \le \frac{1}{2d}\sum_{j\in L}j\binom nj,
+\]
+also when $k=0$. The contacts form $|C|/2$ antipodal pairs.
+At even levels the evaluation vectors agree within each pair, so
+their differences span a space of dimension at most $|C|/2-1$.
+At odd levels the two vectors are negatives, and the dimension is
+at most $|C|/2$. The second group of rows vanishes unless $d\in L$.
+Therefore
+\[
+ N-k\le |C|/2-e+(|A|-1)\mathbf 1_{d\in L}.
+\]
+Combining the two estimates proves the claim.
+\end{proof}
+
+The ambient space matters. In particular, the lower-level tests can
+leave the homogeneous subspace. The corollary concerns a homogeneous
+point that minimizes locally among all polynomials of degree at most $d$.
+
+\section{What first-order information misses}
+
+Here is a first-order condition on the entire polynomial space.
+It will distinguish a failure of local minimality from a failure
+to balance the first variations.
+
+\begin{proposition}\label{prop:first}
+At a local minimum there exist probabilities $p$ on $A$ and $\nu$ on
+$C$ such that, simultaneously for every $h\in\cP_d$,
+\begin{equation}\label{eq:first}
+ \frac{2\Cov(f,h)}{V}
+ -\frac{1}{M}\sum_{i\in A}p_i\E[D_i f\,D_i h]
+ =\sum_{x\in C}\nu_x f(x)h(x).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+On the finite-dimensional dual space consider the convex hulls of
+the two families of functionals
+\[
+ L_i(h)=\frac{2\Cov(f,h)}V-\frac{\E[D_i f\,D_i h]}M,\qquad
+ E_x(h)=f(x)h(x)
+\]
+for $i\in A$ and $x\in C$, respectively.
+If disjoint, the compact convex hulls can be strictly separated,
+giving $h$ with $\min_i L_i(h)>\max_x E_x(h)$. Since all the
+functionals take value one at $f$, subtracting a suitable multiple
+of $f$ from $h$ gives a direction $g$ with
+$\min_i L_i(g)>0>\max_x E_x(g)$.
+The contact inequalities make $f+tg$ feasible for small positive $t$.
+The right derivative of $\log V_t-\tfrac12\log M_t$ at zero is
+$\min_{i\in A}L_i(g)$, since the right derivative of a finite maximum
+is the largest active derivative. This contradicts local minimality
+of $\rho$. A point in the intersection gives \eqref{eq:first}.
+\end{proof}
+
+Taking $h=1$ shows that $\nu$ gives equal total mass to positive and
+negative contacts. Conversely, if \eqref{eq:first} holds, every
+one-sided feasible direction $g$ has $\min_i L_i(g)\le0$, by averaging
+and using $f(x)g(x)\le0$ on $C$. Thus the condition rules out any
+strict improvement at first order.
+
+\subsection{Disjoint parity averages}
+
+Take $b\ge2$ disjoint blocks $B_1,\ldots,B_b$ of $d\ge2$ coordinates
+each, with $n=bd$. Put $u_j=\chi_{B_j}$ and
+\[
+ f=\frac{1}{b}\sum_{j=1}^b u_j .
+\]
+Then $V=1/b$, $M=1/b^2$, every coordinate is active and
+$\rho(f)=d^2$. The contacts are precisely the inputs on which all
+block parities agree. Equation~\eqref{eq:first} holds with uniform
+$p$ and uniform $\nu$ on the contacts.
+
+Indeed, with uniform $p$ the left side reduces to
+$\sum_{j=1}^b\widehat h(B_j)$, since each supported mask has size $d$.
+To sample a uniform contact, first choose a fair sign $s$, then sample
+the blocks independently with parity $s$. A character meeting a block
+in a nonempty proper subset has conditional mean zero, by flipping one
+selected and one unselected sign. Up through degree $d$, only the
+constant and the individual block parities survive. Multiplication by
+$f=s$ followed by averaging gives the same sum of coefficients.
+
+\subsection{A perturbation with an adjustable order of improvement}
+
+Select $q$ disjoint pairs of blocks, where $1\le q\le\lfloor b/2\rfloor$.
+For a pair with parities $u,v$, form $w$ from the first sign in the
+first block and the last $d-1$ signs in the second block. The character
+$wuv$ uses the complementary signs. Replace the corresponding numerator
+$u+v$ by
+\[
+                 u+v+t(w-wuv),\qquad |t|\le1.
+\]
+Let $f_t$ be the resulting average. If $u=v$ the change vanishes.
+If $u=-v$ the new pair sum is $2tw$. Hence $|f_t|\le1$ and every
+original contact value is preserved.
+
+Write $\alpha=2q/b$. All added masks are distinct from one another
+and from the original masks. Each coordinate in a selected pair
+belongs to exactly one new mask. Thus
+\[
+ V_t=\frac{1+\alpha t^2}{b},\qquad
+ M_t=\frac{1+t^2}{b^2},\qquad
+ \frac{\rho(f_t)}{\rho(f)}=\frac{1+t^2}{(1+\alpha t^2)^2}.
+\]
+The sign of the improvement is governed by
+\begin{equation}\label{eq:transition}
+ 1-\frac{\rho(f_t)}{\rho(f)}
+ =\frac{(2\alpha-1)t^2+\alpha^2t^4}{(1+\alpha t^2)^2}.
+\end{equation}
+Perturbing more than half the blocks gives a quadratic improvement.
+Perturbing fewer than half makes the ratio worse for small nonzero $t$.
+At exactly half, the improvement begins at order four.
+
+For $b=2$, $d=2$ and $q=1$ this recovers the opening example.
+For $b=4$, $d=2$ and $q=1$ it gives the eight-bit path
+\[
+ f_t=\frac{x_1x_2+x_3x_4+x_5x_6+x_7x_8+t(x_1x_4-x_2x_3)}4 .
+\]
+Along this line $\rho(f_t)=4- t^4/(1+t^2/2)^2$, so
+$\rho(f_1)=32/9$. For its direction $h$, one has
+$c=B=0$, $W=1/8$, $U=1/16$ and $VU=2MW$.
+This realizes equality in the non-strict quadratic test along that
+direction. Other directions at the same point can improve at second
+order, as the choice $q=2$ shows.
+
+\subsection{Why a strict rank test matters}
+
+Suppose $b$ is even and pair all the blocks. Use just the $b$ crossed
+masks, two per pair, as $\F$. Then $\Delta_A=1$ and all derivative
+rows vanish. At each contact the two characters in a pair agree.
+Their common signs range independently over all choices even if every
+block parity is fixed at $+1$. Indeed, in the first block of each pair
+we can flip the selected sign together with an unselected sign.
+The differences of these evaluation vectors therefore span a space of
+dimension $b/2$. It follows that
+\[
+ k=b/2,\qquad 2Mk=V\Delta_A.
+\]
+The strict inequality rejects this first-order stationary family.
+The rank equality here and the fourth-order equality in the eight-bit
+example concern different tests.
+
+\section{A finite classification in the full quadratic ball}
+
+The rank argument and its directional version give a complete answer on
+a small set of candidates. Perturbations here range over the full
+degree-at-most-two space, including constants and linear terms.
+
+\begin{proposition}\label{prop:bool}
+Suppose $f$ takes only the values $\pm1$, is homogeneous of degree
+$r\ge1$, and has equal nonzero influences on its relevant coordinates
+$J=\{i:I_i(f)>0\}$. For any fixed degree cap $d\ge r$, $f$ is a
+strict local minimizer of $\rho$.
+\end{proposition}
+\begin{proof}
+Writing $m=|J|$, we have $V=1$ and $M=r/m$.
+For feasible $g\ne f$ with $\|g-f\|_\infty<1$, put
+$s=1-\E[fg]=\E|g-f|$. Thus $0<s<1$. Since $\E[(g-f)^2]<s$,
+\[
+ \Var g\le\E[g^2]=1-2s+\E[(g-f)^2]<1-s.
+\]
+Every mask in the support of $\widehat f$ has exactly $r$ coordinates
+in $J$. Keeping only these terms, then using Cauchy--Schwarz, gives
+\[
+ mM(g)\ge\sum_{i\in J}I_i(g)
+ \ge r\sum_{S:\widehat f(S)\ne0}\widehat g(S)^2
+ \ge r(\E[fg])^2=r(1-s)^2.
+\]
+Hence $\rho(g)>\rho(f)$.
+\end{proof}
+
+This also explains why the parity restriction in
+Corollary~\ref{cor:hom} is needed. Take the parity of all five signs
+with $n=d=5$. Proposition~\ref{prop:bool} applies and there are $32$
+contacts. Combining all five levels in the same formula, even with
+the smaller correction $e=0$, would demand more than
+$2(31)-16-2(5-1)=38$ contacts.
+
+\begin{theorem}\label{thm:four}
+Let $F=\sum_{i<j}a_{ij}x_ix_j$ on four signs, with
+$a_{ij}\in\{-1,0,1\}$, not all zero. Then $F/\|F\|_\infty$ is a local
+minimizer for $d=2$ if and only if it is Boolean-valued in the sign
+convention. Up to overall sign, exactly $18$ of the $364$ candidates
+are local minima. All are strict.
+\end{theorem}
+
+\begin{proof}
+Read each six-character word in the order $12,13,14,23,24,34$,
+with signs denoting coefficients $\pm1$ and zero denoting absence.
+For example, \texttt{+0000+} is $x_1x_2+x_3x_4$.
+Permuting coordinates, changing input signs and negating the output
+preserve the problem. Up to these operations the two Boolean cases
+are \texttt{+00000} and \texttt{++00+-}. The latter is the signed
+four-cycle of \cite{Fil}. Squaring, or checking the signs directly,
+gives constant magnitude one and two, respectively. The nonzero
+influences are equal in each case, so Proposition~\ref{prop:bool}
+applies. There are six choices of a single edge and three choices of
+a four-cycle with four odd signings each modulo overall sign.
+
+For completeness, the representatives can be enumerated by the
+support graph. Sign changes of the variables make a spanning forest
+positive. The remaining signs are determined by products around cycles.
+The forests with at least one edge are an edge, two adjacent or disjoint
+edges, a star and a path of length three. A triangle, with or without
+a pendant edge, has one class because output negation reverses the
+triangle product. A four-cycle has two classes. For the complete graph
+minus one edge, the two triangle products either agree or disagree,
+up to interchanging the triangles and reversing both signs. For the
+complete graph the four triangle products multiply to one, and determine
+the signing up to input signs, since three triangles through one vertex
+form a cycle basis. Permutations and output negation leave the cases
+of zero or two negative products. This gives the two cases above and
+the eleven rows below.
+
+For each remaining $F$, put $D=\|F\|_\infty$, $f=F/D$,
+$m=\sum a_{ij}^2$ and $r$ equal to the largest vertex degree of
+the support graph. Thus $V=m/D^2$ and $M=r/D^2$. In the table,
+$G$ is another quadratic word and $h=G-c_0$. The column $b_0$ is
+the common value of $\E[D_i F\,D_i G]$ at vertices of degree $r$.
+The last two columns give $W=\Var h$ and $U=\max_{i\in A}I_i(h)$.
+
+\begin{center}
+\begin{tabular}{@{}lrrrlrrrr@{}}
+\hline
+$F$ & $D$ & $m$ & $r$ & $G$ & $c_0$ & $b_0$ & $W$ & $U$\\
+\hline
+\texttt{++0000}&2&2&2&\texttt{000+00}&1&0&1&0\\
+\texttt{+0000+}&2&2&1&\texttt{00-+00}&0&0&2&1\\
+\texttt{++0+00}&3&3&2&\texttt{00+0-0}&0&0&2&1\\
+\texttt{+++000}&3&3&3&\texttt{000+00}&1&0&1&0\\
+\texttt{++00+0}&3&3&2&\texttt{000+00}&1&0&1&1\\
+\texttt{++++00}&4&4&3&\texttt{+00000}&1&1&1&1\\
+\texttt{++00++}&4&4&2&\texttt{000+00}&1&0&1&1\\
+\texttt{+++++0}&5&5&3&\texttt{+00000}&1&1&1&1\\
+\texttt{++++-0}&3&5&3&\texttt{0-+00-}&-1&0&3&2\\
+\texttt{++++++}&6&6&3&\texttt{00++00}&2&1&2&1\\
+\texttt{+++++-}&4&6&3&\texttt{+0000-}&0&1&2&1\\
+\hline
+\end{tabular}
+\end{center}
+
+Here are direct checks of the table. For an all-positive word, the
+contacts require the products on its edges to agree. Substitution
+gives $G=c_0$ there. For \texttt{++++-0} write
+$F=x_1x_2+(x_1+x_2)x_3+(x_1-x_2)x_4$. If $x_1=x_2$ a contact
+requires $x_3=x_1$, and otherwise it requires $x_4=-x_1$. In both
+cases $-x_1x_3+x_1x_4-x_3x_4=-1$. For \texttt{+++++-} write
+$F=x_1x_2-x_3x_4+(x_1+x_2)(x_3+x_4)$. Magnitude four requires
+$x_1=x_2$ and $x_3=x_4$, giving $G=0$.
+
+At each active coordinate, summing the products of the two words'
+incident coefficients gives $b_0$. Counting nonzero terms of $G$ gives
+$W$, and the largest count incident to an active coordinate gives $U$.
+Every row has $mU\le 2rW$. Thus $h$ vanishes at the contacts, has a
+common active cross term $b_0/D$, and satisfies $VU\le2MW$,
+contradicting Lemma~\ref{lem:line} at a local minimum.
+\end{proof}
+
+\section{Scope and verification}
+
+The rank bound limits how few independent restrictions a minimizer
+can impose on its perturbations. It does not prove sufficiency of the
+tests, nor does it preclude a sequence of minimizers with $\rho\to0$.
+A remaining question is whether the contact restrictions can be
+combined with information on the distribution of Fourier mass when
+many levels contribute.
+
+The Open Recursion notes \cite{OR} give the earlier version of the
+rank test with vanishing cross terms and uncentered evaluation rows,
+as well as the paired construction with every block moved. Here we
+center both groups of rows, allow a common slope and vary the fraction
+of blocks moved. The resulting corollary, directional tests and finite
+classification have self-contained proofs above.
+
+As a check, we tested the $364$ representatives modulo overall sign
+against all $63$ nonempty subfamilies of quadratic masks, the full
+linear level, and their combined linear and quadratic levels.
+Of $23{,}660$ tests, $13{,}098$ violated the rank condition, including
+$542$ with positive nullity and equality. For each violation we
+constructed a feasible step and checked strict improvement from
+integer vertex and edge sums. The two single-level contact bounds
+alone excluded $292$ candidates. The full rank screen excluded $346$.
+A separate enumeration of signed graph orbits checked the table.
+These checks share an author and are supplementary to the proofs.
+
+The Lean calculations associated with \cite{OR} check selected
+algebraic implications and the four-bit endpoint calculation.
+No machine verification of the full argument is claimed.
+
+\paragraph{Use of AI.}
+OpenAI's ChatGPT (Codex) generated the initial manuscript, developed
+proof arguments and examples, searched the literature and wrote the
+computational checks as part of the Open Recursion project.
+
+\begin{thebibliography}{9}
+
+\bibitem{AA}
+S.~Aaronson and A.~Ambainis.
+\newblock \href{https://theoryofcomputing.org/articles/v010a006/}{The need for structure in quantum speedups}.
+\newblock \emph{Theory of Computing} \textbf{10} (2014), 133--166.
+
+\bibitem{Fil}
+Y.~Filmus.
+\newblock \href{https://yuvalfilmus.cs.technion.ac.il/Manuscripts/Degree2.pdf}{Quadratic Boolean functions on the cube}.
+\newblock Research note, March 27, 2022, p.~2.
+
+\bibitem{OR}
+Open Recursion.
+\newblock \href{https://github.com/DeepNeuron/open-recursion/blob/ae3e759e04a4e1deccf02d8d5f5d6276be8de0f6/research/parallax/math008/PROOF.md}{Extremal residuals and influence equalization}.
+\newblock PARALLAX-MATH-008, project notes, December 2026.
+
+\bibitem{SY}
+Z.~Song and S.~Yue.
+\newblock Improved influence bounds for bounded low-degree polynomials.
+\newblock \href{https://hexagonmath.org/2612.03302v1}{Hexagon 2612.03302v1}, 2026.
+
+\bibitem{Tur}
+D.~Turturean.
+\newblock A proof of the Aaronson--Ambainis conjecture.
+\newblock \href{https://arxiv.org/abs/2611.09773}{arXiv:2611.09773}, 2026.
+
+\end{thebibliography}
+\end{document}

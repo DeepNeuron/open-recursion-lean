@@ -1,0 +1,65 @@
+name: Contact geometry
+on:
+  push:
+    branches: [research/hexagon-contact-geometry]
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  escape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
+        with:
+          auto-config: "false"
+          build: "false"
+          use-github-cache: "false"
+          use-mathlib-cache: "false"
+      - name: Load the pinned mathlib modules
+        working-directory: math
+        run: |
+          mapfile -t modules < <(awk '/^import Mathlib\./ {print $2}' ../research/contact-geometry/FourthOrder.lean)
+          lake exe cache get "${modules[@]}"
+          git diff --exit-code -- lake-manifest.json
+      - name: Check the eight-bit path and dependencies
+        working-directory: math
+        run: |
+          lake env lean -j1 -s 131072 ../research/contact-geometry/FourthOrder.lean | tee axioms.txt
+          grep -q 'FourthOrder.fourthOrderEscape' axioms.txt
+          ! grep -E 'sorryAx|ofReduceBool|ofReduceNat' axioms.txt || exit 1
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check rank tests, edge sums and signed orbits
+        working-directory: research/contact-geometry
+        run: |
+          node audit.js
+          node orbits.js
+      - name: Install pdfLaTeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends texlive-latex-recommended texlive-fonts-recommended cm-super-minimal
+      - name: Compile twice and check references
+        working-directory: research/contact-geometry
+        run: |
+          pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
+          pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
+          ! grep -E 'undefined|multiply defined|Overfull' main.log || exit 1
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: contact-geometry
+          path: |
+            research/contact-geometry/main.tex
+            research/contact-geometry/main.pdf
+            research/contact-geometry/main.log
