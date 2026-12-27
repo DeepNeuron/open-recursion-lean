@@ -42,7 +42,7 @@ dependencies out of the default build.
 | --- | --- |
 | `OpenRecursion` | 19 modules covering accountability, resources, representation, allocation and evidence |
 | `Certificates` | Six computationally intensive finite experiments from PARALLAX-022 through 027 |
-| `OpenRecursionMath` | 12 Mathlib modules from MATH-002 through 006, in the [math package](math) |
+| `OpenRecursionMath` | 14 Mathlib modules including MATH-002 through 006 and the fourth-order family, in the [math package](math) |
 
 For the Mathlib package use a separate dependency entry in your Lake project.
 
@@ -75,6 +75,42 @@ The mathematical modules prove individual steps under stated hypotheses.
 They do not establish the full Aaronson–Ambainis or Song–Yue conjectures,
 validate the search programs, or certify empirical benchmark results.
 
+## Fourth-order escape on 8q bits
+
+For any positive integer `q`, average `q` copies of the following function on
+disjoint sets of eight signs. The same parameter `t` is used in every copy.
+
+```text
+(x₀x₁ + x₂x₃ + x₄x₅ + x₆x₇ + t(x₀x₃ − x₁x₂)) / 4
+```
+
+[Walsh.lean](math/OpenRecursionMath/Walsh.lean) pairs summands by a bit flip
+and applies the existing Parseval lemma to distinct masks.
+[QuarticEscape.lean](math/OpenRecursionMath/QuarticEscape.lean) uses six masks
+per copy. Only the local masks and coordinate positions need finite checks.
+The proof never lists the vertices of the cube.
+
+With uniform variance `V`, half-difference influence and its maximum `M`,
+the formulas are `V = (1 + t²/2)/(4q)` and `M = (1 + t²)/(4q)²`.
+For `|t| ≤ 1` the path stays in the box and preserves every original contact.
+Every coordinate has positive influence. The ratio `ρ = 4M/V²` satisfies
+`ρ(0) − ρ(t) = t⁴/(1 + t²/2)²`, so `ρ(1) = 32/9` for every copy count.
+This is a result about one direction. Increasing `q` alone cannot drive the
+ratio to zero.
+
+```lean
+import OpenRecursionMath.QuarticEscape
+open OpenRecursion.Math.QuarticEscape
+
+#check value_eq
+#check fourth_order_escape
+example : ratio (q := 1000) (by decide) 1 = 32/9 := endpoint _
+```
+
+The [original eight-bit calculation](https://github.com/DeepNeuron/open-recursion-lean/blob/549aa365a15ddcac7bc987d576363ce373aabbe4/research/contact-geometry/FourthOrder.lean)
+uses integer vertices. The new proof starts directly from Boolean functions
+and is independent of that calculation.
+
 ## Check a checkout
 
 With Git, elan, Bash and Python 3 installed, run these from the repository root.
@@ -104,9 +140,10 @@ for the reduced import graph used by `--small` and the negative control.
 
 ## Provenance
 
-Extracted from [DeepNeuron/open-recursion at 871c1ccf9add](https://github.com/DeepNeuron/open-recursion/tree/871c1ccf9add92f913ce7758789cfe4d17a4d720).
+The original collection was extracted from [DeepNeuron/open-recursion at 871c1ccf9add](https://github.com/DeepNeuron/open-recursion/tree/871c1ccf9add92f913ce7758789cfe4d17a4d720).
 [The source map](sources.json) records original paths, destination modules
-and SHA-256 digests of both versions. Imports, outer namespaces and two unused binder names changed
+and SHA-256 digests of both versions. New modules developed in this repository
+are recorded separately under `local_files` with their own digests. Imports, outer namespaces and two unused binder names changed
 to let independently developed modules coexist. PARALLAX files that depend
 on one another share the first experiment's namespace. MATH-001 sources and
 scripts are unchanged. The upstream repository retains experiment reports,
