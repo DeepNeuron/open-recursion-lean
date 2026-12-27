@@ -126,6 +126,57 @@ theorem network (ab : ∀ i, a i ≠ b i) (R t : ℝ) (ht : 0 ≤ t)
   apply (le_div_iff₀ (pow_pos pos 2)).mpr
   linarith only [hh]
 
+/-- Price of parity bias given the normalized magnitude of the direct edge. -/
+def price (x : ℝ) : ℝ := if x ≤ 1/2 then 1/3 else max (5/12) (2*x/3)
+
+/-- Two adjacent direct edges draw from a single bit load. -/
+theorem pair (x y : ℝ) (h : x^2 + y^2 ≤ 1) : price x + price y ≤ 1 := by
+  have hx : x ≤ 1 := by nlinarith [sq_nonneg (x-1),sq_nonneg y]
+  have hy : y ≤ 1 := by nlinarith [sq_nonneg (y-1),sq_nonneg x]
+  by_cases u : x ≤ 1/2
+  · rw [price, if_pos u, price]
+    split
+    · norm_num
+    · rw [max_def]
+      split <;> linarith
+  by_cases v : y ≤ 1/2
+  · rw [price, if_neg u, price, if_pos v, max_def]
+    split <;> linarith
+  have sx : x ≤ 7/8 := by nlinarith [sq_nonneg (x-7/8),sq_nonneg (y-1/2)]
+  have sy : y ≤ 7/8 := by nlinarith [sq_nonneg (y-7/8),sq_nonneg (x-1/2)]
+  have both : x+y ≤ 3/2 := by nlinarith [sq_nonneg (x-3/4),sq_nonneg (y-3/4)]
+  rw [price, if_neg u, price, if_neg v]
+  simp only [max_def]
+  split_ifs <;> linarith
+
+/-- The total unspent bias covers the cost of reversing one least
+expensive parity. Apply this separately to each output sign. -/
+theorem cycle_budget (succ : Equiv.Perm C) (x bias : C → ℝ) (m : ℝ)
+    (size : 4 ≤ Fintype.card C) (hm : 0 ≤ m) (lower : ∀ i, m ≤ bias i)
+    (load : ∀ i, (x i)^2 + (x (succ i))^2 ≤ 1) :
+    ∑ i, price (x i) * bias i ≤ (∑ i, bias i) - 2*m := by
+  have total := sum_le_sum (s := univ) fun i _ => pair _ _ (load i)
+  have perm : ∑ i, price (x (succ i)) = ∑ i, price (x i) :=
+    Equiv.sum_comp succ (fun i => price (x i))
+  rw [sum_add_distrib, perm, sum_const, card_univ, nsmul_eq_mul, mul_one] at total
+  have count : (4 : ℝ) ≤ Fintype.card C := by exact_mod_cast size
+  have slack : 2 ≤ ∑ i, (1 - price (x i)) := by
+    rw [sum_sub_distrib, sum_const, card_univ, nsmul_eq_mul, mul_one]
+    linarith
+  have each (i : C) : (1 - price (x i))*m ≤ bias i - price (x i)*bias i := by
+    have nn : 0 ≤ price (x (succ i)) := by
+      unfold price
+      split
+      · norm_num
+      · exact le_trans (by norm_num : (0:ℝ) ≤ 5/12) (le_max_left _ _)
+    have cap := pair _ _ (load i)
+    have h := mul_le_mul_of_nonneg_left (lower i) (show 0 ≤ 1-price (x i) by linarith)
+    linarith only [h]
+  have all := sum_le_sum (s := univ) fun i _ => each i
+  rw [← sum_mul, sum_sub_distrib] at all
+  linarith only [all, mul_le_mul_of_nonneg_right slack hm]
+
+
 /-- Midpoint work balance for a single normal mode. -/
 theorem midpoint (q q' v v' dt k drag force m : ℝ)
     (hm : v' + v = 2*m) (hq : q' - q = dt*m)

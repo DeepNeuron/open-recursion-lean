@@ -136,6 +136,8 @@ open OpenRecursion.Math.LatticeBound
 #print axioms simultaneous
 #print axioms average
 #print axioms network
+#print axioms pair
+#print axioms cycle_budget
 #print axioms midpoint
 
 end LatticeChecks
