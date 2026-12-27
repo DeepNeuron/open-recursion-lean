@@ -41,6 +41,12 @@ def check(n, w, label, irregular=True):
         assert all(abs(2*y-v-high-low)+abs(v)<=width for y,v in zip(g.values(),row))
     assert width**2*S >= 4*(3*S*S-3*p+4*l+2*H)
     score = Q(D*width**2,S*S)
+    # Weighted variance under masses g^4, evaluated without rounding.
+    m4, m5, m6 = [sum(y**k for y in g.values()) for k in (4,5,6)]
+    sixth = Q(4*D*(m4*m6-m5*m5), S*S*m4*m4)
+    assert sixth <= score
+    if '--retained' in sys.argv and label in ('seed','optimized','perturbed'):
+        assert sixth > Q(16,9), (label, sixth, w)
     K = Q(S*S,l)
     cut = Q(n*min(sum(a*a for a,(i,j) in zip(w,edges) if x[i]!=x[j])
                   for x in states[1:-1]),S)
@@ -55,7 +61,7 @@ def check(n, w, label, irregular=True):
     if 27*D>=10*S:
         assert score>Q(16,9)
     print(f'{n:2} {label:14} {group:12} {float(K):7.3f} {float(cut):6.3f} '
-          f'{neg:3}/{pos:<3} {float(score):10.6f}')
+          f'{neg:3}/{pos:<3} {float(score):10.6f} {float(sixth):10.6f}')
     assert score>=Q(16,9), (label,score,w)
     return width,score,cut,group
 
@@ -81,7 +87,7 @@ def census(n, weights, expected, ties):
 if __name__=='__main__':
     if not __debug__:
         raise RuntimeError('Run with assertions enabled')
-    print(' n source         profile            K    cut   -/+        score')
+    print(' n source         profile            K    cut   -/+        score      sixth')
     tri = [0 if i//2==j//2 else (-1)**(j if j//2==i//2+1 else i)
            for i,j in combinations(range(6),2)]
     assert check(6,tri,'triangle',False)[1]==Q(16,9)
@@ -97,7 +103,10 @@ if __name__=='__main__':
         assert check(n,signed,'Fibonacci'+str(index))[0]==width
         if '--census' in sys.argv:
             census(n,weights,width,ties)
-    for line in Path('candidates.jsonl').read_text().splitlines():
+    candidates = Path('candidates.jsonl').read_text().splitlines()
+    if '--retained' in sys.argv:
+        assert len(candidates)==32
+    for line in candidates:
         a = json.loads(line)
         _,score,cut,group = check(a['n'],a['weights'],a['stage'])
         assert score==Q(a['score']) and cut>=1 and group==a['group']

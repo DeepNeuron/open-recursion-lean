@@ -9,6 +9,19 @@ noncomputable section
 
 variable {ι E : Type} [Fintype ι] [Fintype E]
 
+/-- Any nonnegative reweighting gives a lower bound on squared half-width.
+With q = g^4 this uses moments through order six. No graph hypotheses. -/
+theorem weighted_range (g q : ι → ℝ) (c r : ℝ) (nonneg : ∀ x, 0 ≤ q x)
+    (box : ∀ x, (g x + c)^2 ≤ r) :
+    (∑ x, q x) * (∑ x, q x * g x ^ 2) - (∑ x, q x * g x)^2 ≤ r * (∑ x, q x)^2 := by
+  have aux : (∑ x, q x * g x ^ 2) + 2*c*(∑ x, q x * g x) +
+      c^2 * (∑ x, q x) ≤ r * (∑ x, q x) := by
+    simp only [mul_sum, ← sum_add_distrib]
+    refine sum_le_sum fun x _ => ?_
+    linarith only [mul_le_mul_of_nonneg_left (box x) (nonneg x)]
+  have h : 0 ≤ ∑ x, q x := sum_nonneg fun x _ => nonneg x
+  linarith only [mul_le_mul_of_nonneg_left aux h, sq_nonneg ((∑ x, q x*g x) + c*∑ x, q x)]
+
 /-- Test the box against the square of the unshifted signal, with variance one.
 The third and fourth moment identities are supplied by the graph calculation. -/
 theorem moment [DecidableEq ι] (g : Cube ι → ℝ) (w h : E → ℝ) (c r p l : ℝ)

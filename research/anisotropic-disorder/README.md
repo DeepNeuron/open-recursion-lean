@@ -174,20 +174,36 @@ concentration category. The replay checks both positive and negative
 triangle products, all cuts, moments and every physical flip. Category
 "outside" means ℓ+H/2 < 1/12, regardless of size or other exclusions.
 
-| n | Best retained ρ | Stage | K | Scaled cut | Moment lower bound |
-|---|---|---|---|---|---|
-| 7 | 2.354434 | optimized | 12.809 | 1.990 | 1.894045 |
-| 8 | 2.029124 | perturbed | 12.780 | 1.985 | 1.821862 |
-| 9 | 2.270447 | perturbed | 16.460 | 1.836 | 1.755205 |
-| 10 | 2.030385 | perturbed | 15.921 | 1.985 | 1.645675 |
+| n | Best retained ρ | Stage | K | Scaled cut | Fourth bound | Sixth bound |
+|---|---|---|---|---|---|---|
+| 7 | 2.354434 | optimized | 12.809 | 1.990 | 1.894045 | 1.942655 |
+| 8 | 2.029124 | perturbed | 12.780 | 1.985 | 1.821862 | 1.958380 |
+| 9 | 2.270447 | perturbed | 16.460 | 1.836 | 1.755205 | 1.916475 |
+| 10 | 2.030385 | perturbed | 15.921 | 1.985 | 1.645675 | 1.884285 |
 
 These are feasible examples, with no claim of global optimality. For the
 closest retained example, Lean also computes the eight loads and checks
 all 128 antipodal representatives directly using `decide +kernel` in
 `Eight.endpoints` and `Eight.ranges`. Its score is exactly
-47444794704384/23381915185225. At nine and ten the last column falls
-below 16/9. Those two examples expose slack in the bound even though their
-actual scores are higher. The next search should target this slack.
+47444794704384/23381915185225. At nine and ten, the
+fourth bound from test 2 falls below 16/9.
+
+### A second test from the sixth moment
+
+To probe this slack, reweight the inputs by g⁴. For any nonnegative
+weights q and any signal bounded by |g+c| ≤ R, the weighted variance
+is at most R². Indeed, subtracting the weighted mean minimizes the
+weighted squared error over all shifts. Lean's `weighted_range` proves
+the inequality after clearing denominators, without graph hypotheses.
+With raw unnormalized moments Mⱼ = ∑ₓ g(x)ʲ this yields
+
+    ρ ≥ (4D/S²) (M₆/M₄ − (M₅/M₄)²).
+
+The last column reports this test. It rules out all 32 retained proposals
+individually by integer arithmetic. The smallest bound is 1.884285.
+This diagnostic was chosen after seeing the candidates. It gives no
+uniform guarantee for the rest of the search space. A strict winner
+must pass both moment tests at once.
 
 ## Replay
 
@@ -198,7 +214,7 @@ independent census uses NumPy. Regeneration used NumPy 2.3.5 and SciPy
 ```sh
 export OPENBLAS_NUM_THREADS=1
 python3 replay.py
-python3 replay.py --census
+python3 replay.py --census --retained
 tmp=$(mktemp -d)
 g++ -std=c++17 -Wall -O3 signs.cpp -o "$tmp/signs"
 python3 attack.py profiles | "$tmp/signs" > "$tmp/signs.txt"
