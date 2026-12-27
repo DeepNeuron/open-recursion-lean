@@ -157,3 +157,18 @@ open OpenRecursion.Math.Recurrent
 #print axioms attained
 
 end RecurrentChecks
+
+namespace CollectiveChecks
+open OpenRecursion.Math.Collective
+
+#print axioms checked
+#print axioms rational_bound
+#print axioms convex_energy
+#print axioms seven_bound
+#print axioms eight_bound
+#print axioms separation
+#print axioms near_triangle
+#print axioms OpenRecursion.Math.Collective.join
+#print axioms bridge
+
+end CollectiveChecks

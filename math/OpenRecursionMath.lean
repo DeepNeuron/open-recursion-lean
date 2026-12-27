@@ -1,5 +1,6 @@
 import OpenRecursionMath.Affine
 import OpenRecursionMath.Barrier
+import OpenRecursionMath.Collective
 import OpenRecursionMath.Compatibility
 import OpenRecursionMath.Conservation
 import OpenRecursionMath.Dilution

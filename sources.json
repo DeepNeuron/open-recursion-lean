@@ -420,6 +420,10 @@
     {
       "path": "math/OpenRecursionMath/Recurrent.lean",
       "packaged_sha256": "962fb70451824c99c651b449acbac07de4be8e2ef0c1919bd1e488f09d7e4abe"
+    },
+    {
+      "path": "math/OpenRecursionMath/Collective.lean",
+      "packaged_sha256": "a0ba27eee4806d2f0f40c8e728a6f42574b92c11f2c82aa142c2112f55519dfc"
     }
   ]
 }
