@@ -133,6 +133,7 @@ open OpenRecursion.Math.LatticeBound
 
 #print axioms allocate
 #print axioms combine
+#print axioms simultaneous
 #print axioms average
 #print axioms network
 #print axioms midpoint

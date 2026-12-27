@@ -62,6 +62,22 @@ theorem combine {J : Type} [Fintype J] (r : J → E → ℝ) (h c : J → ℝ)
 variable {U C : Type} [Fintype U] [DecidableEq U] [Fintype C]
 variable (a b : C → U) (p : C → Bool → Bool → ℝ)
 
+/-- Private witnesses for cells can be realized simultaneously. -/
+theorem simultaneous {Y : Type} (f : C → Bool → Bool → Y → ℝ) (R : ℝ)
+    (attain : ∀ i u v s, ∃ y, p i (xor u v) s = Walsh.sign s * f i u v y)
+    (bound : ∀ (x : Cube U) (y : C → Y), |∑ i, f i (x (a i)) (x (b i)) (y i)| ≤ R)
+    (x : Cube U) (s : Bool) :
+    ∑ i, p i (xor (x (a i)) (x (b i))) s ≤ R := by
+  let ex := fun i => attain i (x (a i)) (x (b i)) s
+  let y := fun i => Classical.choose (ex i)
+  have hy (i : C) : p i (xor (x (a i)) (x (b i))) s =
+      Walsh.sign s * f i (x (a i)) (x (b i)) (y i) := Classical.choose_spec (ex i)
+  simp_rw [hy, ← mul_sum]
+  have h := abs_le.mp (bound x y)
+  cases s
+  · simpa [Walsh.sign] using h.2
+  · simpa [Walsh.sign] using (neg_le_neg h.1)
+
 def cost (h : Bool → Bool → ℝ) : ℝ :=
   (h false false + h false true + (h true false + h true true))/4
 
@@ -74,7 +90,7 @@ theorem average (ab : ∀ i, a i ≠ b i) (R : ℝ)
     p i (xor (x (a i)) (x (b i))) false + p i (xor (x (a i)) (x (b i))) true
   have paired (i : C) (x : Cube U) :
       g i x + g i (flip (a i) x) = 4 * cost (p i) := by
-    simp only [g, flip, if_pos rfl, if_neg (ab i).symm, cost]
+    simp only [g, Walsh.flip, if_pos rfl, if_neg (ab i).symm, cost]
     cases x (a i) <;> cases x (b i) <;> simp <;> ring
   have total (i : C) : ∑ x, g i x = (Fintype.card (Cube U) : ℝ) * (2 * cost (p i)) := by
     have e : ∑ x, g i (flip (a i) x) = ∑ x, g i x :=

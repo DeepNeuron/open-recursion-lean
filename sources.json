@@ -415,7 +415,7 @@
     },
     {
       "path": "math/OpenRecursionMath/LatticeBound.lean",
-      "packaged_sha256": "03cf5aef73a8dbd8097158e3b9f53133a1d58496fff7345f1affcba0c402cf55"
+      "packaged_sha256": "83793ee70d6fe1e088a5e686e4b3548ba686ae099ffb9e159f863d0093955c33"
     }
   ]
 }
