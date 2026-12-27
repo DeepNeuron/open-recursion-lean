@@ -17,7 +17,7 @@ def x (z i : Nat) : ℤ := if z.testBit i then -1 else 1
 def F (z : Nat) : ℤ :=
   x z 0 * x z 1 + x z 2 * x z 3 + x z 4 * x z 5 + x z 6 * x z 7
 def H (z : Nat) : ℤ := x z 0 * x z 3 - x z 1 * x z 2
-def value (t : ℝ) (z : Nat) := ((F z : ℝ) + t * (H z : ℝ)) / 4
+noncomputable def value (t : ℝ) (z : Nat) := ((F z : ℝ) + t * (H z : ℝ)) / 4
 
 def isum (a : Nat → ℤ) : List Nat → ℤ
   | [] => 0
@@ -85,9 +85,9 @@ theorem squareSum (a b : Nat → ℤ) (t : ℝ) (l : List Nat) :
     simp only [total, isum, ih, Int.cast_add, Int.cast_mul, Int.cast_pow]
     ring
 
-def mean (t : ℝ) := total (value t) cube / 256
-def variance (t : ℝ) := total (fun z => (value t z)^2) cube / 256 - (mean t)^2
-def influence (t : ℝ) (m : Nat) :=
+noncomputable def mean (t : ℝ) := total (value t) cube / 256
+noncomputable def variance (t : ℝ) := total (fun z => (value t z)^2) cube / 256 - (mean t)^2
+noncomputable def influence (t : ℝ) (m : Nat) :=
   total (fun z => (value t z - value t (z ^^^ m))^2) cube / 1024
 
 theorem zeroMean (t : ℝ) : mean t = 0 := by
@@ -136,7 +136,7 @@ theorem maximum (t : ℝ) :
   · linarith [sq_nonneg t]
 
 -- The preceding theorem certifies that bit 1 attains the maximum for all t.
-def ratio (t : ℝ) := 4 * influence t 1 / (variance t)^2
+noncomputable def ratio (t : ℝ) := 4 * influence t 1 / (variance t)^2
 
 theorem quarticIdentity (t : ℝ) :
     4 - ratio t = t^4 / (1 + t^2/2)^2 := by
@@ -145,7 +145,12 @@ theorem quarticIdentity (t : ℝ) :
   have a : 0 < 2 + t^2 := by positivity
   have b : 0 < 1 + t^2/2 := by positivity
   field_simp [ne_of_gt a, ne_of_gt b]
-  <;> ring
+  ring
+
+theorem endpointRatio : ratio 1 = 32/9 := by
+  have h := quarticIdentity 1
+  norm_num at h ⊢
+  linarith
 
 theorem fourthOrderEscape (t : ℝ) (lo : -1 ≤ t) (hi : t ≤ 1) (ht : t ≠ 0) :
     (∀ z ∈ cube, (-1 ≤ value t z ∧ value t z ≤ 1) ∧
@@ -165,5 +170,6 @@ theorem fourthOrderEscape (t : ℝ) (lo : -1 ≤ t) (hi : t ≤ 1) (ht : t ≠ 0
 #print axioms FourthOrder.edgeData
 #print axioms FourthOrder.maximum
 #print axioms FourthOrder.varianceFormula
+#print axioms FourthOrder.endpointRatio
 #print axioms FourthOrder.fourthOrderEscape
 end FourthOrder

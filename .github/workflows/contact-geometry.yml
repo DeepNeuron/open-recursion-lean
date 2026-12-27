@@ -30,9 +30,18 @@ jobs:
       - name: Check the eight-bit path and dependencies
         working-directory: math
         run: |
-          lake env lean -j1 -s 131072 ../research/contact-geometry/FourthOrder.lean | tee axioms.txt
+          lake env lean -DwarningAsError=true -j1 -s 131072 ../research/contact-geometry/FourthOrder.lean | tee axioms.txt
           grep -q 'FourthOrder.fourthOrderEscape' axioms.txt
           ! grep -E 'sorryAx|ofReduceBool|ofReduceNat' axioms.txt || exit 1
+      - name: Reject a corrupted second moment
+        working-directory: math
+        run: |
+          sed 's/(1024, 0, 512)/(1024, 0, 511)/' ../research/contact-geometry/FourthOrder.lean > WrongMoment.lean
+          if lake env lean -j1 -s 131072 WrongMoment.lean > negative.log 2>&1; then
+            exit 1
+          fi
+          grep -E 'WrongMoment.lean:.*error:' negative.log
+          grep -Ei 'decide|reduced to false|kernel' negative.log
   paper:
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -48,12 +57,14 @@ jobs:
       - name: Install pdfLaTeX
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends texlive-latex-recommended texlive-fonts-recommended cm-super-minimal
+          sudo apt-get install -y -qq --no-install-recommends texlive-latex-recommended texlive-fonts-recommended lmodern poppler-utils
       - name: Compile twice and check references
         working-directory: research/contact-geometry
         run: |
           pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
           pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
+          pdfinfo main.pdf | grep -E '^Pages|^Page size'
+          pdftotext -layout main.pdf -
           ! grep -E 'undefined|multiply defined|Overfull' main.log || exit 1
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()

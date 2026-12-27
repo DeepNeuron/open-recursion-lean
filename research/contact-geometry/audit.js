@@ -60,7 +60,7 @@ function run() {
  let out={survivors:{},bools:0,uniqueRejected:0,contactPointsRejected:0,topOnly:0,bottomOnly:0,both:0,quadratics:0,matrixTests:0,rankFailures:0,rankEqualities:0,
          zeroIncidenceFailures:0,verifiedSteps:0,controlTests:0,contactFailures:0,
          mixedParityFalseBound:0,quarticTables:0};
- function instance(n,d,coeff,control=false) {
+ function instance(n,d,coeff,control=false,cubic=false) {
    let cube=range(1<<n),bits=range(n),masks=cube.filter(s=>s&&wt(s)<=d);
    let F=cube.map(x=>sum(masks.map(s=>chi(x,s)*coeff[s])));
    let D=Math.max(...F.map(Math.abs)),C=cube.filter(x=>Math.abs(F[x])===D);
@@ -100,9 +100,22 @@ function run() {
      if(n<=4&&d===1)sets(masks).forEach(test);
      else {for(let j=1;j<=d;j++)test(masks.filter(s=>wt(s)===j));test(masks)}
      if(n===5&&d===5){
-       let wrong=sum(masks.map(s=>2-wt(s)/d))-2*(A.length-1);
+       let wrong=(sum(masks.map(s=>2*d-wt(s)))-2*d*(A.length-1))/d;
        ck(wrong>=C.length,'mixed parity guard');
        out.mixedParityFalseBound=Math.round(wrong);
+     }
+     return;
+   }
+   if(cubic){
+     for(const levels of [[1],[2],[3],[1,3]]){
+       const family=masks.filter(s=>levels.includes(wt(s)));
+       const rhs=sum(family.map(s=>2*d-wt(s)))+2*d*(+(levels[0]%2===0)-(A.length-1)*(+levels.includes(d)));
+       const hit=C.length*d<=rhs;
+       const failed=test(family);
+       const key=levels.join(',');
+       const counts=out.byLevel[key]??={tested:0,contact:0,rank:0};
+       counts.tested++; if(hit)counts.contact++; if(failed)counts.rank++;
+       if(hit)ck(failed,'missed consequence '+levels);
      }
      return;
    }
@@ -147,7 +160,24 @@ function run() {
    }
    out.quarticTables++;
  }
- ck(out.quadratics===364&&out.rankFailures===out.verifiedSteps,'coverage');
- return out;
+ ck(out.quadratics===364&&out.matrixTests===23660&&out.rankFailures===13098
+    &&out.rankFailures===out.verifiedSteps&&out.rankEqualities===542
+    &&out.zeroIncidenceFailures===952&&out.uniqueRejected===346&&out.bools===18
+    &&out.contactPointsRejected===292&&out.controlTests===117
+    &&out.mixedParityFalseBound===38&&out.quarticTables===288,'coverage');
+ const quadratic=out;
+ out={byLevel:{},matrixTests:0,rankFailures:0,rankEqualities:0,zeroIncidenceFailures:0,verifiedSteps:0};
+ // All four-bit cubics up to sign, then every code divisible by 97 on five bits.
+ for(const n of [4,5]){
+   const m=range(1<<n).filter(s=>wt(s)===3);
+   for(let code=0;code<3**m.length;code+=n===4?1:97){
+     const v=range(1<<n).map(()=>0);
+     m.forEach((s,i)=>v[s]=Math.floor(code/3**i)%3-1);
+     if(v.find(a=>a)===1)instance(n,3,v,false,true);
+   }
+ }
+ ck(out.matrixTests===1376&&out.verifiedSteps===1289&&out.rankFailures===1289
+     &&out.byLevel['1,3'].contact===337,'cubic checks');
+ return {quadratic,cubic:out};
 }
 console.log(JSON.stringify(run(),null,2));

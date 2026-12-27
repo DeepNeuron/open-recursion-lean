@@ -1,8 +1,8 @@
 \documentclass[11pt]{article}
-\usepackage[T1]{fontenc}
 \usepackage[margin=1.05in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{microtype}
+\usepackage[expansion=false]{microtype}
+\usepackage{lmodern}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -171,7 +171,7 @@ and $U\le\Delta_A$. Lemma~\ref{lem:line} gives
 $2Mk\le2MW<VU\le V\Delta_A$.
 \end{proof}
 
-When $|\F|>0$ but $k=0$, the strict inequality is automatic if
+When $k=0$, the strict inequality is automatic if
 $\Delta_A>0$ and must be omitted if $\Delta_A=0$. For example, take
 $f=x_1$ in degree one and $\F=\{\{2\}\}$ on two signs. All points
 are contacts and both quantities vanish. This is a genuine minimizer,
@@ -514,11 +514,23 @@ constructed a feasible step and checked strict improvement from
 integer vertex and edge sums. The two single-level contact bounds
 alone excluded $292$ candidates. The full rank screen excluded $346$.
 A separate enumeration of signed graph orbits checked the table.
-These checks share an author and are supplementary to the proofs.
+Removing the derivative rows or applying the strict test at $k=0$
+caused the implementation to reject known affine minimizers. The
+computations supplement the proofs and were developed together.
+
+A separate check used $344$ homogeneous ternary cubics up to sign,
+all $40$ on four bits and a deterministic sample of $304$ on five.
+We used levels $\{1\}$, $\{2\}$, $\{3\}$ and $\{1,3\}$.
+The last contact bound excluded $337$ candidates. All $1{,}289$
+rank violations across these tests yielded improving steps.
 
 The Lean calculations associated with \cite{OR} check selected
 algebraic implications and the four-bit endpoint calculation.
-No machine verification of the full argument is claimed.
+A companion Lean~4 file for this paper derives the eight-bit
+variance and maximum influence from vertex and edge sums, proves
+feasibility and preservation of the original contacts for $|t|\le1$,
+and proves the quartic identity and strict improvement for
+$0<|t|\le1$. The general theorems are proved here on paper.
 
 \paragraph{Use of AI.}
 OpenAI's ChatGPT (Codex) generated the initial manuscript, developed
