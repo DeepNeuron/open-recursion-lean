@@ -59,7 +59,7 @@ theorem combine {J : Type} [Fintype J] (r : J → E → ℝ) (h c : J → ℝ)
   · exact le_of_eq (sum_congr rfl fun j _ => sum_congr rfl fun e _ => by ring)
   · exact le_of_eq (sum_congr rfl fun j _ => by ring)
 
-variable {U C : Type} [Fintype U] [DecidableEq U] [Fintype C]
+variable {U C : Type} [Fintype C]
 variable (a b : C → U) (p : C → Bool → Bool → ℝ)
 
 /-- Private witnesses for cells can be realized simultaneously. -/
@@ -77,6 +77,8 @@ theorem simultaneous {Y : Type} (f : C → Bool → Bool → Y → ℝ) (R : ℝ
   cases s
   · simpa [Walsh.sign] using h.2
   · simpa [Walsh.sign] using (neg_le_neg h.1)
+
+variable [Fintype U] [DecidableEq U]
 
 def cost (h : Bool → Bool → ℝ) : ℝ :=
   (h false false + h false true + (h true false + h true true))/4
@@ -173,7 +175,7 @@ theorem cycle_budget (succ : Equiv.Perm C) (x bias : C → ℝ) (m : ℝ)
     have h := mul_le_mul_of_nonneg_left (lower i) (show 0 ≤ 1-price (x i) by linarith)
     linarith only [h]
   have all := sum_le_sum (s := univ) fun i _ => each i
-  rw [← sum_mul, sum_sub_distrib] at all
+  rw [sum_sub_distrib, ← sum_mul] at all
   linarith only [all, mul_le_mul_of_nonneg_right slack hm]
 
 

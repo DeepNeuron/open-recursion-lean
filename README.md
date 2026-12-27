@@ -166,8 +166,9 @@ For octahedra joined at opposite corners, a conditional maximum at each
 terminal parity gives a 16/9 bound even on twisted cycles. Lean verifies
 the [certificate transfer and work balance](math/OpenRecursionMath/LatticeBound.lean).
 The [integer cone computation and experiments](research/dynamic-lattices)
-supply the local certificate outside Lean and compare adjacent corners,
-where the same argument fails. Direct 20-bit replay checks 28 snapshots.
+supply the local certificates outside Lean. A corrected parity bound covers
+adjacent corners on rings of length at least four. Direct 20-bit replay checks
+28 snapshots.
 
 ## Check a checkout
 
