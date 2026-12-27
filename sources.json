@@ -1,0 +1,379 @@
+{
+  "repository": "https://github.com/DeepNeuron/open-recursion",
+  "commit": "871c1ccf9add92f913ce7758789cfe4d17a4d720",
+  "files": [
+    {
+      "source": "calibration/boundary/lean/Boundary.lean",
+      "module": "OpenRecursion.Boundary",
+      "original_sha256": "3be75fb66d8d31bb4a7858e0d20874e69d6ebbf0769ff1310af5995d601f1027",
+      "packaged_sha256": "04bcc20deaf34eb8cd3a5f9a72164c2b3c840646159e9c2dfdabf4c916848e80",
+      "path": "OpenRecursion/Boundary.lean"
+    },
+    {
+      "source": "calibration/gaia/datacenter/lean/Datacenter.lean",
+      "module": "OpenRecursion.Gaia.Datacenter",
+      "original_sha256": "70eb0f7dca1eeca0e183fcd226f602c44ed1ba9f5b85b93156ec402ad4d0ba7a",
+      "packaged_sha256": "7d912b2772b5a2bea9946479f495af7504f17837595cdff2912275104b815998",
+      "path": "OpenRecursion/Gaia/Datacenter.lean"
+    },
+    {
+      "source": "calibration/gaia/food/lean/Food.lean",
+      "module": "OpenRecursion.Gaia.Food",
+      "original_sha256": "9286040d1dcd5c8266978a5ca3419ca6e8ef6d1bb9ec32e789c5078e26ed0fbb",
+      "packaged_sha256": "9bccb2607c3d131a50c0a9223067f5ff1e5d6664eaa8168285690fdb7f2adddd",
+      "path": "OpenRecursion/Gaia/Food.lean"
+    },
+    {
+      "source": "calibration/gaia/heritage/lean/Heritage.lean",
+      "module": "OpenRecursion.Gaia.Heritage",
+      "original_sha256": "7081a3b33367803fb38cc41b53ef0a84e0ffc7f0438586199206d81594a26afa",
+      "packaged_sha256": "ae530c6c4441a51a821a76ac06821ab2a08a90005a7068fc26deec0e095a2d25",
+      "path": "OpenRecursion/Gaia/Heritage.lean"
+    },
+    {
+      "source": "calibration/gaia/lean/Gaia.lean",
+      "module": "OpenRecursion.Gaia.Gaia",
+      "original_sha256": "29e2c1a39d32ac59f29a934c74d64bce3bb5a53a25410877634a980a57029806",
+      "packaged_sha256": "115125247b62b48773b090ecabc291aed16fd9dc7224648791a541cc6a3bf3c1",
+      "path": "OpenRecursion/Gaia/Gaia.lean"
+    },
+    {
+      "source": "calibration/gaia/water/lean/Water.lean",
+      "module": "OpenRecursion.Gaia.Water",
+      "original_sha256": "d5a463376772ac7abb9ce335e72cb398ed7a55259bf8091a99d341a42c513a28",
+      "packaged_sha256": "d603b1d58010a11938cbf6af74cd25675d23614f010db8d9ad46e1857dce296b",
+      "path": "OpenRecursion/Gaia/Water.lean"
+    },
+    {
+      "source": "calibration/hermes_desk/p022/Structure.lean",
+      "module": "Certificates.Structure",
+      "original_sha256": "2f097eb1e21ba0f3cb79577e28a794c3622b75288ca3b04c8a39fbeae52825df",
+      "packaged_sha256": "6a8b322c182560aa4eb66e99f8d0581624d246848262db5fd3c18a692fba6a5c",
+      "path": "Certificates/Structure.lean"
+    },
+    {
+      "source": "calibration/hermes_desk/p023/Completeness.lean",
+      "module": "Certificates.Completeness",
+      "original_sha256": "fd9d5032d3d81e24f2bfe7f164c1d515dc0e1403d716c471988a9bd58c20da65",
+      "packaged_sha256": "b3944f9f75e1040f66ee3dda818a6ddb25d513c295e68f088cfc7dee56ec1643",
+      "path": "Certificates/Completeness.lean"
+    },
+    {
+      "source": "calibration/hermes_desk/p024/Expansion.lean",
+      "module": "Certificates.Expansion",
+      "original_sha256": "8f11ac32a68f1612583d76b2900d102f8da5b3505eae7893790bcf74cb000be0",
+      "packaged_sha256": "b37593812f3a22c169ec0d1d02b70936478296401da625fbf92278b1249c6224",
+      "path": "Certificates/Expansion.lean"
+    },
+    {
+      "source": "calibration/hermes_desk/p025/Representation.lean",
+      "module": "Certificates.Representation",
+      "original_sha256": "c23409e9f9a876de19b404048d57d24657281df2d409e77e668d369eb25f507a",
+      "packaged_sha256": "ac1eb31ac6202faf37d7ebfcb2f5f954ced0f25ba09ed60fbcf3777e17fbcb57",
+      "path": "Certificates/Representation.lean"
+    },
+    {
+      "source": "calibration/hermes_desk/p026/Disambiguation.lean",
+      "module": "Certificates.Disambiguation",
+      "original_sha256": "d7471699330db264d15dee71291d8342d19416b27ad9dd19fcd8ee9f84260c0a",
+      "packaged_sha256": "b76003165007e30934b9af58f795e62c9ac49450ffe017c6bf18e8e8448715e3",
+      "path": "Certificates/Disambiguation.lean"
+    },
+    {
+      "source": "calibration/hermes_desk/p027/Strategy.lean",
+      "module": "Certificates.Strategy",
+      "original_sha256": "018b3b562db6b54f79885634ef1bc66f3df207e21a3b4ab2137fc326adc4a1bc",
+      "packaged_sha256": "f8d64647b3ecbf77dcb2b03963209d91cd37fcd4386400e7478c384b725fb10b",
+      "path": "Certificates/Strategy.lean"
+    },
+    {
+      "source": "calibration/hermes_desk/p028/Invariance.lean",
+      "module": "OpenRecursion.Parallax.Invariance",
+      "original_sha256": "e1d28cf1909f2064306dadffb4f57346f308d41eb8fa3093b1f94d127fe96f3a",
+      "packaged_sha256": "41b65a1195f320165f712c137f6978972a648d0e004124a865cd74f96625d335",
+      "path": "OpenRecursion/Parallax/Invariance.lean"
+    },
+    {
+      "source": "calibration/hermes_desk/p029/Fairness.lean",
+      "module": "OpenRecursion.Parallax.Fairness",
+      "original_sha256": "f03f1ecde3ce9d3f3d1f907b3edd72f568bb0c4d392b0309915eb22f898faeb2",
+      "packaged_sha256": "3bab88b6fdf58383ec1282c0153a49839fe7b7e2d31ce78febfde59ef1e8f98a",
+      "path": "OpenRecursion/Parallax/Fairness.lean"
+    },
+    {
+      "source": "calibration/hermes_desk/p030/Canonical.lean",
+      "module": "OpenRecursion.Parallax.Canonical",
+      "original_sha256": "8b1a2fee8bb88422baba3dea57eab087f16fb558dbc947a68c0d0919b0eff407",
+      "packaged_sha256": "4621d4a4aa01c86fb8ae47f6339687a5fa075651ce3c7b4d86d9591c469e97c5",
+      "path": "OpenRecursion/Parallax/Canonical.lean"
+    },
+    {
+      "source": "calibration/hermes_desk/p031/Allocation.lean",
+      "module": "OpenRecursion.Parallax.Allocation",
+      "original_sha256": "6241543e8944e3b8456337a9568fe54b90850d47ee3faf387d5918d338d639bd",
+      "packaged_sha256": "393e05ce7f88cc47d5b99314c23c223f662e8b3224bd7a949ec2311de9e6edab",
+      "path": "OpenRecursion/Parallax/Allocation.lean"
+    },
+    {
+      "source": "calibration/hermes_desk/p032/Charter.lean",
+      "module": "OpenRecursion.Parallax.Charter",
+      "original_sha256": "88b2ba1c5f3fd4f56f46266063f968a48612e9b7a1202c0430af09faae97357e",
+      "packaged_sha256": "260600abe5bbf21480977cca6dad389e383d5ac9714df668aca98bbefea03caa",
+      "path": "OpenRecursion/Parallax/Charter.lean"
+    },
+    {
+      "source": "calibration/hermes_desk/p033/Audit.lean",
+      "module": "OpenRecursion.Parallax.Audit",
+      "original_sha256": "7ba4e39989f098ffbffa6ee59b8ba13678f2dddc1acc1edbefc117e7d86ade67",
+      "packaged_sha256": "8a5bdd63de99a3b87764d71afce08e49f2621a26f5c7b10a21ca563b19990770",
+      "path": "OpenRecursion/Parallax/Audit.lean"
+    },
+    {
+      "source": "calibration/hermes_desk/p034/Discovery.lean",
+      "module": "OpenRecursion.Parallax.Discovery",
+      "original_sha256": "4267e39ee2f62b47c7d5a4306706ea493b2998d0433ecb2c4ff04ac8110abd7c",
+      "packaged_sha256": "9c53fd2d72505f05a9e33a4ed027ddc006052f395075268b34720aa1a3fdc395",
+      "path": "OpenRecursion/Parallax/Discovery.lean"
+    },
+    {
+      "source": "research/cip/001/Authority.lean",
+      "module": "OpenRecursion.CIP001.Authority",
+      "original_sha256": "2ff2ef833547859389423df70a3eaf1b68bc6848e6148789a01239bce79f2459",
+      "packaged_sha256": "e7a9a048e7df0290316b8cd1eea4bf8edc5a80c0b5f3590f59f88e8d5c484de1",
+      "path": "OpenRecursion/CIP001/Authority.lean"
+    },
+    {
+      "source": "research/cip/001/Conformance.lean",
+      "module": "Checks.CIP001",
+      "original_sha256": "426c39717e4c83a8437c395278aaf8b5a27e2f33920b30f8c7fce6e6d80bb0f7",
+      "packaged_sha256": "44d82057eb06fe03ffb03101912e81e3a171457fcff754bf5f5a9efd0f84dd17",
+      "path": "Checks/CIP001.lean"
+    },
+    {
+      "source": "research/cip/002/Conformance.lean",
+      "module": "Checks.CIP002",
+      "original_sha256": "51a9617567eafb1c2787159018c43a5cb0f7e07f5d67011fa3f69113081e316c",
+      "packaged_sha256": "8c7043ab89ff68ef6aee07c6311d2950f250eff67bd4c7b5155f5fc55eb8f8f8",
+      "path": "Checks/CIP002.lean"
+    },
+    {
+      "source": "research/cip/002/Temporal.lean",
+      "module": "OpenRecursion.CIP002.Temporal",
+      "original_sha256": "6c0c5c7c9357528fa6d9fabf722c09931651da49e99d36c64073860dcad9ab82",
+      "packaged_sha256": "0fe2f5958f8fc91959ba4f7d358becf54bf63d440b541b551537dd9b4001370f",
+      "path": "OpenRecursion/CIP002/Temporal.lean"
+    },
+    {
+      "source": "research/cip/003/Conformance.lean",
+      "module": "Checks.CIP003",
+      "original_sha256": "bd037b771b0e2cccfd5c9a184c692acb2649a8d4db78a840f11cffbfc323f636",
+      "packaged_sha256": "b068a9ca3bee21a6231ea576a94396b5512474179e94dfa748341b77969471df",
+      "path": "Checks/CIP003.lean"
+    },
+    {
+      "source": "research/cip/003/Debt.lean",
+      "module": "OpenRecursion.CIP003.Debt",
+      "original_sha256": "bc4f0ccc16a0d824397ca32c5700a6719f271be17a36b077615dacc5c24ec08f",
+      "packaged_sha256": "9f7649936c228348cc15fdb5654eadea87ce8db99142c66ed5e82dcc11c16029",
+      "path": "OpenRecursion/CIP003/Debt.lean"
+    },
+    {
+      "source": "research/cip/004/Capture.lean",
+      "module": "OpenRecursion.CIP004.Capture",
+      "original_sha256": "b3fd5eca5301886e93419153e2af5b7cd64c804e174df1bc60dde9cc0136d121",
+      "packaged_sha256": "747c9d12207a30806f8510e0dfa7bffed148430ac6baae31a7b1616fe0c0bc99",
+      "path": "OpenRecursion/CIP004/Capture.lean"
+    },
+    {
+      "source": "research/cip/004/Conformance.lean",
+      "module": "Checks.CIP004",
+      "original_sha256": "bc1bf00cdd9f1a68a8b82a29d76935a517729a5d555e370ce25f0adb2d5d9e4c",
+      "packaged_sha256": "f2165e405e40c77283457e51367259777634e57ca4179d5e8d434af75a030f31",
+      "path": "Checks/CIP004.lean"
+    },
+    {
+      "source": "research/cip/005/Conformance.lean",
+      "module": "Checks.CIP005",
+      "original_sha256": "54d3dcf4ce8132e59cb16fb2181e22fb6cd22dca02e7b1ec29ead586c286afcf",
+      "packaged_sha256": "e536710abda7e14252118dfd5efc1558eccf40243bcf130eda50d1dacd4ee6ab",
+      "path": "Checks/CIP005.lean"
+    },
+    {
+      "source": "research/cip/005/Independence.lean",
+      "module": "OpenRecursion.CIP005.Independence",
+      "original_sha256": "fb0ebc6e7bfab26c13221d675ea5365eacb8bda980bb05d19f1aedf90dc5498b",
+      "packaged_sha256": "e06dea015fd9b64a0a91d936bc8990033b0eec6c23ddfa6a329abb48122c49e3",
+      "path": "OpenRecursion/CIP005/Independence.lean"
+    },
+    {
+      "source": "research/cip/006/Conformance.lean",
+      "module": "Checks.CIP006",
+      "original_sha256": "4ebf81ed9b68d2bee8cc8dc9d40cab62a4382ef1ce863aec22c58dca524f17af",
+      "packaged_sha256": "a04492896cab4ab9a946f0bc361b920d39bf9727688599bac01af0b6e82f744e",
+      "path": "Checks/CIP006.lean"
+    },
+    {
+      "source": "research/cip/006/Opportunity.lean",
+      "module": "OpenRecursion.CIP006.Opportunity",
+      "original_sha256": "fa4f6e7dc9633caf966f1fd6c1a6b2ee7c3b2e23d38be57eb0e5a546a72e94f0",
+      "packaged_sha256": "ded760bedfa25218681c0e4a9fef3433869c6dcddd818c336adcbd124ef00419",
+      "path": "OpenRecursion/CIP006/Opportunity.lean"
+    },
+    {
+      "source": "research/parallax/math002/Affine.lean",
+      "module": "OpenRecursionMath.Affine",
+      "original_sha256": "56047f5fe9ad9d8cb85d5ee7a495c1b1e655d772aa635dd22d1e5ad617887ab6",
+      "packaged_sha256": "81f5ff474ab1a1fab9b78e92223fb2a56ece88960183cb83e7720788b25ae4fe",
+      "path": "math/OpenRecursionMath/Affine.lean"
+    },
+    {
+      "source": "research/parallax/math002/Barrier.lean",
+      "module": "OpenRecursionMath.Barrier",
+      "original_sha256": "617a8077db4ea8f236ae95a16744242e7a3f248a65ce561bc9f8cbf6bb0d9045",
+      "packaged_sha256": "2d1a046e2eefc63671b21ce683c94d5a31e2400a113df65f3073af1222f63943",
+      "path": "math/OpenRecursionMath/Barrier.lean"
+    },
+    {
+      "source": "research/parallax/math002/Moments.lean",
+      "module": "OpenRecursionMath.Moments",
+      "original_sha256": "5053adbfeeec991e47f32f92b396ec7818621d2f4044e6780f2da23bdd25b5b3",
+      "packaged_sha256": "f4b4162359dee709a1d6e81c275647742a14a41c18e22953e7c60de09761841e",
+      "path": "math/OpenRecursionMath/Moments.lean"
+    },
+    {
+      "source": "research/parallax/math002/Rank.lean",
+      "module": "OpenRecursionMath.Rank",
+      "original_sha256": "1788eb299bbf15325534dc9391d19e10be8bfe4609386263d0a69d5c6b94a84a",
+      "packaged_sha256": "bcad430ab9eeda67f5427a03aa7cf75c651f98ba451faa555229afcac9eb893d",
+      "path": "math/OpenRecursionMath/Rank.lean"
+    },
+    {
+      "source": "research/parallax/math002/Slack.lean",
+      "module": "OpenRecursionMath.Slack",
+      "original_sha256": "4fba1a931fb3cb61ffeaa91cca0928eb7d3436106b74256ffb5d6c3ceec3cf1a",
+      "packaged_sha256": "6965268f3df9bf84d06bbca22808926a46223a025355d1c38f20526b48df904b",
+      "path": "math/OpenRecursionMath/Slack.lean"
+    },
+    {
+      "source": "research/parallax/math002/Symmetric.lean",
+      "module": "OpenRecursionMath.Symmetric",
+      "original_sha256": "52bb4ae2852186e37771459d17d595b37bd68eba6b342268802c9f697afa188b",
+      "packaged_sha256": "dc99ba757714a4ebad6eeb1f0e4d4082b9581af91e107d14c52911d557efd795",
+      "path": "math/OpenRecursionMath/Symmetric.lean"
+    },
+    {
+      "source": "research/parallax/math003/Conservation.lean",
+      "module": "OpenRecursionMath.Conservation",
+      "original_sha256": "0cac86d29d0a2a9ab4c156770fbd2743e91d55df43d0930f04c6666d8a06cd0b",
+      "packaged_sha256": "4b3a752bb3f69574c1166c098875feb69893a31c55a3d42c49259c73f26fd66a",
+      "path": "math/OpenRecursionMath/Conservation.lean"
+    },
+    {
+      "source": "research/parallax/math003/Dilution.lean",
+      "module": "OpenRecursionMath.Dilution",
+      "original_sha256": "b33bcdb2ca05f434bb9fbe38203bbb4d3d4de6083289b3174cf39a76961efc86",
+      "packaged_sha256": "3c30246bba39320b6f54dd18a5f5c3978d1a3df76c1128649ac6393316fa5828",
+      "path": "math/OpenRecursionMath/Dilution.lean"
+    },
+    {
+      "source": "research/parallax/math004/Compatibility.lean",
+      "module": "OpenRecursionMath.Compatibility",
+      "original_sha256": "5ab984d0c491147e04f4fdf48dad41a6297bdff6e369600429dedaaf5aa6560b",
+      "packaged_sha256": "8cc5138471c5e3363a562a80dde0aa17b6f044baafb98c986bd0cb48bb74d564",
+      "path": "math/OpenRecursionMath/Compatibility.lean"
+    },
+    {
+      "source": "research/parallax/math004/Overlap.lean",
+      "module": "OpenRecursionMath.Overlap",
+      "original_sha256": "641203d6d6c3abced124fd1934bd6c811e6959fa7d23ba9669de26b695dd4926",
+      "packaged_sha256": "5bc54f82cde31e5a75b3e68007e291817b5e3514bf7712a254c9008b967cb859",
+      "path": "math/OpenRecursionMath/Overlap.lean"
+    },
+    {
+      "source": "research/parallax/math005/Discovery.lean",
+      "module": "OpenRecursionMath.Discovery",
+      "original_sha256": "e43e9add4755353a2c6ca20adf9aefc684603f5f302bc1177ae313336d8b5e9d",
+      "packaged_sha256": "970fd5810d82c2d24b9227ec1338965809f88012ae7a79da6a5b9eed866221f3",
+      "path": "math/OpenRecursionMath/Discovery.lean"
+    },
+    {
+      "source": "research/parallax/math006/Representation.lean",
+      "module": "OpenRecursionMath.Representation",
+      "original_sha256": "b40554471f2a1e0ed214ff8c3d09e9dfb7210e37fc787b5e5ec70fc27f1f3277",
+      "packaged_sha256": "b43713d6c0f2df61da8160f7de04dd430026aeb3a222fff48799b44bd71122e2",
+      "path": "math/OpenRecursionMath/Representation.lean"
+    },
+    {
+      "source": "research/parallax/math001/Walk.lean",
+      "path": "extras/math001/Walk.lean",
+      "original_sha256": "aab1c1c410e6218cd2ab6c97a82b6dc8cc12196f233b2953d5f994ee2d75295e",
+      "packaged_sha256": "aab1c1c410e6218cd2ab6c97a82b6dc8cc12196f233b2953d5f994ee2d75295e"
+    },
+    {
+      "source": "research/parallax/math001/Stack.lean",
+      "path": "extras/math001/Stack.lean",
+      "original_sha256": "56a6228b010117b5af4308f21adc26c1dc947e0e4b29faf864377f954d160a95",
+      "packaged_sha256": "56a6228b010117b5af4308f21adc26c1dc947e0e4b29faf864377f954d160a95"
+    },
+    {
+      "source": "research/parallax/math001/Local.lean",
+      "path": "extras/math001/Local.lean",
+      "original_sha256": "1116b5a942e168385806534e7086191c49e5593a2e94eec8d001f28401c3d2f5",
+      "packaged_sha256": "1116b5a942e168385806534e7086191c49e5593a2e94eec8d001f28401c3d2f5"
+    },
+    {
+      "source": "research/parallax/math001/Compare.lean",
+      "path": "extras/math001/Compare.lean",
+      "original_sha256": "eaef473007e7ddf5673f0427252a816beaa99d3cd177b03e861e0337b87de136",
+      "packaged_sha256": "eaef473007e7ddf5673f0427252a816beaa99d3cd177b03e861e0337b87de136"
+    },
+    {
+      "source": "research/parallax/math001/Witness.lean",
+      "path": "extras/math001/Witness.lean",
+      "original_sha256": "a958c6321d27fa785d773f3947a07c7ef88640fdcfe9e03a87c5b01e793c1604",
+      "packaged_sha256": "a958c6321d27fa785d773f3947a07c7ef88640fdcfe9e03a87c5b01e793c1604"
+    },
+    {
+      "source": "research/parallax/math001/Endpoint.lean",
+      "path": "extras/math001/Endpoint.lean",
+      "original_sha256": "c469030865ad4a68f38ba9b591bbb24b09e17aa3381068b2b4c603c700f51a9b",
+      "packaged_sha256": "c469030865ad4a68f38ba9b591bbb24b09e17aa3381068b2b4c603c700f51a9b"
+    },
+    {
+      "source": "research/parallax/math001/Butterfly.lean",
+      "path": "extras/math001/Butterfly.lean",
+      "original_sha256": "0c1841830215ec2858b3c025d2ad77a07c8f552f7db0d222010b7d9b30c3a514",
+      "packaged_sha256": "0c1841830215ec2858b3c025d2ad77a07c8f552f7db0d222010b7d9b30c3a514"
+    },
+    {
+      "source": "research/parallax/math001/Accounting.lean",
+      "path": "extras/math001/Accounting.lean",
+      "original_sha256": "abc429e1427df7bb4cd8d1f0a242831df7a6091cea5ac61508a83929e86cf888",
+      "packaged_sha256": "abc429e1427df7bb4cd8d1f0a242831df7a6091cea5ac61508a83929e86cf888"
+    },
+    {
+      "source": "research/parallax/math001/check-lean.sh",
+      "path": "extras/math001/check-lean.sh",
+      "original_sha256": "1fc344a5a830c48e1525b47ceab429a122e7eb9a3445c5b5b17a086791cefbf9",
+      "packaged_sha256": "1fc344a5a830c48e1525b47ceab429a122e7eb9a3445c5b5b17a086791cefbf9"
+    },
+    {
+      "source": "research/parallax/math001/emit.py",
+      "path": "extras/math001/emit.py",
+      "original_sha256": "a1861464b7aab338d5635447e670b804da9d73820f05fbe9eaaa8693cbe093fe",
+      "packaged_sha256": "a1861464b7aab338d5635447e670b804da9d73820f05fbe9eaaa8693cbe093fe"
+    },
+    {
+      "source": "research/parallax/math001/negative.sh",
+      "path": "extras/math001/negative.sh",
+      "original_sha256": "1351d780d08b6b02c70251c4e6a7c01a2a2aa23e2f6c468ed6852800fc9ffcfe",
+      "packaged_sha256": "1351d780d08b6b02c70251c4e6a7c01a2a2aa23e2f6c468ed6852800fc9ffcfe"
+    },
+    {
+      "source": "research/parallax/math001/butterfly.py",
+      "path": "extras/math001/butterfly.py",
+      "original_sha256": "c1f5813888f6545adba982d28dc0f273ffa6876ce73468dc7cb16893d2506409",
+      "packaged_sha256": "c1f5813888f6545adba982d28dc0f273ffa6876ce73468dc7cb16893d2506409"
+    }
+  ]
+}

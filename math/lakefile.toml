@@ -1,0 +1,14 @@
+name = "open-recursion-math"
+version = "0.1.0"
+license = "Apache-2.0"
+description = "Finite moment, concentration and Boolean influence bounds"
+defaultTargets = ["OpenRecursionMath"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "OpenRecursionMath"

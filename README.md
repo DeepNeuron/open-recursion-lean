@@ -1,2 +1,113 @@
-# open-recursion-lean
-Lean 4 proofs from Open Recursion on evidence, independence, accountability and Boolean influence.
+# Open Recursion Lean
+
+Can four reports look independent when just two sources take turns writing them?
+For four seats labelled `0,1,2,3` and `0,1,0,1`, all three adjacent pairs
+disagree in both cases. Yet only the first group has at least three distinct
+sources. [PARALLAX-034](OpenRecursion/Parallax/Discovery.lean) proves that
+the adjacent comparisons alone cannot decide that question. It also gives
+one additional Boolean disclosure that always suffices in this model.
+
+```lean
+import OpenRecursion.Parallax.Discovery
+
+open OpenRecursion.P034.Discovery
+
+example : old ⟨0, 1, 2, 3⟩ = old ⟨0, 1, 0, 1⟩ := by decide
+example (w : World) : decode (old w) (disclose (old w) (fresh w)) = qualifies w :=
+  sufficient w
+```
+
+The disclosure can combine comparisons. One output bit need not cost one
+pairwise query. The model assumes known source identities and says nothing
+about whether a real source told the truth.
+
+## Use from another Lean project
+
+For Lean 4.19.0, add this dependency to `lakefile.toml` and run `lake update`.
+Commit your manifest to pin the resolved revision.
+
+```toml
+[[require]]
+name = "open-recursion-lean"
+git = "https://github.com/DeepNeuron/open-recursion-lean.git"
+rev = "main"
+```
+
+Import `OpenRecursion` for the standard library proofs. No third-party
+packages are required. See [Examples.lean](Examples.lean) for a small
+consumer. Two optional builds keep the larger computations and Mathlib
+dependencies out of the default build.
+
+| Import | Contents |
+| --- | --- |
+| `OpenRecursion` | 19 modules covering accountability, resources, representation, allocation and evidence |
+| `Certificates` | Six computationally intensive finite experiments from PARALLAX-022 through 027 |
+| `OpenRecursionMath` | 12 Mathlib modules from MATH-002 through 006, in the [math package](math) |
+
+For the Mathlib package use a separate dependency entry in your Lake project.
+
+```toml
+[[require]]
+name = "open-recursion-math"
+git = "https://github.com/DeepNeuron/open-recursion-lean.git"
+rev = "main"
+subDir = "math"
+```
+
+```lean
+import OpenRecursionMath
+#check OpenRecursion.Math.Coherence.captured
+#print axioms OpenRecursion.Math.Orbit.cover
+```
+
+## What to read
+
+| Start here | What it covers |
+| --- | --- |
+| [PARALLAX-022 to 027](Certificates) and [028 to 034](OpenRecursion/Parallax) | Which observations identify a property, finite experiments, allocation and independence |
+| [CIP-001](OpenRecursion/CIP001/Authority.lean) through [CIP-006](OpenRecursion/CIP006/Opportunity.lean) | Conditions for accountability, history, unresolved findings, capture, independent review and opportunity |
+| [GAIA](OpenRecursion/Gaia) and [Boundary](OpenRecursion/Boundary.lean) | Finite resource and representability models |
+| [MATH-002 through 006](math/OpenRecursionMath) | Moment bounds, concentration, overlap and representation-dependent influence |
+| [Conformance checks](Checks) | 204 author-written examples in six suites, outside the library import |
+| [MATH-001](extras/math001) | Separate Lean 4.33.0 experiment on the Aaronson–Ambainis butterfly construction |
+
+The mathematical modules prove individual steps under stated hypotheses.
+They do not establish the full Aaronson–Ambainis or Song–Yue conjectures,
+validate the search programs, or certify empirical benchmark results.
+
+## Check a checkout
+
+With Git, elan, Bash and Python 3 installed, run these from the repository root.
+
+```bash
+lake build                         # default library
+bash scripts/check.sh              # source map, library, 204 checks and examples
+bash scripts/check.sh certificates # optional kernel reductions, serial by default
+bash scripts/check.sh math         # optional Mathlib cache, build and examples
+```
+
+MATH-001 has its own toolchain and an external PSI dependency, so it is
+outside the root build. To reproduce it on Linux, prepare the pinned checkout
+with its Mathlib cache, then run the original checker from its directory.
+
+```bash
+cd extras/math001
+psi=$(mktemp -d)
+git clone https://github.com/physical-superintelligence/aaronson-ambainis.git "$psi"
+git -C "$psi" checkout --detach 2a6ceaef872ae993708950f951989134084b851a
+(cd "$psi" && lake exe cache get)
+bash check-lean.sh "$psi" --small
+```
+
+See the [upstream experiment](https://github.com/DeepNeuron/open-recursion/tree/871c1ccf9add92f913ce7758789cfe4d17a4d720/research/parallax/math001)
+for the reduced import graph used by `--small` and the negative control.
+
+## Provenance
+
+Extracted from [DeepNeuron/open-recursion at 871c1ccf9add](https://github.com/DeepNeuron/open-recursion/tree/871c1ccf9add92f913ce7758789cfe4d17a4d720).
+[The source map](sources.json) records original paths, destination modules
+and SHA-256 digests of both versions. Imports, outer namespaces and two unused binder names changed
+to let independently developed modules coexist. PARALLAX files that depend
+on one another share the first experiment's namespace. MATH-001 sources and
+scripts are unchanged. The upstream repository retains experiment reports,
+attributions and research context. Distributed under [Apache 2.0](LICENSE).
