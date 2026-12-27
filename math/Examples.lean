@@ -127,3 +127,14 @@ example (w : V → V → ℝ) (box : Box w) (diag : ∀ i, w i i = 0)
 #print axioms robust_cut
 #print axioms twelve_site_gap
 end SurfaceChecks
+
+namespace LatticeChecks
+open OpenRecursion.Math.LatticeBound
+
+#print axioms allocate
+#print axioms combine
+#print axioms average
+#print axioms network
+#print axioms midpoint
+
+end LatticeChecks

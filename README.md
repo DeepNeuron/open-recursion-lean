@@ -42,7 +42,7 @@ dependencies out of the default build.
 | --- | --- |
 | `OpenRecursion` | 19 modules covering accountability, resources, representation, allocation and evidence |
 | `Certificates` | Six computationally intensive finite experiments from PARALLAX-022 through 027 |
-| `OpenRecursionMath` | 21 Mathlib modules including Boolean influence and signed interactions, in the [math package](math) |
+| `OpenRecursionMath` | 22 Mathlib modules including Boolean influence and signed interactions, in the [math package](math) |
 
 For the Mathlib package use a separate dependency entry in your Lake project.
 
@@ -159,6 +159,15 @@ The [closed surface experiments](research/closed-surfaces) compare the
 tetrahedron, octahedron, icosahedron and two torus meshes. They include
 equal-magnitude sign certificates, optimized real weights, a global sign
 twist, local defects and direct replay on up to 24 physical bits.
+
+## Coupled octahedral lattices
+
+For octahedra joined at opposite corners, a conditional maximum at each
+terminal parity gives a 16/9 bound even on twisted cycles. Lean verifies
+the [certificate transfer and work balance](math/OpenRecursionMath/LatticeBound.lean).
+The [integer cone computation and experiments](research/dynamic-lattices)
+supply the local certificate outside Lean and compare adjacent corners,
+where the same argument fails. Direct 20-bit replay checks 28 snapshots.
 
 ## Check a checkout
 
