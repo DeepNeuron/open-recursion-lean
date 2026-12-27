@@ -42,7 +42,7 @@ dependencies out of the default build.
 | --- | --- |
 | `OpenRecursion` | 19 modules covering accountability, resources, representation, allocation and evidence |
 | `Certificates` | Six computationally intensive finite experiments from PARALLAX-022 through 027 |
-| `OpenRecursionMath` | 14 Mathlib modules including MATH-002 through 006 and the fourth-order family, in the [math package](math) |
+| `OpenRecursionMath` | 17 Mathlib modules including Boolean influence and exclusive interactions, in the [math package](math) |
 
 For the Mathlib package use a separate dependency entry in your Lake project.
 
@@ -110,6 +110,17 @@ example : ratio (q := 1000) (by decide) 1 = 32/9 := endpoint _
 The [original eight-bit calculation](https://github.com/DeepNeuron/open-recursion-lean/blob/549aa365a15ddcac7bc987d576363ce373aabbe4/research/contact-geometry/FourthOrder.lean)
 uses integer vertices. The new proof starts directly from Boolean functions
 and is independent of that calculation.
+
+## Can overlapping triangles improve on 16/9?
+
+[Triangle](math/OpenRecursionMath/Triangle.lean) proves the six-bit ratio
+and its invariance under disjoint averaging. [TriangleHierarchy](math/OpenRecursionMath/TriangleHierarchy.lean)
+proves strict deterioration with depth when all branches share the same
+continuation. [Exclusive](math/OpenRecursionMath/Exclusive.lean) bounds
+a wider class of weighted routes whose site requests conflict pairwise.
+
+The [proof and independent audit](research/triangle-hierarchy) explain the
+single-use assumption and test a family that deliberately violates it.
 
 ## Check a checkout
 

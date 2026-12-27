@@ -21,3 +21,43 @@ example {q : ℕ} (r : Fin q) (t : ℝ) :
 #print axioms fourth_order_escape
 #print axioms endpoint
 #print axioms degree_two
+
+namespace TriangleChecks
+open OpenRecursion.Math
+
+example : Triangle.ratio (k := 4) (by decide) = 16/9 := (Triangle.triangle (k := 4) (by decide)).2.1
+example : TriangleHierarchy.ratio (h := 1) (by decide) = 16/9 := by
+  rw [TriangleHierarchy.ratio_formula]; norm_num
+example : TriangleHierarchy.ratio (h := 2) (by decide) = 256/27 := by
+  rw [TriangleHierarchy.ratio_formula]; norm_num
+example : TriangleHierarchy.ratio (h := 3) (by decide) = 256/9 := by
+  rw [TriangleHierarchy.ratio_formula]; norm_num
+example {h : ℕ} (hh : 0 < h) :
+    16/9 < TriangleHierarchy.ratio (Nat.succ_pos h) :=
+  lt_of_le_of_lt (TriangleHierarchy.floor hh) (TriangleHierarchy.grows hh)
+
+-- Two routes sharing all three sites, disagreeing at one of them.
+def plan : Exclusive.Plan (Fin 3) Bool where
+  sites _ := Finset.univ
+  side k i := if i = 0 then k else false
+  clash := by
+    intro k l h
+    exact ⟨0, Finset.mem_univ _, Finset.mem_univ _, by simpa using h⟩
+
+example (w : Bool → ℝ) (hw : ∀ k, |w k| ≤ 1) (M : ℝ) (hm : 0 ≤ M)
+    (mx : ∀ i, influence (Exclusive.value plan w) i ≤ M)
+    (hv : 0 < variance (Exclusive.value plan w)) :
+    9/4 ≤ 3^2*M / (variance (Exclusive.value plan w))^2 := by
+  have h := Exclusive.weighted plan w 3 M (by norm_num)
+    (fun _ => ⟨0, Finset.mem_univ _⟩) (by simp [plan]) hw hv hm mx
+  norm_num at h ⊢
+  exact h
+
+#print axioms Triangle.triangle
+#print axioms TriangleHierarchy.expansion
+#print axioms TriangleHierarchy.degree
+#print axioms TriangleHierarchy.ratio_formula
+#print axioms TriangleHierarchy.grows
+#print axioms Exclusive.obstruction
+#print axioms Exclusive.weighted
+end TriangleChecks
