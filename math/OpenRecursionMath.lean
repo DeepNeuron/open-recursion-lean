@@ -5,6 +5,7 @@ import OpenRecursionMath.Compatibility
 import OpenRecursionMath.Conservation
 import OpenRecursionMath.Dilution
 import OpenRecursionMath.Discovery
+import OpenRecursionMath.Disorder
 import OpenRecursionMath.Exclusive
 import OpenRecursionMath.Interference
 import OpenRecursionMath.LatticeBound

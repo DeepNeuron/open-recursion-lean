@@ -42,7 +42,7 @@ dependencies out of the default build.
 | --- | --- |
 | `OpenRecursion` | 19 modules covering accountability, resources, representation, allocation and evidence |
 | `Certificates` | Six computationally intensive finite experiments from PARALLAX-022 through 027 |
-| `OpenRecursionMath` | 24 Mathlib modules including Boolean influence and signed interactions, in the [math package](math) |
+| `OpenRecursionMath` | 25 Mathlib modules including Boolean influence and signed interactions, in the [math package](math) |
 
 For the Mathlib package use a separate dependency entry in your Lake project.
 
@@ -190,6 +190,15 @@ the triangle applies with any number of extra signs. Weak bridges still
 let connected scores approach 16/9. The [proof guide and experiments](research/collective-order)
 distinguish exact enumerations, [Lean implications](math/OpenRecursionMath/Collective.lean)
 and searches. General asymmetric connected interactions remain open.
+
+## Disorder and geometric frustration
+
+On up to nine signs, beating 16/9 requires more than twelve effective
+edges, measured by the inverse participation ratio of squared weights.
+On seven and eight fully active signs the exclusion is strict. The
+[Lean proof](math/OpenRecursionMath/Disorder.lean) takes the graph moment
+and row identities as inputs. See the [derivation and experiments](research/anisotropic-disorder)
+for the stronger two-step criterion and the remaining cases.
 
 ## Check a checkout
 
