@@ -416,6 +416,10 @@
     {
       "path": "math/OpenRecursionMath/LatticeBound.lean",
       "packaged_sha256": "c213408220e3b8ed665793bbc0f3fc299fc661149396370d5bf056e2c3d18f39"
+    },
+    {
+      "path": "math/OpenRecursionMath/Recurrent.lean",
+      "packaged_sha256": "962fb70451824c99c651b449acbac07de4be8e2ef0c1919bd1e488f09d7e4abe"
     }
   ]
 }

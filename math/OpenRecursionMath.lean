@@ -10,6 +10,7 @@ import OpenRecursionMath.LatticeBound
 import OpenRecursionMath.Moments
 import OpenRecursionMath.Overlap
 import OpenRecursionMath.QuarticEscape
+import OpenRecursionMath.Recurrent
 import OpenRecursionMath.Rank
 import OpenRecursionMath.Representation
 import OpenRecursionMath.Slack

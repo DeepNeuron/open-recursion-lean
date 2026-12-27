@@ -42,7 +42,7 @@ dependencies out of the default build.
 | --- | --- |
 | `OpenRecursion` | 19 modules covering accountability, resources, representation, allocation and evidence |
 | `Certificates` | Six computationally intensive finite experiments from PARALLAX-022 through 027 |
-| `OpenRecursionMath` | 22 Mathlib modules including Boolean influence and signed interactions, in the [math package](math) |
+| `OpenRecursionMath` | 23 Mathlib modules including Boolean influence and signed interactions, in the [math package](math) |
 
 For the Mathlib package use a separate dependency entry in your Lake project.
 
@@ -169,6 +169,18 @@ The [integer cone computation and experiments](research/dynamic-lattices)
 supply the local certificates outside Lean. A corrected parity bound covers
 adjacent corners on rings of length at least four. Direct 20-bit replay checks
 28 snapshots.
+
+## Recurrent twisted rings
+
+[Recurrent](math/OpenRecursionMath/Recurrent.lean) proves that matching
+endpoints keep nonlinear matrix feedback quadratic at every finite tick.
+Unrestricted transport realizes any target matrix in two ticks. A planted
+two-ring control attains 16/9.
+
+For all six-sign pair quadratics with a free offset, an
+[exact polytope traversal](research/recurrent-rings) gives 26 vertex orbits.
+Lean checks the load table and derives the floor given vertex coverage.
+The traversal is external. Larger rings are computational experiments.
 
 ## Check a checkout
 
