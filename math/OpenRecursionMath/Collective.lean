@@ -120,5 +120,38 @@ theorem bridge (m k : ℝ) (hm : 1 ≤ m) (hk : 0 < k) :
   apply (lt_div_iff₀ (pow_pos hp 2)).mpr
   linarith only [hh, mul_nonneg hk.le (sq_nonneg (4*m+k))]
 
+section Coverage
+
+variable {J E : Type} [Fintype J] [Fintype E]
+variable (w : E → ℝ) (v : J → E → ℝ) (c : J → ℝ)
+    (nn : ∀ j, 0 ≤ c j) (one : ∑ j, c j = 1)
+    (cover : ∀ e, ∑ j, c j * v j e = w e)
+    (pos : 0 < ∑ e, w e ^ 2) (D : ℝ)
+
+include nn one cover pos in
+theorem seven_certificate
+    (load : 2 * (∑ e, w e ^ 2) ≤ 7*D)
+    (table : ∀ j, ∃ p ∈ seven, ∑ e, v j e ^ 2 = (p.1 : ℝ)/p.2) :
+    864/343 ≤ 4*D/(∑ e, w e ^ 2)^2 := by
+  apply seven_bound _ _ pos load
+  apply convex_energy w v c _ nn one cover
+  intro j
+  obtain ⟨p,hp,h⟩ := table j
+  rw [h]
+  simpa using rational_bound (checked.1 p hp) (by decide)
+
+include nn one cover pos in
+theorem eight_certificate
+    (load : 2 * (∑ e, w e ^ 2) ≤ 8*D)
+    (table : ∀ j, ∃ p ∈ eight, ∑ e, v j e ^ 2 = (p.1 : ℝ)/p.2) :
+    2 ≤ 4*D/(∑ e, w e ^ 2)^2 := by
+  apply eight_bound _ _ pos load
+  apply convex_energy w v c _ nn one cover
+  intro j
+  obtain ⟨p,hp,h⟩ := table j
+  rw [h]
+  simpa using rational_bound (checked.2.1 p hp) (by decide)
+
+end Coverage
 end
 end OpenRecursion.Math.Collective

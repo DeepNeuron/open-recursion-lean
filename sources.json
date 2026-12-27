@@ -423,7 +423,7 @@
     },
     {
       "path": "math/OpenRecursionMath/Collective.lean",
-      "packaged_sha256": "a0ba27eee4806d2f0f40c8e728a6f42574b92c11f2c82aa142c2112f55519dfc"
+      "packaged_sha256": "92b0137083982d0b4a3a2e1d641eaef6085b1c75b39718036e71ae37578f2c42"
     }
   ]
 }

@@ -166,6 +166,8 @@ open OpenRecursion.Math.Collective
 #print axioms convex_energy
 #print axioms seven_bound
 #print axioms eight_bound
+#print axioms seven_certificate
+#print axioms eight_certificate
 #print axioms separation
 #print axioms near_triangle
 #print axioms OpenRecursion.Math.Collective.join
