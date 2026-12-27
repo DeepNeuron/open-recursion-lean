@@ -108,3 +108,20 @@ example (a b c d : Bool) (r s t : Polarity) :
 #print axioms Blend.floor
 #print axioms Blend.strict
 end NetworkChecks
+
+namespace SurfaceChecks
+open OpenRecursion.Math.SurfaceMatching
+
+example (w : V → V → ℝ) (box : Box w) (diag : ∀ i, w i i = 0)
+    (D : ℝ) (cap : ∀ i, load (mag w) i ≤ D) (pos : 0 < energy (mag w))
+    (live : ∀ i, 0 < load (mag w) i) :
+    16/9 < 8*D / (energy (mag w))^2 := by
+  obtain ⟨le,eq⟩ := tetra_cut w box diag D cap pos
+  refine lt_of_le_of_ne le fun e => ?_
+  obtain ⟨i,h⟩ := eq e.symm
+  exact (live i).ne' h
+
+#print axioms fractional
+#print axioms tetra_cut
+#print axioms symmetric_split
+end SurfaceChecks

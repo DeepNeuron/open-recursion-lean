@@ -408,6 +408,10 @@
     {
       "path": "math/OpenRecursionMath/TriangleNetwork.lean",
       "packaged_sha256": "51711bc37ba73e483c08c3f58ba6db6f087f2105fb9c237ae2dcf5b932a2e77c"
+    },
+    {
+      "path": "math/OpenRecursionMath/SurfaceMatching.lean",
+      "packaged_sha256": "1ccb02bef52bf23da0d8b35dfcf530f3d57c01adee77bd4d4a95ec43cfeebfc1"
     }
   ]
 }
