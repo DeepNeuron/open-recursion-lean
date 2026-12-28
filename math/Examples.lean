@@ -141,3 +141,19 @@ open OpenRecursion.Math.LatticeBound
 #print axioms midpoint
 
 end LatticeChecks
+
+namespace RecurrentChecks
+open OpenRecursion.Math.Recurrent
+
+#print axioms transport
+#print axioms endpoint
+#print axioms readout
+#print axioms checked
+#print axioms fee_budget
+#print axioms vertex
+#print axioms score
+#print axioms two_ticks
+#print axioms planted_eq
+#print axioms attained
+
+end RecurrentChecks
