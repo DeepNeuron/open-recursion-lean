@@ -932,6 +932,46 @@
     {
       "path": "math/OpenRecursionMath/MoveData/points.txt",
       "packaged_sha256": "651434df118ad3e66244765e3ba7180e44aff06242954d4e048775aa85c29cc6"
+    },
+    {
+      "path": "math/OpenRecursionMath/LoopBound.lean",
+      "packaged_sha256": "961b369074ecc4e07a5955dc605b7786956a62737ff35cce36c7f8c96c2e9843"
+    },
+    {
+      "path": "math/OpenRecursionMath/LoopChain.lean",
+      "packaged_sha256": "cffccba70721cd88968ad98b94fa1d94fd4d5c2e1606846ccf11b5de125c5406"
+    },
+    {
+      "path": "math/OpenRecursionMath/LoopCut.lean",
+      "packaged_sha256": "bc74c64f002a91c6946d4240d1c57f6c0393e663838251e446d89fd7475d43b0"
+    },
+    {
+      "path": "math/OpenRecursionMath/LoopFlat.lean",
+      "packaged_sha256": "7c7471b1d4e0bf6c35f792ee6c1f63dffdfd1f694039dab96ed5f1d8fcf9f757"
+    },
+    {
+      "path": "math/OpenRecursionMath/LoopGates.lean",
+      "packaged_sha256": "b2fef9185d3b59ef43189501443335a5b29e7a4557a75ece5110a07a5d4f3c54"
+    },
+    {
+      "path": "math/OpenRecursionMath/LoopHolonomy.lean",
+      "packaged_sha256": "3842de3a9d0eb092f4a473a55b5e36fe9c41020a3cd025a766f4309d20f308b2"
+    },
+    {
+      "path": "math/OpenRecursionMath/LoopPage.lean",
+      "packaged_sha256": "10f3a315764a342f62a68ced8eba605bcbbc5ed2b997fa0bee4d32f65d926be4"
+    },
+    {
+      "path": "math/OpenRecursionMath/LoopPrice.lean",
+      "packaged_sha256": "d8c45544a68bda945992788d187dd17f8cd0208c906a5cd56ea165b436b0ee74"
+    },
+    {
+      "path": "math/OpenRecursionMath/LoopReserve.lean",
+      "packaged_sha256": "a783ad3eceed9c59d7803aeda699a58b511be0456b12fd04bb289a9a48254543"
+    },
+    {
+      "path": "math/OpenRecursionMath/LoopWitness.lean",
+      "packaged_sha256": "908d444ac388ee45db5897c37a359d9e5a0e7eea1c339cb897a981ae16106b7a"
     }
   ]
 }

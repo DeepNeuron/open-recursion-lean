@@ -1,0 +1,11 @@
+24 full-cube checks passed
+weighted gates 97620 nonzero signed lists passed
+exact 3 pages 531440 nonzero, floor 16/9 ties 64 positive opening gaps 363008 min among gaps 16/9
+exact 4 pages 1048576 nonzero, floor 16/5 ties 0 positive opening gaps 672256 min among gaps 16/5
+LP pages=3 signs=12 solves=40 max_L=3.000000000 min_score=1.777777778 gaps=20
+LP pages=4 signs=16 solves=40 max_L=3.000000000 min_score=1.777777778 gaps=5
+LP pages=5 signs=20 solves=40 max_L=3.000000000 min_score=1.777777778 gaps=5
+LP pages=6 signs=24 solves=40 max_L=2.828427125 min_score=2.000000000 gaps=10
+LP pages=8 signs=32 solves=40 max_L=2.828427125 min_score=2.000000000 gaps=0
+LP pages=12 signs=48 solves=40 max_L=2.828427125 min_score=2.000000000 gaps=5
+LP pages=16 signs=64 solves=40 max_L=2.828427125 min_score=2.000000000 gaps=5

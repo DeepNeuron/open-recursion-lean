@@ -1,0 +1,299 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{RGB}{22,72,92}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,pdftitle={Closing the chain}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsf{OPEN RECURSION \quad / \quad PAPER I.3}}
+\fancyhead[R]{\small\textsf{Closing the chain}}
+\fancyfoot[L]{\footnotesize\textsf{Research draft \quad 28 December 2026}}
+\fancyfoot[R]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Inf}{\operatorname{Inf}}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\noindent{\huge\bfseries\color{ink} Closing the chain\par}
+\smallskip
+\noindent{\Large Holonomy, boundary incompatibility and collective escape\par}
+\medskip
+\noindent{\large Open Recursion \quad\textbar\quad Parallax Mathematics}\par
+\begin{abstract}
+Closing a path of quadratic interactions can halve its maximum absolute
+value. We give a three-page example where this happens at score $16/9$.
+We prove that no ring of at least 400 six-sign pages can go below that
+score. At every length, a violation requires a quantitative increase
+upon opening at \emph{every} cut. For weighted directed gates we prove
+the stronger floor $4(n-1)^2/n^2$ for all $n\ge3$. The general case
+from 3 through 399 pages remains open.
+\end{abstract}
+
+\section{What changes on a ring?}
+Let $S_i=(a_i,b_i)$ and $P_i$ be disjoint pairs of signs, indexed
+cyclically modulo $n\ge3$. Write
+\[
+ f=\sum_i g_i(S_i,S_{i+1},P_i),\qquad |f|\le1.
+\]
+A page $g_i$ has a constant and arbitrary real pair terms. Place the
+combined edge within $S_i$ on page $i-1$, leaving its incoming coefficient
+zero on page $i$. This preserves $f$. No further identifications are
+allowed. Write $w_{jk}$ for the resulting edge coefficients and put
+\[
+ m_j=\sum_{k\ne j}w_{jk}^2,\quad M=\max_j m_j,\quad
+ V=\tfrac12\sum_j m_j>0,\quad L=\sum_j\sqrt{m_j},\quad
+ \rho=\frac{4M}{V^2}.
+\]
+Under uniform independent signs, distinct pair monomials are orthogonal.
+Thus $\operatorname{Var}(f)=V$. Flipping $j$ doubles each incident term
+in the difference, giving mean squared change $4m_j$.
+The inequality $2V\le\sqrt M L$ gives $\rho\ge16/L^2$.
+
+Opening before page $i$ makes its incoming signs independent of the
+final outgoing signs. Keep the original constant and let $R_i$ be the
+maximum absolute value after opening. For $t$ a local assignment let
+$\bar t$ negate both incoming signs. Set
+\[
+ d_i=\max_t |g_i(t)-g_i(\bar t)|,\qquad \delta=\min_i d_i .
+\]
+The coefficient loads in our bounds always belong to the closed ring.
+
+\newpage
+\section{Two ways that a boundary can fail}
+\paragraph{Orientation.}
+Encode signs by bits. The sector of a pair $(a,b)$ is $a\oplus b$.
+For a step from $(a,b)$ to $(c,d)$ retain the bit $a\oplus c$ as well
+as the two sectors. Let $k$ be the XOR of these step bits along a path.
+We call this accumulated change of orientation the holonomy.
+
+\begin{lemma}
+A sequence of local assignments with matching consecutive sectors can
+be oriented, preserving each value, to realize prescribed endpoints
+with those sectors exactly when their first bits differ by $k$.
+In particular a return to the starting sector closes exactly for $k=0$.
+\end{lemma}
+\begin{proof}
+Negating all six signs preserves the value and the step bit.
+Given the incoming pair, exactly one of the two orientations realizes it.
+Propagate this choice. The first bit telescopes by XOR and the sector
+then determines the second bit. Conversely any actual walk supplies
+these records. This is \texttt{lift\_iff} and \texttt{holonomy} in Lean.
+\end{proof}
+
+For example, take three bonds with value
+\[
+ f=\tfrac12-\tfrac12(a_1a_2+a_2a_3+a_3a_1).
+\]
+An even number of disagreements gives $f=\pm1$. Three disagreements
+are possible with equal endpoint sectors on the open path, giving
+$f=2$ and $k=1$. A calculation retaining only the sector admits a
+spurious extremum. This example uses only the first sign on each pair.
+
+\paragraph{Incompatible sectors.}
+A different obstruction is visible even before tracking orientation.
+On three pages put
+\[
+ G_i=\tfrac14(a_i+b_i)(a_{i+1}-b_{i+1}).
+\]
+A nonzero term requires equal signs at its input and opposite signs at
+its output. No adjacent terms can both be active. Thus the closed
+maximum absolute value is one. On the path, terms one and three can
+both equal one while the second vanishes. The maximum becomes two.
+
+Each of the six active signs has four incident coefficients of
+magnitude $1/4$. Hence $m_j=1/4$ on these signs, $V=3/4$, $L=3$
+and $\rho=16/9$. This example defeats an argument that opens the ring
+for free. It also rules out a strict score improvement from a positive
+opening gap alone. The two examples isolate distinct failures.
+
+\newpage
+\section{A bound at every cut}
+\begin{theorem}\label{th:main}
+For every cut $i$ of a ring in Section 1,
+\[
+ L+\frac{3n}{400}\delta \le 3R_i,\qquad R_i\le1+d_i.
+\]
+Consequently $B=3+3(400-n)\delta/400$ is positive and
+$\rho\ge16/B^2$. In particular $\rho\ge16/9$ for $n\ge400$,
+strictly if $n>400$ and $\delta>0$. At any length, a violation
+requires $R_i>1+n\delta/400$ for every $i$ and $\delta>0$.
+\end{theorem}
+
+\paragraph{Repairing one cut.}
+At fixed remaining signs the first page has form $C+u a+v b$
+in the two incoming signs. This is where the edge convention matters.
+All four values have common midpoint $C$ under simultaneous reversal.
+Any two differ by at most $2(|u|+|v|)\le d_i$. Replace the incoming
+pair by the final outgoing pair. The repaired value is bounded by one,
+so $R_i\le1+d_i$.
+
+\paragraph{Distributing the open bound.}
+Use Paper I.2's path decomposition \cite{path}. For clarity, write
+$s,t\in\{-1,1\}$ for the products of the two signs at the incoming
+and outgoing ends of a page. The open path can be split into adjusted
+pages with budgets
+\[
+ |g+C+A s+D t|\le r+p s+q t,\qquad \sum r=R_i.
+\]
+Indeed, if the remaining suffix after this page has conditional
+center $m_0+m_1t$ and half-range $h_0+h_1t$, take its two extrema
+in the current path bound. Each is attainable at either orientation
+by global sign reversal. The current base allowance drops by $h_0$.
+The page receives $+m_1t$ inside and $-h_1t$ on the right. The suffix
+receives the opposite adjustments and base $h_0$. Iteration ends
+with zero adjustments on the external ends.
+
+All four sector pairs occur. Nonnegativity of the four allowances gives
+$|p|+|q|\le r$. Reversing both incoming signs preserves the adjustments
+and the allowance, so $d_j\le4r$ on page $j$. In particular each
+page has $r\ge\delta/4$. The next step recovers a part of these
+allowances while joining the physical sites.
+
+\newpage
+\section{A uniform saving on one side of each join}
+At each site of an adjusted page, write $e$ for the coefficient to
+its paired sign and $U$ for the sum of squares on its other edges.
+Let $\tau$ be $|p|$ on the incoming pair, $|q|$ on the outgoing pair,
+and zero on the private pair. For nonnegative $a,c$ with $a^2+c^2\le1$
+use the fee
+\[
+ F=a\sqrt U+c|e|+\tfrac12(1-2a^2-c^2)\tau.
+\]
+Call a site marked when $2a^2+c^2\le1$.
+\begin{lemma}\label{lem:reserve}
+The six fees sum to at most $3r$. If any site is marked they
+sum to at most $147r/50$.
+\end{lemma}
+\begin{proof}
+Dropping the nonnegative $\tau/40$ from the Paper I.2 price proves
+the first claim. For the second we describe the additional finite checks
+in \texttt{LoopReserve}, \texttt{LoopFlat} and \texttt{LoopPrice}.
+For a representative in integer coordinates with at least one nonzero
+tilt, put $u=U+e^2$, $m=\max(1,\lfloor\sqrt u\rfloor-\lfloor3\tau/2\rfloor)$.
+Completing squares in $a,c$ gives
+\[
+ 2F\le m+\tau+\frac{u(m+\tau)+e^2\tau}{(m+\tau)(m+2\tau)}.
+\]
+Round this right side upward to $K$. The new integer tests give
+$25\sum K\le147r$ on the nonflat representatives among all 638
+two-tilt seeds and 234 one-tilt seeds of \cite{glue}. The checks survive the
+symmetries by permutation of the site data.
+
+At zero tilts normalize to $r=1$. Paper I \cite{six} bounds the
+nontriangle representatives by $17/6$. On a triangle each load is
+$1/4$ and $e^2\le1/16$. A marked site's contribution is at most
+$\sqrt{U/2+e^2}\le\sqrt{5/32}<11/25$ by Cauchy--Schwarz.
+The other five each contribute at most $1/2$.
+
+For fixed weights, support the norms and absolute edge terms by linear
+forms at the point under test and fix tilt signs. Scale the form by
+$50/49$ and use the support and clipping lemmas of \cite{path}.
+Clipping at either tilt axis uses the one-tilt check and their
+intersection uses the flat check above. This extends the bound to the
+whole budget, including the zero-radius case by homogeneity and
+continuity.
+\end{proof}
+
+\newpage
+\section{Closing the fees and ruling out weighted gates}
+\begin{proof}[Completion of Theorem~\ref{th:main}]
+At a shared site join the two records $(U,e)$ and $(U',e')$. The shifts
+cancel on the partner edge and all other incident edges are distinct.
+For $h=\sqrt{U+U'+(e+e')^2}>0$ choose
+\[
+ a=\sqrt U/h,\quad a'=\sqrt{U'}/h,\qquad c=c'=|e+e'|/h.
+\]
+Then $a^2+(a')^2+c^2=1$. The tilt terms cancel, the two fees cover $h$
+and at least one side is marked. At $h=0$ use zero weights on both
+sides. This works even at the opened cut where the tilts vanish.
+On private signs choose weights realizing the row norm.
+
+Count a mark only at the first sign of each separator, on one marked
+side. There are $n$ such marks and a page receives at most two. By
+Lemma~\ref{lem:reserve}, it can give back $3r/100$ per counted mark,
+at least $3\delta/400$. Summing proves the first inequality. Cut at a
+minimizer of $d_i$ and apply the repair bound. Then $0<L\le B$, which
+gives the claims by Section 1.
+\end{proof}
+
+\begin{theorem}
+For $f=C+\sum_i \lambda_iG_i$ with the gates of Section 2, arbitrary
+real weights and $|f|\le1$, the score satisfies
+$\rho\ge4(n-1)^2/n^2$ whenever $V>0$. The floor is strictly above $16/9$ for $n>3$.
+\end{theorem}
+\begin{proof}
+Set $x_i=|\lambda_i|$, $E=\sum x_i^2$ and
+$P=\sqrt{2\max_i(x_i^2+x_{i+1}^2)}$. Then $V=E/4$,
+$M=P^2/16$ and $\rho=4P^2/E^2$. Every independent set of cycle
+positions has total weight at most one. To see this, make exactly its
+output pairs opposite and every other pair equal. These and only these
+gates fire. Their signs are independently choosable since their endpoint
+pairs are disjoint. Both extremes must fit the bound with the same $C$.
+
+Delete any one position. On the remaining path each neighboring sum is
+at most $P$. We claim that if independent sums are bounded by $a$
+on a path starting at $x$ and by $b\le a$ after dropping $x$, its sum
+of squares is at most $Pb+x(a-b)$. The singleton case uses $x\le a,P$.
+For next entry $y$, use induction on the suffix with bounds $b$ and
+$d=\min(b,a-x)$. The result follows from
+$x^2+Pd+y(b-d)\le Pb+x(a-b)$ using $x+y\le P$.
+Taking $a=b=1$ and summing the deletion bounds gives
+$(n-1)E\le nP$.
+\end{proof}
+
+\newpage
+\section{Independent tests and formal scope}
+A separate program evaluates full values on signs, without the page
+price certificates. With unscaled range width $W$ the optimally centered
+and scaled score is $MW^2/V^2$. The grid comparison uses integer
+arithmetic. Each ring is tested at a fixed opening and the gap here
+means a strict increase in \emph{width}, allowing separate recentering.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\hline
+Coefficient family & Nonzero & Gaps & Minimum & Ties at $16/9$\\
+\hline
+3 pages, ternary & 531,440 & 363,008 & $16/9$ & 64\\
+4 pages, binary signs & 1,048,576 & 672,256 & $16/5$ & 0\\
+\hline
+\end{tabular}
+\end{center}
+The first grid varies all twelve between-pair edges in
+$\{-1,0,1\}$. The second varies sixteen between-pair and four
+within-pair edges in $\{-1,1\}$. Neither grid uses private signs.
+A separate test at lengths 3 through 7 compares the independent-set
+recurrence to enumerated gate outputs on 97,620 nonzero weight lists
+over $\{-2,-1,0,1,2\}$.
+
+For unrestricted pages, 280 numerical linear programs at lengths
+$3,4,5,6,8,12,16$ search the bounded coefficient polytope.
+Eight random objectives per size each start five solves, updating the
+objective toward larger $L$. A four-state recurrence recomputes both
+extrema. Full-cube checks on 24 additional integer rings compare range,
+variance and all flip moments. No search found $\rho<16/9$. The search
+is biased toward exposed points with large $L$ and cannot certify a
+continuous minimum.
+
+\paragraph{What Lean checks.}
+The \href{https://github.com/DeepNeuron/open-recursion-lean/tree/paper/closing-the-chain/research/closing}{repository}
+contains the coefficient theorem, orientation equivalence, two examples,
+and the weighted path and deletion inequalities. The reduction from
+weighted gates to the deletion hypotheses and the general Fourier moment
+identification are given on paper. The finite checks use
+\texttt{native\_decide}, trusting the compiler and runtime through
+\texttt{Lean.ofReduceBool}. The length cutoff is sufficient.
+Its optimal value and the unrestricted short-ring question remain open.
+
+\begingroup\small
+\begin{thebibliography}{3}
+\bibitem{six} Open Recursion. \href{https://github.com/DeepNeuron/open-recursion-lean/pull/10}{Paper I. Sharp influence bounds and stability for six-sign pair quadratics}, 2026.
+\bibitem{glue} Open Recursion. \href{https://github.com/DeepNeuron/open-recursion-lean/pull/11}{Paper I.1. Two-site gluing and conditional frustration}, 2026.
+\bibitem{path} Open Recursion. \href{https://github.com/DeepNeuron/open-recursion-lean/pull/12}{Paper I.2. Moving separators, frustrated chains and the failure of local pricing}, 2026.
+\end{thebibliography}
+\endgroup
+\noindent{\footnotesize OpenAI Codex assisted with mathematics, implementation, testing
+and writing. Human review and priority assessment remain open.}
+\end{document}

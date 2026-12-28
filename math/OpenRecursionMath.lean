@@ -26,3 +26,5 @@ import OpenRecursionMath.Walsh
 import OpenRecursionMath.SixPaper
 import OpenRecursionMath.GlueSharp
 import OpenRecursionMath.MoveExamples
+import OpenRecursionMath.LoopGates
+import OpenRecursionMath.LoopHolonomy
