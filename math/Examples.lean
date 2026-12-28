@@ -201,3 +201,24 @@ open OpenRecursion.Math.Six
 #check OpenRecursion.Math.Six.exactly_960
 #check OpenRecursion.Math.Six.score_stable
 end PaperOneChecks
+
+namespace TwoSiteChecks
+open OpenRecursion.Math.Glue
+
+#check no_escape
+#check OpenRecursion.Math.Glue.endpoint
+#check OpenRecursion.Math.Glue.quantitative
+#check frustration
+#check penalty_sharp
+#check escape_cost
+
+-- The last page has no intermediate cuts. Independently alter the center,
+-- remove a destination and damage the initial frame.
+private def samplePage := batch8[51]?.getD ""
+example : trial 233 samplePage = true := by native_decide
+example : trial 232 samplePage = false := by native_decide
+example : trial 233 (samplePage.trim.dropRight 8) = false := by native_decide
+example : trial 233 ("0 " ++ samplePage) = false := by native_decide
+example : (∀ t, |output gatePage t| ≤ 1) ∧ excess gatePage = 1 ∧
+    L gatePage + gap * excess gatePage = 3 := penalty_sharp
+end TwoSiteChecks

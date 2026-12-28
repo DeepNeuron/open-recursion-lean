@@ -185,6 +185,15 @@ classifies all 960 optimizers and proves linear stability, including the
 offset. Its finite tests use `native_decide`. Larger rings remain
 computational experiments.
 
+## Two-site gluing
+
+[Paper I.1](research/two-site) extends the floor to any finite collection
+of six-sign pages sharing the same two sites and otherwise disjoint.
+The conditional half-ranges give a sharp penalty when the pages favor
+incompatible terminal parities. Lean proves the result on the physical
+cube, including the shared edge and constant. Changing separators and
+larger pages remain open here.
+
 ## Irreducible collective order
 
 For connected signed-transitive quadratic interactions the sharp scores

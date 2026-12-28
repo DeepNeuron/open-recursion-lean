@@ -1,0 +1,293 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{RGB}{22,72,92}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Two-site gluing, conditional frustration and the minimum cost of collective escape}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsf{OPEN RECURSION \quad / \quad PAPER I.1}}
+\fancyhead[R]{\small\textsf{Two-site gluing}}
+\fancyfoot[L]{\footnotesize\textsf{Research draft \quad 28 December 2026}}
+\fancyfoot[R]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Inf}{\operatorname{Inf}}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\noindent{\huge\bfseries\color{ink} Two-site gluing, conditional frustration\\[3pt]
+and the minimum cost of collective escape\par}
+\medskip
+\noindent{\large Open Recursion \quad\textbar\quad Parallax Mathematics}\par
+\begin{abstract}
+We prove a dimension-independent influence estimate for sums of pair
+quadratics sharing the same two signs. Each summand has up to four private
+signs. Conditioning on the product of the common signs exposes the only
+two sectors that must agree. Opposite preferences can reduce total range,
+but this reduction incurs a sharp penalty in the sum of square roots of
+influences. A single scalar multiplier converts a finite two-page calculation
+into a bound for every finite number of pages. The proof is formalized in
+Lean with checked finite certificates.
+\end{abstract}
+
+\section{The question}
+Take independent uniform signs $a,b$ and disjoint private sign sets
+$Y_i$, $1\le i\le m$, where $m\ge1$ and $|Y_i|\le4$. A \emph{page}
+$f_i$ is a real constant plus arbitrary pair terms on $\{a,b\}\cup Y_i$.
+Set $f=\sum_i f_i$ and assume $|f|\le1$ pointwise. Repeated contributions
+to $ab$ are added before squaring. Neither the pages nor their individual
+coefficients need be bounded by one. We allow missing edges throughout.
+
+For a coordinate $j$, let $x^{(j)}$ denote a flip. Use the normalization
+\[
+ m_j=\Inf_j(f)=\mathbb E[(f(x)-f(x^{(j)}))^2]/4,\quad
+ L=\sum_j\sqrt{m_j},\quad M=\max_j m_j,\quad V=\Var(f).
+\]
+For $V>0$ write $\rho=4M/V^2$. The search for small maximum influence
+in bounded polynomials motivates this normalization \cite{sy}. Paper I
+\cite{one} proves $L\le3$ for one page and classifies its optimizers.
+Here the number of physical coordinates can grow without bound.
+
+If pages share just one sign, reversing all signs of a page preserves
+its value and can align any choice of extrema. With two signs that
+operation preserves the product $ab$. This leaves a genuine obstruction.
+For example $(a+b)u/2$ and $(a-b)v/2$ each have half-range one, yet
+their sum also has half-range one. Can that cancellation lower the score
+below $16/9$?
+
+\newpage
+\section{A sharp obstruction}
+For $s=\pm1$ let $R_i^s$ be half the range of $f_i$ with $a=1,b=s$.
+Define the excess of the larger conditional radii over the unit budget by
+\[
+ E=\left(\sum_i\max(R_i^+,R_i^-)-1\right)_+,\qquad \kappa=3-2\sqrt2 .
+\]
+Changing how the direct edge and constant are distributed among pages has
+no effect on these radii. In each sector the private inputs can be chosen
+independently, so $\sum_i R_i^s\le1$. In particular $0\le E\le1$.
+The positive part accounts for unused range. A conflict of preferences
+alone need not make $E$ positive.
+\begin{theorem}\label{main}
+For every such sum,
+\[
+ \boxed{\,L+\kappa E\le3\,}\qquad
+ \rho\ \ge\ \frac{16}{(3-\kappa E)^2}\ \ge\ \frac{16}{9}\quad(V>0).
+\]
+The coefficient $\kappa$ is best possible. The score floor is sharp.
+\end{theorem}
+For the complementary example above, $E=1$ and the four
+nonzero loads are all $1/2$. Hence $L=2\sqrt2$, $V=1$ and $\rho=2$.
+At the other endpoint take a single triangle
+$T=\frac14\sum_{i=0}^2(u_i+v_i)(u_{i+1}-v_{i+1})$ on three cyclic
+sign pairs. At most one term is active. Its six loads are $1/4$,
+giving $L=3$ and $\rho=16/9$. These examples establish sharpness at the
+endpoints. We do not claim the exact optimum at intermediate excess.
+The score implication follows from
+$2V=\sum_j m_j\le\sqrt M L$ by Walsh orthogonality.
+
+\paragraph{The escape budget.}
+For comparison take edge-disjoint components with individual unconditioned
+half-ranges $R_i$, variances $V_i$ and global half-range $R\le1$. Put
+$\Gamma=\sum_iR_i-R$. With positive variance, a strict improvement
+$\rho<16/9$ requires
+\[
+ 3\sqrt M\,\Gamma > \sum_i(3R_i\sqrt M-2V_i).
+\]
+Indeed $V=\sum_i V_i$ and $2V>3\sqrt M$. For components on at most
+six signs each summand on the right is nonnegative by centering, rescaling
+and applying Paper I. This accounting identity by itself does not
+exclude escape. Theorem~\ref{main} does, even when several pages use $ab$.
+Here $E$ and $\Gamma$ measure different quantities.
+
+\newpage
+\section{The two-sector box}
+Use coordinates $z=(w,c,t)$ for the fifteen lexicographically ordered
+edge weights, the constant, and an auxiliary tilt. Write $g_z$ for
+the page polynomial, independent of $t$. Define
+\[
+ B(r)=\{z: |g_z(a,b,Y)|\le r+t\,ab\text{ for every input}\}.
+\]
+We first produce $z_i\in B(r_i)$ representing the original sum with
+$\sum_i r_i=1$ and $\sum_i t_i=0$. In each sector the sum of the
+intervals of extrema is contained in $[-1,1]$. Enlarge one interval
+at each end by the unused slack so that the sums of the lower and
+upper endpoints become $-1$ and $1$. The new radii $u_i^\pm$ sum to
+one in each sector and the new centers $c_i^\pm$ sum to zero.
+Subtract $(c_i^++c_i^-)/2+(c_i^+-c_i^-)ab/2$ on page $i$.
+These adjustments cancel globally. Put
+\[
+ r_i=(u_i^++u_i^-)/2,\qquad t_i=(u_i^+-u_i^-)/2 .
+\]
+Since $r_i+|t_i|\ge\max(R_i^+,R_i^-)$, we have $E\le\sum_i|t_i|$.
+
+\paragraph{Local data.}
+Let $P(z)$ sum the square roots of the four private loads, let $U(z)$
+sum the squares of the eight edges joining a terminal to a private sign,
+and let $D(z)=|w_{ab}|$. Write $A(z)=|t|$. Padding adds zero terms.
+\begin{lemma}\label{finite}
+There is a finite $K\subset B(1)$ on which every linear functional
+achieves its maximum over $B(1)$. For $x,y\in K$ and $p=A(x)>0$,
+$q=A(y)>0$,
+\begin{align*}
+ qP(x)+pP(y)&+\big[2(q^2U(x)+p^2U(y))\\
+ &\hspace{22mm}+4(qD(x)+pD(y))^2\big]^{1/2}
+ \ \le\ 2\sqrt2\,(q+p).
+\end{align*}
+\end{lemma}
+The certificate is described in Section~\ref{cert}. On distinct pages
+the private loads stay separate. The two common loads sum to at most
+$q^2U(x)+p^2U(y)+2(qD(x)+pD(y))^2$. Cauchy's inequality bounds
+the sum of their square roots by the displayed radical. For two points
+on the \emph{same} page this argument would double-count private sites.
+There we use Paper I directly.
+
+\newpage
+\section{One multiplier controls all pages}
+Choose linear forms $\ell_i$ supporting $L$ at the adjusted collection,
+so that
+\[
+ \sum_i\ell_i(z_i)=L,\qquad \sum_i\ell_i(y_i)\le L((y_i)_i)
+ \quad\text{for all collections }(y_i)_i .
+\]
+Indeed each square root is the norm of a linear row of edge weights.
+Take the inner product with its normalized row, choosing zero at zero
+rows, then group terms by page. This also treats the common edge as one
+coefficient.
+
+Choose $\eta_i=\kappa\,\mathrm{sgn}(t_i)$ and put
+$F_i(y)=\ell_i(y)+\eta_i t(y)$. We seek one $\lambda\in\R$ such that
+\[
+ F_i(y)\le 3+\lambda t(y) \qquad (i\le m,\ y\in K).
+\]
+At tilt zero this follows from Paper I. Positive tilts impose lower
+bounds on $\lambda$, and negative tilts impose upper bounds.
+It suffices to compare every lower bound with every upper bound.
+For $t(x)=p>0$ and $t(y)=-q<0$, compatibility is exactly
+\[
+ q F_i(x)+p F_j(y)\le 3(q+p).
+\]
+If $i=j$, the tilt terms cancel. The page $qx+py$ lies in $B(q+p)$
+with tilt zero. By scaling Paper I and using the supporting form, its
+contribution is at most $3(q+p)$.
+
+If $i\ne j$, Lemma~\ref{finite} bounds the unpenalized contribution by
+$2\sqrt2(q+p)$. The penalty terms add at most $2\kappa pq$.
+Both $p$ and $q$ are at most one, hence $2pq\le p+q$. This proves
+compatibility. Taking the largest lower bound gives the required price.
+
+The support property of $K$ extends the inequality to $B(1)$.
+By scaling, $F_i(z_i)\le3r_i+\lambda t_i$. For zero radius this follows
+by applying the inequality at every positive radius and taking the infimum.
+Summing gives
+\[
+ L+\kappa E\ \le\ L+\kappa\sum_i|t_i|
+ \ \le\ 3\sum_i r_i + \lambda\sum_i t_i=3 .
+\]
+This proves Theorem~\ref{main}. The number of pages disappears because
+the compatibility problem has only one free scalar. A network with
+different separators need not have this property.
+
+\newpage
+\section{Certificate and independent attack}\label{cert}
+\paragraph{Support.}
+The set $K$ consists of the symmetry images of the 234 rows in
+\texttt{seeds.txt}. The actions permute the two terminals and the four
+private signs separately, flip input signs and negate output. A terminal
+flip also negates tilt. Feasibility is checked on the signed evaluation
+rows. The common denominator is $232792560$.
+
+For 232 representatives we check that any linear improvement inside
+$B(1)$ implies an improvement to another point of $K$. The 17-dimensional
+checker specializes the cone proof of Paper I. Starting from the dual
+rays of independent active normals, add the remaining constraints by
+cuts. Every opposite pair at a cut must admit a feasible boundary
+direction whose positive support lies in the union of the two supports.
+This preserves support coverage. Subtracting a supported direction up
+to first contact reduces support and ensures a positive direction exists
+whenever the objective improves. Each final direction is aligned with
+a strictly positive displacement to a certified image. Symmetry
+transports the test. The discovery traversal is untrusted.
+
+The two omitted orbits have no private-private coefficient. Suppose a
+linear form exceeds its maximum $c$ on $K$ at a feasible $x$. Choose
+a signed private edge functional $h$ with $h(x)\ge0$. Some point of
+$K$ has $h>0$ since both signs of that single edge occur. Add the smallest
+nonnegative multiple of $h$ bringing a point with $h>0$ to the ceiling
+$c$. No point exceeds $c$ in $K$, and $x$ still does. The new maximizing
+point has a checked orbit, contradicting its improvement test.
+
+\paragraph{Pairs.}
+The profile $(P,U,D,A)$ is invariant under the actions. For every pair
+with nonzero tilt except the double complementary-gate class, integer
+upper rounding and a squared inequality certify the stronger constant
+$11/4$. The remaining profile has $P=\sqrt2$, $U=2$, $D=0$, $A=1$.
+Substitution gives equality at $2\sqrt2$. This proves Lemma~\ref{finite}.
+
+\paragraph{Independent search.}
+A separate implementation evaluated 539,399 reduced integer cases on
+eight signs. Exactly 77,698 had positive excess. The minimum score in
+that grid was 2. Another 1,080 linear optimizations used 2, 3, 6, 12 and
+24 pages. The best numerical score was $1.777777778$ to nine decimals.
+Neither computation is a premise of the proof.
+
+\newpage
+\section{Reproduction and limits}
+\begingroup\raggedright The repository is
+\href{https://github.com/DeepNeuron/open-recursion-lean}{DeepNeuron/open-recursion-lean}.
+Use branch
+\texttt{paper/two-site-gluing} with Lean and mathlib v4.19.0. Run
+\texttt{bash scripts/check.sh math}. Python is optional. The
+\texttt{research/two-site} directory contains the untrusted discovery
+and generation tools and the independent replay. The theorem namespace
+is \texttt{OpenRecursion.Math.Glue}.\par\endgroup
+
+\begin{center}\small
+\begin{tabular}{ll}
+\hline
+Claim or reduction & Lean declaration\\
+\hline
+Linear support and finite pair bound & \texttt{domination}, \texttt{checked}, \texttt{pair\_bound}\\
+Common price and balancing & \texttt{price}, \texttt{balance}\\
+Allocation and recentering & \texttt{allocate}, \texttt{adjusted}, \texttt{deficit}\\
+Physical polynomial and moments & \texttt{physical}, \texttt{true\_variance}, \texttt{true\_influence}\\
+Main inequalities & \texttt{frustration}, \texttt{quantitative}, \texttt{no\_escape}\\
+Sharp examples & \texttt{penalty\_sharp}, \texttt{endpoint}\\
+Necessary range saving & \texttt{escape\_cost}\\
+\hline
+\end{tabular}
+\end{center}
+
+Finite computations use \texttt{native\_decide}. The main theorem
+depends on \texttt{Lean.ofReduceBool}, \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. Thus Lean's compiler
+and runtime are part of the trust boundary. No enumeration, solver
+correctness or moment assumption is supplied to the final theorem.
+The reported 483,832 distinct images are a discovery diagnostic.
+
+\paragraph{Scope and next question.}
+The estimate concerns the sum of $L^2$ norms of discrete derivatives.
+Bounds for sums of $L^1$ influences \cite{l1} measure a different
+quantity. We make no literature priority claim. The most immediate
+extension is to three pages where the first two share one pair and the
+last two share another. Does the middle page admit compatible prices at
+both interfaces? The present proof leaves that question open.
+
+\begingroup\small
+\begin{thebibliography}{3}
+\bibitem{one} Open Recursion. \emph{Sharp influence bounds and stability
+for six-sign pair quadratics}. Paper I,
+\href{https://github.com/DeepNeuron/open-recursion-lean/pull/10}{PR 10}, 2026.
+\bibitem{sy} Z. Song and S. Yue. \emph{Improved Influence Bounds for
+Bounded Low-Degree Polynomials}.
+\href{https://hexagonmath.org/2612.03302v1}{Hexagon 2612.03302v1}, 2026.
+\bibitem{l1} Y. Filmus, H. Hatami, N. Keller and N. Lifshitz.
+\emph{On the sum of the $L_1$ influences of bounded functions}.
+\href{https://arxiv.org/abs/1404.3396}{arXiv:1404.3396}.
+\end{thebibliography}
+\endgroup
+\noindent{\footnotesize OpenAI Codex assisted in deriving proofs, implementation, testing and writing.
+Human expert review and priority assessment remain open.}
+\end{document}
