@@ -760,6 +760,178 @@
     {
       "path": "math/OpenRecursionMath/GlueVerify.lean",
       "packaged_sha256": "3a1ee869001b8deea1f94a5b4f7e61a7656e9409fdce6de125e19de6a2e0c75c"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveChain.lean",
+      "packaged_sha256": "e857cb7a4dbaf1b323b158640e041fed403794530f8db6a0040940025c1478bf"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveCheck0.lean",
+      "packaged_sha256": "98a960b7fc6ebc4f529577472726edc9fbf1c86a06857d073cd0cb8136ab6267"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveCheck1.lean",
+      "packaged_sha256": "efbe671071b761b7018712c52f9070edc0d13661ae4f2ff539755cdde7ff5116"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveCheck10.lean",
+      "packaged_sha256": "9a9ec278837fc2e3b15fc03fc4d144317ff5f1be67fb5d0cd50e11f662a546f2"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveCheck11.lean",
+      "packaged_sha256": "a17bd0c86fddca3a065fbe83dca5f2b6d7bfef8e7b30b72a057d5efae92a1aad"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveCheck2.lean",
+      "packaged_sha256": "7252b1b980045f34cfd8023961b7006d61afad0e846ced7cf527ac37fe919e2a"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveCheck3.lean",
+      "packaged_sha256": "60fb107d2e7b96cf8b1c5b45d55cd8dd1564dbafe4bcb71f479f4b7cc69e7349"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveCheck4.lean",
+      "packaged_sha256": "001635ea55ef6b8bd3e2abe17a66a2a09a696022c55d8d6e6d46bff5f8cd7420"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveCheck5.lean",
+      "packaged_sha256": "9450e28e0ba712c0d738d191f9f2bfc807b126efab35ccb1082f26502e39c3d2"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveCheck6.lean",
+      "packaged_sha256": "a8dbbbe835b9d2fdf21ae0862c6246c45efef949da598e9334b8fba2661d0d19"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveCheck7.lean",
+      "packaged_sha256": "7989cac2e97b2a7df2ddb95d4dff91b8d28425b90a296e81940cbc56bd53edc1"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveCheck8.lean",
+      "packaged_sha256": "98d3a5eb1123d3935053eea10ece3b4fbafddc989f3ff6f6ea1dc31e66ad4fac"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveCheck9.lean",
+      "packaged_sha256": "e92bfcb8dfabaa4d423613755cb10caf3d651ebb45793e5390de09dca904eb76"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveChecked.lean",
+      "packaged_sha256": "110fffe458307e31c26eaf2305743cc6845d5a1d6f05dfcca91a5eb0d61ab134"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveCone.lean",
+      "packaged_sha256": "ae0312e0bd4b8b780619e4e40a268f968bd1306f2361f19d55f1aa04f38c9f7c"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveExamples.lean",
+      "packaged_sha256": "f4179582943670e083a8eeb71f0791f317ddabb9ed8ce88dfbf9f03364fa74f6"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveFace.lean",
+      "packaged_sha256": "a81e1dce7bdb50b7d62903d82f0ada7abbe297b11d908fee50bc28887990293f"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveFee.lean",
+      "packaged_sha256": "3dba5627abc590e754cbe835cbad74178db608cdd860a24abec7698a39f1824a"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveLocal.lean",
+      "packaged_sha256": "46b58da7e72cecb70870ec631e596b285f6ec3901d7654562aebfbe9b9c404c6"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveMasks.lean",
+      "packaged_sha256": "74eff086370f4d26c4918aec8f92cf2221de82f71e22524979ec4335a152d329"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveModel.lean",
+      "packaged_sha256": "cd13b9c29f3e051c3f7995ac42196cb4c521fcd5863a5fde66015774d8714ec5"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveOrbit.lean",
+      "packaged_sha256": "1a4b83bd38409c4e5d6b7c37c24cbbcb9a8a6c0d8da980130870e26bbf11ab4a"
+    },
+    {
+      "path": "math/OpenRecursionMath/MovePage.lean",
+      "packaged_sha256": "eb8044c53f5c472d416d86dfa4002128cc4a4b22c39004909900ab6e671834d8"
+    },
+    {
+      "path": "math/OpenRecursionMath/MovePath.lean",
+      "packaged_sha256": "e9b0664355a51c99346480c48046f898da77674ae53385b0454149b5519e24f0"
+    },
+    {
+      "path": "math/OpenRecursionMath/MovePort.lean",
+      "packaged_sha256": "eb911819231e054bd7ec8df2f2ff870fc9bafce5fb6b3c6e390f781545e4b763"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveQuadrant.lean",
+      "packaged_sha256": "34abfe9873ffa681921e378f89433660575af76c9c2b640fc653a77444d30f47"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveRows.lean",
+      "packaged_sha256": "b1ffbc3f607f871ac0ccc2424948ca969d78ba10b9522397d0d6d9adfaa0c242"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveSlice.lean",
+      "packaged_sha256": "7fdfa15f714cab3cd2c727f8158ce7ab15f297a02b54cd44ee2edb31958ea2eb"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveSupport.lean",
+      "packaged_sha256": "e1a7063fee8ddaf32b964e971660ca86628a063efae5e2f48269abdad46276b5"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveVerify.lean",
+      "packaged_sha256": "c3796834d37ea722018ba1873ae1dd10f0e465ba2a2b94deb910bf9b344b6869"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveData/batch0.txt",
+      "packaged_sha256": "705358eac43607d8ff4969d71b167030c274345790f216815d75c8dc9dc8e799"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveData/batch1.txt",
+      "packaged_sha256": "58ab51078d20bb7dab88394ddb9c26ed1f4e4d0434220a722a6afb3da5046c18"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveData/batch10.txt",
+      "packaged_sha256": "99d8c56230572998bbd3acce9ef16606def77080e64edcef1c8882b4b43d2cbf"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveData/batch11.txt",
+      "packaged_sha256": "dbff076f13f5cfc02ff90df35e015b16560be2528548fd003d7fc138d16b28bd"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveData/batch2.txt",
+      "packaged_sha256": "aca67f00e75475cc91fc25e7874d6eb794f5a7e9b0e3a771bfc99889a6a74b64"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveData/batch3.txt",
+      "packaged_sha256": "9ee71090d805ae3f6da2837f1aea54b2a8858cd07e6621bbd0dae6419b415bfd"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveData/batch4.txt",
+      "packaged_sha256": "c57bc132b9de210f8aec5127bc7df13ec3f32d1278a883b92b532708e12f8421"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveData/batch5.txt",
+      "packaged_sha256": "d0982f0efd10f270d15da459930844f83ab037d9c9e070c0e3da53cd633f7b19"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveData/batch6.txt",
+      "packaged_sha256": "5298291da621fce680034ea5c4140d6510f9fc615de0f6e120a95376204f12e2"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveData/batch7.txt",
+      "packaged_sha256": "ba9459f61e30bf53d86a5a39dc594c8027d90d7bd57fba73213bec26c3aec7fc"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveData/batch8.txt",
+      "packaged_sha256": "e5bede1686246b450066569dbdce9f2623053ddd4b14b2a3dc7a5d72ed0763e3"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveData/batch9.txt",
+      "packaged_sha256": "51c5a9fe35c26e55066a594bcb0e0ddfae456b055938d3ba592bd49615d17007"
+    },
+    {
+      "path": "math/OpenRecursionMath/MoveData/points.txt",
+      "packaged_sha256": "651434df118ad3e66244765e3ba7180e44aff06242954d4e048775aa85c29cc6"
     }
   ]
 }

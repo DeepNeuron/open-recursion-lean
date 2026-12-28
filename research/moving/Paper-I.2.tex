@@ -1,0 +1,287 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{RGB}{22,72,92}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,pdftitle={Moving separators, frustrated chains and the failure of local pricing}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsf{OPEN RECURSION \quad / \quad PAPER I.2}}
+\fancyhead[R]{\small\textsf{Moving separators}}
+\fancyfoot[L]{\footnotesize\textsf{Research draft \quad 28 December 2026}}
+\fancyfoot[R]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Inf}{\operatorname{Inf}}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\noindent{\huge\bfseries\color{ink} Moving separators, frustrated chains\\[3pt]
+and the failure of local pricing\par}
+\medskip
+\noindent{\large Open Recursion \quad\textbar\quad Parallax Mathematics}\par
+\begin{abstract}
+We prove the sharp score floor $16/9$ for bounded pair quadratics
+supported on an arbitrary finite chain of six-site components. Consecutive
+components share two sites. A middle component meets its neighbors on
+disjoint pairs. A fixed charge for the signed change of conditional
+half-range fails even on a four-site middle component. A price determined
+by the incident edge coefficients succeeds and yields a quantitative
+penalty for conditional asymmetry across the chain.
+\end{abstract}
+\section{The result}
+Let $B_0,\ldots,B_n$ and $Y_1,\ldots,Y_n$ be disjoint pairs of independent
+uniform signs, $n\ge1$. A page $f_i$ consists of a real constant and arbitrary
+real pair terms on $B_{i-1}\cup B_i\cup Y_i$. Absent signs can be padded
+with zero coefficients. Write $f=\sum_i f_i$ and require $|f|\le1$ at every
+input. No individual bound on $f_i$ is imposed.
+
+Combine repeated edge coefficients before squaring. With $w_{jk}$ the
+combined weight, define $m_j=\sum_{k\ne j}w_{jk}^2$, $L=\sum_j\sqrt{m_j}$,
+$M=\max_j m_j$ and $V=\frac12\sum_j m_j$. For $V>0$ the score is
+$\rho=4M/V^2$. Write $R_i^\pm$ for the half-ranges of the suffix
+$f_{i+1}+\cdots+f_n$ conditional on the product of $B_i$ being $\pm1$.
+Let $T=\frac12\sum_{i=1}^{n-1}|R_i^+-R_i^-|$.
+
+\begin{theorem}
+For every such chain,
+\[
+ \boxed{L+T/10\le3}\qquad
+ \boxed{\rho\ge\frac{16}{(3-T/10)^2}\ge\frac{16}{9}\quad(V>0).}
+\]
+The floor $16/9$ is sharp. Positive $T$ gives strict inequality.
+We do not assert optimality of the coefficient $1/10$.
+\end{theorem}
+The statement is independent of length. Its geometric restriction matters.
+Two successive separators cannot share a sign, and the path has no loop.
+
+\newpage
+\section{A local obstruction and a live example}
+Write $s=ab$, $t=cd$ for the two separator products of a middle page.
+Consider the three pages
+\[
+ A=\frac{(a-b)u}{4},\qquad
+ B=\frac{ab-cd-(a+b)(c+d)}{4},\qquad
+ C=\frac{(c-d)v}{4}.
+\]
+Four signs are active on the bridge. The two outer pages favor the
+negative parity of their respective separators.
+
+\begin{center}
+\begin{tabular}{cc|ccc|c}
+$s$ & $t$ & $\max|A|$ & possible $B$ & $\max|C|$ & range of $A+B+C$\\
+\hline
+$+$ & $+$ & $0$ & $\pm1$ & $0$ & $[-1,1]$\\
+$+$ & $-$ & $0$ & $1/2$ & $1/2$ & $[0,1]$\\
+$-$ & $+$ & $1/2$ & $-1/2$ & $0$ & $[-1,0]$\\
+$-$ & $-$ & $1/2$ & $0$ & $1/2$ & $[-1,1]$
+\end{tabular}
+\end{center}
+Here and below the range interval records its endpoints. The bridge obeys
+$|B|\le1/2+s/4+t/4$. Its four loads are $3/16$, so $L(B)=\sqrt3>3/2$.
+The estimate $L(B)\le3r$ fails for a local allowance $r+p s+q t$.
+Even a universal pair of fixed signed prices $\lambda,\mu$ in
+$L(B)\le3r+\lambda p+\mu q$ cannot work. Flipping one sign from each
+separator gives an equally admissible example with the same loads and
+both tilts reversed. Adding the two estimates would give $2\sqrt3\le3$.
+
+The complete chain has four loads $1/4$ and two loads $1/8$. Thus
+$V=5/8$, $\rho=64/25$, and $T=1/2$. This is a genuine interacting
+example where the unpriced local estimate fails while the global
+score lies safely above the floor.
+
+\paragraph{Sharpness and normalization.}
+Take three pairs $(u_i,v_i)$ and
+$f=\frac14\sum_{i=0}^2(u_i+v_i)(u_{i+1}-v_{i+1})$, with cyclic indices.
+At most one term is active, all six loads are $1/4$, and $V=3/4$.
+This gives $16/9$. Classification of genuinely coupled
+optimizers remains open.
+
+For any chain, the half-difference on flipping $j$ equals
+$x_j\sum_{k\ne j}w_{jk}x_k$. Orthogonality gives
+$\Inf_j=\mathbb E[(f(x)-f(x^{(j)}))^2]/4=m_j$ and
+$\Var(f)=\sum_{j<k}w_{jk}^2=V$. The score estimate follows from
+$2V\le\sqrt M L$. When $V>0$, this also gives $3-T/10>0$.
+
+\newpage
+\section{The price of sharing a site}
+On a page use three disjoint pairs and put
+\[
+ |g|\le r+p s+q t,\qquad s,t\in\{-1,1\}.
+\]
+Each site $j$ has a partner edge of signed weight $d_j$ and remaining
+incident squared weight $U_j$. Write $\tau_j=|p|$ on the left pair,
+$|q|$ on the right pair and $0$ on the private pair. The next lemma is
+the local input. Section~\ref{sec:check} gives its finite proof.
+\begin{lemma}\label{lem:fee}
+Choose $a_j,c_j\ge0$ with $a_j^2+c_j^2\le1$, independently at each site.
+Then
+\[
+ \sum_j\left(a_j\sqrt{U_j}+c_j|d_j|+
+       \left(\frac{1-2a_j^2-c_j^2}{2}+\frac1{40}\right)\tau_j\right)
+ \le 3r .
+\]
+\end{lemma}
+\paragraph{Unshared sites.}
+If $\tau=0$, choose $(a,c)$ proportional to $(\sqrt U,|d|)$ to recover
+the exact contribution $\sqrt{U+d^2}$. Choose zero if both entries vanish.
+
+\paragraph{Shared sites.}
+Suppose the two sides of the same physical site have data
+$(U,d)$ and $(U',d')$, with equal absolute tilt $\tau$. Only the
+partner edge occurs twice. The desired contribution is
+\[
+ h=\sqrt{U+U'+(d+d')^2}.
+\]
+If $h>0$, choose $a=\sqrt U/h$, $a'=\sqrt{U'}/h$,
+$c=c'=|d+d'|/h$. The linear terms in the two fees sum to at least $h$
+by the triangle inequality. The identity
+\[
+ a^2+(a')^2+c^2=1
+\]
+makes the two variable price terms cancel. The remaining fees give
+$h+\tau/20$ or more. If $h=0$, zero weights suffice. Since a separator
+has two sites, it contributes at least $\tau/10$ beyond its physical
+load contribution.
+
+The price depends on how the incident energy is split between the two
+sides. This dependence is precisely what the fixed signed prices in
+Section 2 lack.
+
+\newpage
+\section{How the suffix supplies a budget}
+At a cut after the first page, let $H$ be the remaining suffix.
+Fix the two signs on the cut. Negating every sign in $H$ preserves all
+its pair terms, so the attainable set depends only on their product $t$.
+Every suffix value in that sector can be attained with either orientation
+of the shared signs. This is the only gluing fact used in the induction.
+
+Let the suffix interval have center $m(t)=m_0+m_1t$ and half-range
+$R(t)=R_0+R_1t$. The representation is exact because $t$ takes only two
+values. For a prefix page $g$ with incoming sector $s$, assume the current
+chain satisfies
+\[
+ |g+H+C+D s|\le r+p s.
+\]
+The two extreme values of the suffix force
+\[
+ \begin{aligned}
+ |g+C+m_0+D s+m_1t|&\le (r-R_0)+p s-R_1 t,\\
+ |H-m_0-m_1t|&\le R_0+R_1t .
+ \end{aligned}
+\]
+The first line is a page budget, and the second is the induction
+hypothesis for the next suffix. All four sector pairs occur, so averaging
+the nonnegative first allowance gives $r-R_0\ge0$.
+
+The changes in constant and shared-edge coefficients cancel. The
+unchanged suffix half-ranges at subsequent cuts are computed using only
+the pages strictly to their right. Thus every separator receives
+opposite signed tilts, with common absolute value $|R_1|$.
+
+\paragraph{Proof of Theorem 1.}
+Start with $(C,D,p,r)=(0,0,0,1)$ and perform these decompositions up
+to the last page, whose outgoing tilt is zero. The base allowances
+telescope to one. Apply Lemma~\ref{lem:fee} to each adjusted page with
+the weights from Section 3. The two fees at each shared site pay for the
+combined incident row and a share of the tilt penalty. The remaining
+sites contribute their exact square roots. Summing gives $L+T/10\le3$,
+which proves the claim by Section 2. \hfill$\square$
+
+\paragraph{Interpretation.}
+A difference in conditional width is measured at every cut along the
+oriented path. Reversing the path gives a second valid bound, using
+prefixes in the original orientation. The larger of the two sums can
+therefore be used. A cycle would require the two ends of a suffix to
+meet additional constraints. The proof gives no such closure rule.
+
+\newpage
+\section{Finite proof of the local lemma}\label{sec:check}
+By homogeneity take $r=1$. The case $r=0$ follows by using arbitrarily
+small positive budgets. The 15 edges, constant and two tilts form an
+18-dimensional vector. For each assignment up to simultaneous sign
+reversal, take both signs of $g$ in $\pm g-ps-qt\le1$. These 64 rows
+define the polytope used by the checker.
+
+\paragraph{Linear reduction and cuts.}
+At the point being bounded, support each row norm by its normalized
+row and each absolute edge by its sign. With tilt signs fixed the
+resulting expression is linear. For any other point of that quadrant,
+the form is bounded by the corresponding fee. Cutting by a tilt sign
+can create a new extremum where that tilt vanishes. The following
+argument explains why these extra faces suffice.
+
+Suppose a linear form $b$ is bounded by $3r$ on $g=0$ in a convex cone,
+yet exceeds $3r_x$ by $e>0$ at $x$ with $g(x)>0$. Replace $b$ by
+$b-eg/(2g(x))$. It still violates the bound at $x$ and has decreased
+on $g\ge0$. At any $y$ with $g(y)<0$, apply the zero-face bound to
+$-g(y)x+g(x)y$ to see that the replacement is bounded by $3r_y$ there.
+Apply this argument once per tilt. The single-zero faces use the
+17-coordinate support theorem of Paper I.1. The double-zero face uses
+the six-sign theorem of Paper I.
+
+\paragraph{Integer checks.}
+For each scaled site put $U=U_j$, $d=d_j$, $\tau=\tau_j$, $u=U+d^2$.
+For any $m>0$, completing two squares gives
+\[
+ 2(a\sqrt U+c|d|)+(1-2a^2-c^2)\tau
+ \le m+\tau+\frac{u(m+\tau)+d^2\tau}{(m+\tau)(m+2\tau)} .
+\]
+Indeed the separate quadratic costs are $(m+2\tau)a^2$ and
+$(m+\tau)c^2$, with $m(a^2+c^2)\le m$. Choose
+$m=\max(1,\lfloor\sqrt u\rfloor-\lfloor3\tau/2\rfloor)$ in integer
+coordinates, and round the right side upward to $k_j$. The verified
+inequality $\sum_j(20k_j+\tau_j)\le120r$ implies the lemma, including
+the $1/40$ term. This particular choice is sufficient for all the
+representatives. It has no asserted optimality.
+
+\newpage
+\section{Verification and scope}
+\paragraph{Coverage.}
+The 638 representatives in \texttt{center.txt} use common denominator
+$80313433200$ after scaling. Symmetries exchange the two separators,
+swap sites within each pair, flip input signs and negate output.
+For 585 representatives an exact tangent-cone check proves that any
+linear improvement on the polytope yields an improvement to a certified
+image. As in Paper I.1, the checker starts with independent active
+normals, adds constraints by cuts, and validates the support of the
+directions at each cut. The remaining 53 have zero private-pair edge.
+Perturbing a separating form in that coordinate until a checked point
+ties its upper bound excludes a missing maximizer. Both signs of the
+pure private edge are available. The numerical orbit count of 511,802
+is a discovery diagnostic.
+
+\paragraph{Independent tests.}
+An exact seven-sign sweep evaluated all $3^{14}-1=4{,}782{,}968$
+nonzero ternary edge assignments with optimal centering. Its minimum
+score was $2$. Requiring both outer branches and a cross edge left
+$3{,}732{,}480$ cases with minimum $64/25$. Section 2 attains it.
+Another search used four-state dynamic programming and 360 numerical
+linear optimizations up to 98 signs. The best numerical score was
+$1.777777778$. Full-cube tests matched every flip influence, mean and
+variance on 98 additional paths and the explicit bridge example.
+
+\paragraph{Formal boundary.}
+The \href{https://github.com/DeepNeuron/open-recursion-lean/tree/paper/moving-separators/research/moving}{Open Recursion Lean repository}
+contains the replay instructions. Lean proves the pointwise path theorem
+for the coefficient score, including shared-bit compatibility, repeated
+edges, the penalty, sharpness and the bridge example. Section 2 gives the
+general identification with uniform flip moments on paper. The finite
+checks use \texttt{native\_decide}, which trusts the Lean compiler and
+runtime through \texttt{Lean.ofReduceBool}. The other reported axioms
+are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\begingroup\small
+\begin{thebibliography}{3}
+\bibitem{one} Open Recursion. \emph{Sharp influence bounds and stability
+for six-sign pair quadratics}. \href{https://github.com/DeepNeuron/open-recursion-lean/pull/10}{Paper I}, 2026.
+\bibitem{two} Open Recursion. \emph{Two-site gluing, conditional frustration
+and the minimum cost of collective escape}. \href{https://github.com/DeepNeuron/open-recursion-lean/pull/11}{Paper I.1}, 2026.
+\bibitem{sy} Z. Song and S. Yue. \emph{Improved Influence Bounds for
+Bounded Low-Degree Polynomials}.
+\href{https://hexagonmath.org/2612.03302v1}{Hexagon 2612.03302v1}, 2026.
+\end{thebibliography}
+\endgroup
+\noindent{\footnotesize OpenAI Codex assisted with the mathematics, implementation, tests
+and writing. Human review and priority assessment remain open.}
+\end{document}
