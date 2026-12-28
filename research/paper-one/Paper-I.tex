@@ -1,0 +1,307 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{RGB}{22,72,92}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Sharp influence bounds and stability for six-sign pair quadratics}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsf{OPEN RECURSION \quad / \quad PAPER I}}
+\fancyhead[R]{\small\textsf{Six-sign quadratics}}
+\fancyfoot[L]{\footnotesize\textsf{Research draft \quad 28 December 2026}}
+\fancyfoot[R]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{\mathcal T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Inf}{\operatorname{Inf}}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\noindent{\huge\bfseries\color{ink} Sharp influence bounds and stability\\[3pt] for six-sign pair quadratics\par}
+\medskip
+\noindent{\large Open Recursion \quad\textbar\quad Parallax Mathematics}\par
+\begin{abstract}
+A bounded real quadratic in six independent signs, with arbitrary pair terms
+and a free constant, has sum of square roots of influences at most three.
+For positive variance its maximum influence is at least $4/9$ times
+variance squared. Both bounds have the same 960 equality cases, a single
+symmetry orbit. We bound distance to that orbit linearly in the deficit and
+give examples forcing linear order. A finite certificate checked in Lean
+reduces the global optimization to 26 representatives. The proof checks
+coverage through feasible directions and does not assume that a vertex
+enumeration is complete.
+\end{abstract}
+
+\section{The extremal problem}
+Write $z=(w,c)\in\R^{16}$ in lexicographic edge order followed by the
+constant, and let
+\[
+ f_z(x)=c+\sum_{0\le i<j<6} w_{ij}x_ix_j,\qquad x\in\{-1,1\}^6.
+\]
+Let $P$ consist of the $z$ with $|f_z|\le1$ everywhere. Use uniform
+expectation and let $x^{(i)}$ flip sign $i$. Put
+\[
+ m_i=\Inf_i(f_z)=\mathbb E\left(\frac{f_z(x)-f_z(x^{(i)})}{2}\right)^2,\quad
+ M=\max_i m_i,\quad V=\Var(f_z),\quad L=\sum_i\sqrt{m_i}.
+\]
+We use $\rho=4M/V^2$ only when $V>0$. Distance is Euclidean in all
+sixteen coordinates. By orthogonality this is also uniform $L^2$ distance
+between the functions. Group the signs into three pairs $(u_i,v_i)$ with
+indices taken modulo three. Define
+\[
+ T=\frac14\sum_{i=0}^2 (u_i+v_i)(u_{i+1}-v_{i+1}).
+\]
+Let $\T$ be its coefficient orbit under permutations, independent input
+sign changes, and overall negation. A summand is nonzero precisely at an
+equal-to-unequal transition in the three cyclic pairs. There is at most
+one such transition, so $T$ takes values in $\{-1,0,1\}$. Each site has
+four incident edges of magnitude $1/4$, hence $m_i=1/4$ and $V=3/4$.
+
+\newpage
+\begin{theorem}\label{main}
+For $z\in P$, $L(z)\le3$, with equality exactly on $\T$. If $V>0$,
+\[
+ \rho(z)\ge \frac{16}{9},\qquad
+ \rho(z)=\frac{16}{9}\quad\Longleftrightarrow\quad z\in\T.
+\]
+The orbit has 960 distinct coefficient vectors. Moreover
+\[
+ \dist(z,\T)\le 12(3-L(z)).
+\]
+If $V>0$, $\epsilon\ge0$ and $\rho(z)\le (16/9)(1+\epsilon)$, then
+\[
+ \dist(z,\T)\le36\left(1-\frac{1}{\sqrt{1+\epsilon}}\right).
+\]
+The order in both deficits is sharp. We make no claim that the displayed
+stability constants are optimal.
+\end{theorem}
+
+\paragraph{Scope and related work.}
+Song and Yue \cite{sy} study influence bounds for bounded low-degree
+polynomials. Our result concerns one fixed dimension and permits all fifteen
+pair coefficients independently. It excludes linear terms. It does not
+settle a dimension-free conjecture. The mixed Littlewood inequality
+\cite{pel} also involves sums of Euclidean row norms. A bilinear norm tests
+two independent sign vectors, whereas the box here tests one sign vector
+on both sides of a quadratic form and allows recentering. Completely
+bounded polynomials \cite{cb} provide a related setting with different
+norm hypotheses. Classifications of Boolean-valued quadratics
+\cite{film} concern a different output restriction. In particular $T$
+also takes the value zero. We claim no priority for the construction.
+
+\paragraph{Reduction to root influences.}
+Regard $w_{ji}=w_{ij}$ for $i<j$. Walsh orthogonality and the half-difference
+formula give
+\[
+ m_i=\sum_{j\ne i}w_{ij}^2,\qquad V=\sum_{i<j}w_{ij}^2,\qquad
+ 2V=\sum_i m_i\le\sqrt{M}\,L.
+\]
+Consequently $16\le\rho L^2$ when $V>0$. The root bound gives the
+score bound. Equality in score forces $L=3$, and every orbit member
+attains the score by the calculation for $T$. The near-equality hypothesis
+gives $L\ge3/\sqrt{1+\epsilon}$ and the second distance estimate follows
+from the first. It remains to bound $L$ and control its deficit.
+
+\paragraph{Proof strategy.}
+We use a finite set $K\subset P$ on which every linear functional attains
+its maximum over $P$. The finite check establishes a uniform deficit off
+$\T$ inside $K$. Strict control between different triangles requires a
+second argument, since a convex function can be constant on a whole face.
+
+\newpage
+\section{Certifying the finite reduction}
+The evaluation rows are $\pm((x_ix_j)_{i<j},1)$. Antipodal inputs
+give the same row, leaving 64 inequalities $r\cdot z\le1$. The file
+\texttt{SixModel.lean} specifies 26 integer vectors divided by 840. Let
+$K$ be their orbits under the twelve involutions given by five adjacent
+transpositions, six input flips and overall negation. All representatives
+are feasible and the actions preserve the box. The triangle is number 11
+with zero-based indexing.
+\begin{lemma}\label{cover}
+For every $z\in P$ and $b\in\R^{16}$ some $v\in K$ satisfies
+$\ip b z\le\ip b v$.
+\end{lemma}
+\begin{proof}
+Fix a representative $v$. Each selected active row $r$ at $v$ gives an
+inward normal $a=-r$. The displacement $z-v$ belongs to the cone
+$C_A=\{d:a\cdot d\ge0\ \text{for all }a\in A\}$ for any list $A$ of such
+normals. For $d\in C_A$ write $S(d)=\{a\in A:a\cdot d>0\}$.
+We check a finite list $R$ which covers supports. This means that for
+each nonzero $d\in C_A$ there is a nonzero $p\in R\cap C_A$ with
+$S(p)\subseteq S(d)$. The normals span, so a nonzero feasible vector has
+nonempty support.
+
+Given this property, if $b\cdot d>0$ one may choose $p$ with $b\cdot p>0$.
+Indeed, if a chosen $p$ fails, subtract $\lambda p$ from $d$ with
+\[
+ \lambda=\min_{a\in S(p)}\frac{a\cdot d}{a\cdot p}.
+\]
+The result is feasible with strictly smaller support and still has
+positive objective. Iterate. The analogous weak statement holds for
+$b\cdot d\ge0$, since failure then means $b\cdot p<0$.
+
+Start with sixteen independent normals and positive multiples of their
+dual basis, certified by integer matrix identities. On adding $h\cdot d\ge0$,
+retain all old directions with nonnegative $h$-value. For every pair
+$p,n$ of old directions with $h\cdot p>0>h\cdot n$ check that some nonzero
+feasible direction $m$ on $h^\perp$ has old support contained in
+$S(p)\cup S(n)$. This condition preserves coverage. If $h\cdot d>0$,
+use the strict statement with $b=h$. If it vanishes, use the weak statement
+with both $h$ and $-h$. Either a retained zero direction works, or the
+pair just described supplies $m$. No adjacency criterion enters this test.
+
+Finally the certificate assigns to every final direction $p$ a point
+$u\in K$ with $u-v$ a strictly positive multiple of $p$. Thus any $z\in P$
+improving on $v$ for $b$ implies that some $u\in K$ also improves on $v$.
+This implication transports through each orthogonal involution, hence to
+all of $K$. Maximizing $b$ on the finite nonempty set $K$ proves the lemma.
+\end{proof}
+
+\newpage
+\begin{lemma}\label{finite}
+All $v\in K$ satisfy $\norm v_2\le1$. On $K\setminus\T$ one has
+$L\le17/6$. On $\T$ one has $\norm v_2^2=3/4$, $c=0$ and every
+$m_i=1/4$. There are exactly 960 elements of $\T$, and distinct
+$u,v\in\T$ have $\norm{u-v}_2^2\ge3/8$.
+\end{lemma}
+\begin{proof}
+For each integer representative $q=840v$ other than the triangle,
+let $s_i$ be the sum of squares of incident integer coefficients.
+Lean checks nonnegative integer upper bounds $b_i$ with
+$10^6 s_i\le b_i^2$ and $\sum b_i\le 2{,}380{,}000$. Dividing by
+$840{,}000$ proves the claim. The norm and triangle identities follow by
+squaring and summing. These tests are invariant under the generators.
+
+A table of 960 words acting on the triangle includes the identity image
+and is closed under every generator, as checked by a transition table.
+Distinct integer fingerprints prove injectivity. The inner product with
+the original triangle of any different image is at most $9/16$ by a
+finite check. Orthogonal invariance gives the same bound for any distinct
+pair, so their squared distance is at least $3/2-2(9/16)=3/8$.
+\end{proof}
+
+\section{From a finite gap to a linear estimate}
+For each $i$ let $P_i$ be the coordinate projection retaining just edges
+incident to $i$, setting all other coordinates to zero. For fixed $z\in P$
+choose
+\[
+ b=\sum_{i:\,P_i z\ne0}\frac{P_i z}{\norm{P_i z}_2}.
+\]
+Then $\ip b z=L(z)$ and $\ip b y\le L(y)$ for every $y$. The omission
+of zero rows also handles isolated sites and constants. By Cauchy,
+$L(y)^2\le6\sum_i\norm{P_i y}_2^2\le12\norm y_2^2$. Taking $y=b$
+gives $\norm b_2^2\le12$. Choose $v$ maximizing $\ip b v$ on $K$.
+Lemmas~\ref{cover} and~\ref{finite} give
+$\ip b z\le\ip b v\le L(v)\le3$.
+
+\newpage
+Every $z\in P$ has norm at most one by Lemma~\ref{cover} applied to
+the functional $z$ itself and Cauchy. If $v\notin\T$ then $3-L(z)\ge1/6$
+and the diameter bound of two suffices. Assume $v\in\T$. We show for all
+$u\in K$ that
+\begin{equation}\label{penalty}
+ \norm{u-v}_2\le12(3-\ip b u).
+\end{equation}
+Off the orbit use the same diameter and gap. For $u\in\T$, write
+$d=\norm{u-v}_2$ and $s=\ip b {u+v}$. Then
+\[
+ s^2\le12\norm{u+v}_2^2=12(3-d^2).
+\]
+Combining this with $(s-6)^2\ge0$ gives
+$d^2\le6-s\le2(3-\ip b u)$ by maximality of $v$.
+If $u\ne v$, Lemma~\ref{finite} implies $d\le2d^2$. This proves
+\eqref{penalty}, with room to spare on the orbit.
+
+Set $q=z-v$ and $D=\norm q_2$. Apply Lemma~\ref{cover} again, now to
+$q+12Db$, obtaining $u\in K$. The resulting estimate is
+\begin{align*}
+ D^2 &\le \ip q {u-v}+12D(\ip b u-L(z))\\
+     &\le D\norm{u-v}_2+12D(\ip b u-L(z))\\
+     &\le12D(3-L(z)).
+\end{align*}
+If $D>0$ divide by $D$. When $D=0$ the conclusion already holds.
+In particular $L(z)=3$ forces $z=v$. This completes the equality
+classification, including points that might lie between vertices.
+
+\paragraph{A test of the rate.}
+For $0<a\le1$ take $f_a=aT+(1-a)$. This is a convex combination of
+two bounded functions. Its root sum is $3a$ and its score is
+$16/(9a^2)$. Every member of $\T$ has mean zero, so the offset alone
+forces distance at least $1-a$. Thus the distance is at least one third
+of the root deficit along this path. With $\epsilon=a^{-2}-1$ the same
+lower bound becomes $1-1/\sqrt{1+\epsilon}$. This rules out a uniform
+smaller order as either deficit tends to zero.
+
+\paragraph{What is still open.}
+The proof gives a range $1/3\le C\le12$ for the best constant in
+$\dist(z,\T)\le C(3-L(z))$. The upper bound uses a diameter estimate for
+every representative outside the triangle orbit. An improvement would
+require controlling distance and deficit together on those representatives,
+or a sharper way to pass from them to the entire box. The proof of
+Lemma~\ref{cover} applies to other finite tables, but its present data
+address only six signs.
+
+\newpage
+\section{Reproduction and trust}
+\paragraph{Formal result.}
+The entry point is \texttt{math/OpenRecursionMath/SixPaper.lean} in
+\href{https://github.com/DeepNeuron/open-recursion-lean}{Open Recursion Lean}.
+The namespace is \texttt{OpenRecursion.Math.Six}. A clean checkout
+with Lean and mathlib v4.19.0 can run \texttt{bash scripts/check.sh math}.
+The Python programs are optional. They are outside the formal proof.
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+\hline
+\textbf{Result} & \textbf{Lean declaration}\\
+\hline
+Linear maximization over the box & \texttt{support}\\
+Cube quantities and evaluation & \texttt{true\_mass}, \texttt{true\_variance}, \texttt{bounded\_iff}\\
+Triangle and action & \texttt{triangle\_formula}, \texttt{action}, \texttt{sharp\_example}\\
+Root estimate and classification & \texttt{sum\_roots}, \texttt{root\_equality}\\
+Normalized estimate and orbit & \texttt{bound}, \texttt{equality}, \texttt{exactly\_960}\\
+Deficit estimates & \texttt{stable}, \texttt{score\_stable}, \texttt{sharp\_rate}\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{What the computation certifies.}
+The proof uses \texttt{native\_decide}, so it relies on Lean's compiler
+and runtime through \texttt{Lean.ofReduceBool}. The input files contain
+integer hints. A successful Boolean test implies the required real
+inequality by the certificate soundness lemmas. The root theorem has no
+assumption that the hints cover the polytope. Support tests use bit
+sets split into four bytes, with a proved implication from a successful
+lookup to the required support containment.
+
+\paragraph{Independent replay.}
+A second implementation starts with the same proposed representatives.
+It solves for nonnegative slacks orthogonal to the left nullspace of the
+contact matrix, enumerates minimal positive supports and walks to the
+next contact in exact rational arithmetic. It reports 323,112 vertices,
+7,623,648 undirected edges and 960 tight points. These census figures
+for all vertices and edges are computational diagnostics. Only the equality
+count enters the formal enumeration theorem. Both checks use the same
+mathematical input, so their independence is algorithmic.
+
+\begingroup\small
+\begin{thebibliography}{4}
+\bibitem{sy} Z. Song and S. Yue. \emph{Improved Influence Bounds for Bounded
+Low-Degree Polynomials}. \href{https://hexagonmath.org/2612.03302v1}{Hexagon 2612.03302v1} (2026).
+\bibitem{pel} D. Pellegrino. \emph{The optimal constants of the mixed
+$(\ell_1,\ell_2)$-Littlewood inequality}. \href{https://arxiv.org/abs/1501.00965}{arXiv:1501.00965}.
+\bibitem{cb} F. Escudero Guti\'errez, M. Saucedo and C. Palazuelos.
+\emph{Optimal inequalities for completely bounded polynomials and the
+limitations of quantum query algorithms}. \href{https://arxiv.org/abs/2609.05201}{arXiv:2609.05201}.
+\bibitem{film} Y. Filmus.
+\href{https://yuvalfilmus.cs.technion.ac.il/Manuscripts/Degree2.pdf}{\emph{Quadratic Boolean functions on the cube}}.
+\end{thebibliography}
+\endgroup
+\noindent{\footnotesize Draft prepared with OpenAI Codex assistance in proof development,
+computation and writing. Independent human review remains open.}
+\end{document}

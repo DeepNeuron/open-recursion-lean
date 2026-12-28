@@ -23,3 +23,4 @@ import OpenRecursionMath.Triangle
 import OpenRecursionMath.TriangleHierarchy
 import OpenRecursionMath.TriangleNetwork
 import OpenRecursionMath.Walsh
+import OpenRecursionMath.SixPaper

@@ -428,6 +428,190 @@
     {
       "path": "math/OpenRecursionMath/Disorder.lean",
       "packaged_sha256": "ac93c65d064793cb880a274483edef72dded41dffbc139b16be1e126c72a67a4"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixBounds.lean",
+      "packaged_sha256": "1e06473aac31a3c1b4fa11cd9bb2617a778c9d6de466e3159b616c1eb264da86"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixCheckA.lean",
+      "packaged_sha256": "0e4030143213b05b5e68e0e6f8ffcd51cd6a8c5cd6a02f857c7e8b3ac91495b2"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixCheckB.lean",
+      "packaged_sha256": "f0124d8ef69d4f63cf227f067f3235ff66504869b2307ff4ad62aa6eb884dd01"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixCheckC.lean",
+      "packaged_sha256": "9cfe2abd24c35d259cf1c25f9d8c96fd718d2070003ef508ae42af07720c46d1"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixCheckD.lean",
+      "packaged_sha256": "7ef490ca993b0472f16de11591726847abf71077f36bb6bb5ece5c2a54a3ce42"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixCone.lean",
+      "packaged_sha256": "2a27a432a57db4e47c9bf057015a5527f7c3751abc335a12fcbeea23b5003be1"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixCount.lean",
+      "packaged_sha256": "cec7cba62316886925eca45a57f1433f7d3424326f55d2d9228e3329d7785408"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone00.txt",
+      "packaged_sha256": "b2cb9adadd77063f3c6bfa0c42d4d391f1d9df2bf41321f1702c31233cea250f"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone01.txt",
+      "packaged_sha256": "d108c3cdbd5ef5def702921d45544aa665f70eb9c3fec48a41f4edc32fdaa5cb"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone02.txt",
+      "packaged_sha256": "03e6c39860f62acc399bc1a793d23f500f8fa9903f8e99b51c86995fc461e8d3"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone03.txt",
+      "packaged_sha256": "e68f37f283b69a325563afb5ec3c649539efe8190374e859d68cd7e152ce9686"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone04.txt",
+      "packaged_sha256": "ef6a219e078eb1335785574d8a2fae98582d82ab97c7e754d33391b06f9836c8"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone05.txt",
+      "packaged_sha256": "187f33d96be0f93133b284f1066b6bcf55a1a64a849b223df6f5d8db8a33590d"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone06.txt",
+      "packaged_sha256": "7fe74be91d1c00270480406fd96dcbac8f956fce09f483c2530284d28f447815"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone07.txt",
+      "packaged_sha256": "2549bafd3e0bb58ae8a36e159adde1c15b584d61355290efebda6110861ade3f"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone08.txt",
+      "packaged_sha256": "a4a63813f644e83679d7df060a04eac9ad0a23d2770c8e8cdfd8bde2fdb8ac6b"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone09.txt",
+      "packaged_sha256": "219aad886480a1d596fdd3d151cafad32da04fafb44723f894305671238b12b2"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone10.txt",
+      "packaged_sha256": "4fda57ead1acc486cfca756bf98b6f794be0c8d775bccfbe49b1ebcf7869b1d9"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone11.txt",
+      "packaged_sha256": "170d7490d91cb27ac91d0e060cfaa0a6f2c278d09e789851868dcea86f1291f6"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone12.txt",
+      "packaged_sha256": "a196fbc98d8260099623803499801c7283593f3b096a217ad425478e5c554fcf"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone13.txt",
+      "packaged_sha256": "f3f016d4d3231c356a4400b70d0af7d40461db1739252eabca6787167b2c274a"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone14.txt",
+      "packaged_sha256": "671d3b5a9df0fa7a1c365b8581254d5799a69c7ab1794a6837da8ca59a70c427"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone15.txt",
+      "packaged_sha256": "1394085367a7103a9c2f74407377c72b3b0833d6c04f8e0f335f7be78adf14bf"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone16.txt",
+      "packaged_sha256": "1838fade4e3916992038dabf3b62f153184478e8c3694c18f113147b0ed7a6b0"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone17.txt",
+      "packaged_sha256": "5d2b9a404aa8696f4fb7f945cbb95708773e7e3b1e25d284f425e402adf29aa0"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone18.txt",
+      "packaged_sha256": "31ddc5ae599c9dec8dfb700fdd7ebb8e14a3b4e11cfc5327cf9752d1576b7029"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone19.txt",
+      "packaged_sha256": "9f49274e41bc10665b727dd6f1e7a420282fcb409670d090c153eecf4ba1535a"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone20.txt",
+      "packaged_sha256": "6dbd6a1d4dad9ce28c73b4dfe858d333dfd7ae21387e447752efbd0c12097396"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone21.txt",
+      "packaged_sha256": "8edbf1a275e8d0bb3c8aa7ac69bfdc83dc5eb9e87d22017869177ac9acdb0739"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone22.txt",
+      "packaged_sha256": "b2ae3d9d5e3adbcf03d1e3b770d251afb345c5ec0a879e5815cb15e89ab33f90"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone23.txt",
+      "packaged_sha256": "9691226cb1528d6abc5fc5d76f260d909e16eb684805545dd141ead46909b76f"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone24.txt",
+      "packaged_sha256": "5f0441278009c9f36c7127930bb58c157391b6d3d497cc988929d7290f53a45a"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/cone25.txt",
+      "packaged_sha256": "bbef64aa80a5660a9c42df66365ce773389d935cd863ae9700afbaae6c22c77c"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/moves.txt",
+      "packaged_sha256": "ca64b149f5d31e7d194daaf63a78a107b08431ccb80dd3658ca5981c0f7c2339"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixData/tight.txt",
+      "packaged_sha256": "2d690d8e3074fdac109eb2750aee6bcbc1dd0b35884c5c58c42ca4d960de0283"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixDual.lean",
+      "packaged_sha256": "9496f3496f6d262d8688a8b1d3a40eac86754813125b0c6d599d8b1d759676e2"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixMain.lean",
+      "packaged_sha256": "7065bffe6253346f3c81d2a344108ca82358912dda1de9ccd0b20941ea611da8"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixMasks.lean",
+      "packaged_sha256": "7901b24985d1bdca113a4e101804cc493649f1f69b5c31b6dfaeea7f2204d249"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixModel.lean",
+      "packaged_sha256": "83447f058f32a1e94ca31a7cdb91eadd123dac838ec77c8fec6e919ad0509097"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixOrbit.lean",
+      "packaged_sha256": "136be5ca33cad80cdd8ee3d5283f15b48f4440dc8f2ded3968d968e42e7aede3"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixPaper.lean",
+      "packaged_sha256": "1159ff0d41553edc9eab93aae87364bd09803556397ce321ef67dc6f42f4ba24"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixPhysical.lean",
+      "packaged_sha256": "c8de0ddd3d1c067a3082335fb412a8d6f27828f89670881c723d302468b290f0"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixSharpness.lean",
+      "packaged_sha256": "4ad0f7523c8560c2a2203e82f20d36702eb4c83d8451c107dadbc37b29d3c691"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixStability.lean",
+      "packaged_sha256": "d9cb39df7130e24474f0f4cb4b79ed057d3d5bc88f569209842062c2ba3cc38f"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixTriangle.lean",
+      "packaged_sha256": "721ffdd64198f345c5f8abe008f3f1bb14552f5cdcc5e71e134c9e353bd5393d"
+    },
+    {
+      "path": "math/OpenRecursionMath/SixVerify.lean",
+      "packaged_sha256": "4905b46e8838fa61cb079aa0b821377f5f656987cf9ae9225998a89dc1abda89"
     }
   ]
 }
