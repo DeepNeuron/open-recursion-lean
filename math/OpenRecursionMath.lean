@@ -6,7 +6,9 @@ import OpenRecursionMath.Dilution
 import OpenRecursionMath.Discovery
 import OpenRecursionMath.Moments
 import OpenRecursionMath.Overlap
+import OpenRecursionMath.QuarticEscape
 import OpenRecursionMath.Rank
 import OpenRecursionMath.Representation
 import OpenRecursionMath.Slack
 import OpenRecursionMath.Symmetric
+import OpenRecursionMath.Walsh

@@ -375,5 +375,15 @@
       "original_sha256": "c1f5813888f6545adba982d28dc0f273ffa6876ce73468dc7cb16893d2506409",
       "packaged_sha256": "c1f5813888f6545adba982d28dc0f273ffa6876ce73468dc7cb16893d2506409"
     }
+  ],
+  "local_files": [
+    {
+      "path": "math/OpenRecursionMath/Walsh.lean",
+      "packaged_sha256": "127ddb948aa0c81ab5981464046750d332a80425ef9376a756d9249e08df8c10"
+    },
+    {
+      "path": "math/OpenRecursionMath/QuarticEscape.lean",
+      "packaged_sha256": "f2907515c0cfbf1e4216fb16a272d8e89596d3157b4304dad8cf65681e788bf1"
+    }
   ]
 }
