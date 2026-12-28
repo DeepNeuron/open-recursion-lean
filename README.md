@@ -42,7 +42,7 @@ dependencies out of the default build.
 | --- | --- |
 | `OpenRecursion` | 19 modules covering accountability, resources, representation, allocation and evidence |
 | `Certificates` | Six computationally intensive finite experiments from PARALLAX-022 through 027 |
-| `OpenRecursionMath` | 18 Mathlib modules including Boolean influence and signed interactions, in the [math package](math) |
+| `OpenRecursionMath` | 20 Mathlib modules including Boolean influence and signed interactions, in the [math package](math) |
 
 For the Mathlib package use a separate dependency entry in your Lake project.
 
@@ -133,6 +133,19 @@ any bipartite quadratic with four signs on one side, allowing zero weights.
 The [proof guide and independent searches](research/controlled-interference)
 cover half-weight channel products and equal-magnitude signed graphs.
 The general real-weight problem remains open in this analysis.
+
+## Three triangles with shared edges
+
+[SharedTriangles](math/OpenRecursionMath/SharedTriangles.lean) and
+[TriangleNetwork](math/OpenRecursionMath/TriangleNetwork.lean) allow a
+real amplitude per triangle and independent signs on all nine terms.
+On a book, pentagon fan or three faces of a tetrahedron, boundedness
+forces the sum of absolute amplitudes to be at most one. Two or more
+nonzero copies give a score strictly above 16/9.
+
+The [derivation and replay](research/shared-triangles) also cover a
+separate single-channel model with independently weighted edges, and
+a numerical search on larger supports.
 
 ## Check a checkout
 

@@ -12,7 +12,9 @@ import OpenRecursionMath.QuarticEscape
 import OpenRecursionMath.Rank
 import OpenRecursionMath.Representation
 import OpenRecursionMath.Slack
+import OpenRecursionMath.SharedTriangles
 import OpenRecursionMath.Symmetric
 import OpenRecursionMath.Triangle
 import OpenRecursionMath.TriangleHierarchy
+import OpenRecursionMath.TriangleNetwork
 import OpenRecursionMath.Walsh

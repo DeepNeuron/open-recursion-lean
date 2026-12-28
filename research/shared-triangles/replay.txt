@@ -1,0 +1,13 @@
+layout signed_patterns negative_only minimum_2_3_5
+book 8192 0 1725/484
+fan 8192 0 5900/1521
+tet 16384 192 6300/1681
+book triangle 1 16/9 1.7777777777777777
+book random 22 16/9 1.7777777777777777
+book singlet 20 2 2.0
+fan triangle 1 16/9 1.7777777777777777
+fan random 22 16/9 1.7777777777777777
+fan singlet 18 2 2.0
+tet triangle 1 16/9 1.7777777777777777
+tet random 23 2 2.0
+tet singlet 21 2 2.0
