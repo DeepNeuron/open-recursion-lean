@@ -12,3 +12,5 @@ rev = "v4.19.0"
 
 [[lean_lib]]
 name = "OpenRecursionMath"
+# Match the 64 MiB thread stack used for the largest cone certificate.
+moreLeanArgs = ["-s65536"]

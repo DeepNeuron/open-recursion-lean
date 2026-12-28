@@ -179,8 +179,11 @@ two-ring control attains 16/9.
 
 For all six-sign pair quadratics with a free offset, an
 [exact polytope traversal](research/recurrent-rings) gives 26 vertex orbits.
-Lean checks the load table and derives the floor given vertex coverage.
-The traversal is external. Larger rings are computational experiments.
+The original load-table proof assumes coverage. [Paper I](research/paper-one)
+now discharges that assumption in Lean via finite direction certificates,
+classifies all 960 optimizers and proves linear stability, including the
+offset. Its finite tests use `native_decide`. Larger rings remain
+computational experiments.
 
 ## Irreducible collective order
 

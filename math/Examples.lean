@@ -192,3 +192,12 @@ open OpenRecursion.Math.Disorder
 #print axioms Eight.ranges
 
 end DisorderChecks
+
+namespace PaperOneChecks
+open OpenRecursion.Math.Six
+
+#check OpenRecursion.Math.Six.sum_roots
+#check OpenRecursion.Math.Six.bound
+#check OpenRecursion.Math.Six.exactly_960
+#check OpenRecursion.Math.Six.score_stable
+end PaperOneChecks
