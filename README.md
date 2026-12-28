@@ -42,7 +42,7 @@ dependencies out of the default build.
 | --- | --- |
 | `OpenRecursion` | 19 modules covering accountability, resources, representation, allocation and evidence |
 | `Certificates` | Six computationally intensive finite experiments from PARALLAX-022 through 027 |
-| `OpenRecursionMath` | 20 Mathlib modules including Boolean influence and signed interactions, in the [math package](math) |
+| `OpenRecursionMath` | 21 Mathlib modules including Boolean influence and signed interactions, in the [math package](math) |
 
 For the Mathlib package use a separate dependency entry in your Lake project.
 
@@ -146,6 +146,19 @@ nonzero copies give a score strictly above 16/9.
 The [derivation and replay](research/shared-triangles) also cover a
 separate single-channel model with independently weighted edges, and
 a numerical search on larger supports.
+
+## Closed surfaces and frustrated cycles
+
+Orienting the triangular faces puts one independent channel amplitude
+on each directed edge. [SurfaceMatching](math/OpenRecursionMath/SurfaceMatching.lean)
+proves a 16/9 floor in this tetrahedral cut model. Equality requires
+an unused site. It also proves how symmetric weights split into two
+independent layers.
+
+The [closed surface experiments](research/closed-surfaces) compare the
+tetrahedron, octahedron, icosahedron and two torus meshes. They include
+equal-magnitude sign certificates, optimized real weights, a global sign
+twist, local defects and direct replay on up to 24 physical bits.
 
 ## Check a checkout
 

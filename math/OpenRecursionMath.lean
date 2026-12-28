@@ -13,6 +13,7 @@ import OpenRecursionMath.Rank
 import OpenRecursionMath.Representation
 import OpenRecursionMath.Slack
 import OpenRecursionMath.SharedTriangles
+import OpenRecursionMath.SurfaceMatching
 import OpenRecursionMath.Symmetric
 import OpenRecursionMath.Triangle
 import OpenRecursionMath.TriangleHierarchy
