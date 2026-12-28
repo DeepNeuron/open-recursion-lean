@@ -6,6 +6,7 @@ import OpenRecursionMath.Dilution
 import OpenRecursionMath.Discovery
 import OpenRecursionMath.Exclusive
 import OpenRecursionMath.Interference
+import OpenRecursionMath.LatticeBound
 import OpenRecursionMath.Moments
 import OpenRecursionMath.Overlap
 import OpenRecursionMath.QuarticEscape

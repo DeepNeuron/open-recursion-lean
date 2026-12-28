@@ -1,0 +1,14 @@
+peak rays 10419 final 4196
+peak rays 14454 final 4196
+charges {'flat': 64, 'strict': 4132}
+primitive ray sha256 b90f6b3515011db43b8c46b04dbd75016e8825f589883e97af483518ca38236e
+adjacent 1
+peak rays 18118 final 4510
+peak rays 18118 final 4510
+charges {'ordinary': 4502, 'split': 8}
+primitive ray sha256 240565542c73aac0096a2bde31fcf91d16f97d8b40e2493d8fe12de4130b4851
+adjacent -1
+peak rays 13774 final 4511
+peak rays 13774 final 4511
+charges {'direct': 1, 'ordinary': 4502, 'split': 8}
+primitive ray sha256 bc7f4bc00e34e87d626046f5d62bc5ddd76874606285927f567c759fc2798113

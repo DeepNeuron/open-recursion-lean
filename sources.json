@@ -412,6 +412,10 @@
     {
       "path": "math/OpenRecursionMath/SurfaceMatching.lean",
       "packaged_sha256": "015bbfa271293d446f73728902266d8111a5c906218db9e4612b2369afbbe8c8"
+    },
+    {
+      "path": "math/OpenRecursionMath/LatticeBound.lean",
+      "packaged_sha256": "c213408220e3b8ed665793bbc0f3fc299fc661149396370d5bf056e2c3d18f39"
     }
   ]
 }
