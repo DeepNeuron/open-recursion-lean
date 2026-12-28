@@ -384,6 +384,18 @@
     {
       "path": "math/OpenRecursionMath/QuarticEscape.lean",
       "packaged_sha256": "f2907515c0cfbf1e4216fb16a272d8e89596d3157b4304dad8cf65681e788bf1"
+    },
+    {
+      "path": "math/OpenRecursionMath/Triangle.lean",
+      "packaged_sha256": "6c77fa062070a173d595c955abc7179b0f4d1d3577c28b5c54bd7d7e38a29d08"
+    },
+    {
+      "path": "math/OpenRecursionMath/TriangleHierarchy.lean",
+      "packaged_sha256": "1ba4899a4dc5c6df7b7b2b014788f8f6d331d70fc7465faff6f2079e196de6a9"
+    },
+    {
+      "path": "math/OpenRecursionMath/Exclusive.lean",
+      "packaged_sha256": "69c9c2724dbfa3ee5f4eb455b8d70cab7f7df2d1bdf8a26371a1347cf699d240"
     }
   ]
 }

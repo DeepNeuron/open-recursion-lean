@@ -1,0 +1,7 @@
+shared 1 degree, V, M, rho (2, Fraction(3, 4), Fraction(1, 4), Fraction(16, 9))
+shared 2 degree, V, M, rho (4, Fraction(9, 16), Fraction(3, 16), Fraction(256, 27))
+shared 3 degree, V, M, rho (6, Fraction(27, 64), Fraction(9, 64), Fraction(256, 9))
+reuse 16777216 raw choices [98, 98, 98] branch sizes
+distinct functions by degree {2: 20, 4: 941172}
+reuse best (2, Fraction(3, 4), Fraction(1, 4), Fraction(16, 9))
+reuse best (4, Fraction(11, 16), Fraction(1, 4), Fraction(1024, 121))
