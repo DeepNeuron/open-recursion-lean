@@ -174,3 +174,21 @@ open OpenRecursion.Math.Collective
 #print axioms bridge
 
 end CollectiveChecks
+
+namespace DisorderChecks
+open OpenRecursion.Math.Disorder
+
+#print axioms weighted_range
+#print axioms OpenRecursion.Math.Disorder.moment
+#print axioms OpenRecursion.Math.Disorder.peak
+#print axioms envelope
+#print axioms OpenRecursion.Math.Disorder.expand
+#print axioms even_gap
+#print axioms absolute_row
+#print axioms row_bound
+#print axioms concentration
+#print axioms OpenRecursion.Math.Disorder.obstruction
+#print axioms Eight.endpoints
+#print axioms Eight.ranges
+
+end DisorderChecks
