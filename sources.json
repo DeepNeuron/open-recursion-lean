@@ -396,6 +396,10 @@
     {
       "path": "math/OpenRecursionMath/Exclusive.lean",
       "packaged_sha256": "69c9c2724dbfa3ee5f4eb455b8d70cab7f7df2d1bdf8a26371a1347cf699d240"
+    },
+    {
+      "path": "math/OpenRecursionMath/Interference.lean",
+      "packaged_sha256": "d7b616eba929bae63089294439728403c486e40812f867fa7633aa86f5080237"
     }
   ]
 }

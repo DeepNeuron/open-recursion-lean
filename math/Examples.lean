@@ -61,3 +61,26 @@ example (w : Bool → ℝ) (hw : ∀ k, |w k| ≤ 1) (M : ℝ) (hm : 0 ≤ M)
 #print axioms Exclusive.obstruction
 #print axioms Exclusive.weighted
 end TriangleChecks
+
+namespace SignedChecks
+open OpenRecursion.Math.Interference
+
+-- Four sites around a cycle, grouped by the two sides of the bipartition.
+example (b : Fin 4 → Row → ℝ) (box : ∀ x, |bilinear b x| ≤ 1)
+    (hv : 0 < variance (bilinear b)) :
+    16/9 < 4 * topBit b / (variance (bilinear b))^2 :=
+  lt_of_lt_of_le (by norm_num : (16:ℝ)/9 < 2) (cycle_bound b box hv)
+
+-- One frustrated cycle has constant absolute value. Reversing its
+-- negative edge violates the box at the all-positive input.
+noncomputable def loopValue (x y z w t : ℝ) := (x*y + y*z + z*w + t*w*x)/2
+
+example (x y z w : Bool) :
+    |loopValue (sign x) (sign y) (sign z) (sign w) (-1)| = 1 := by
+  cases x <;> cases y <;> cases z <;> cases w <;> norm_num [loopValue, sign]
+
+example : 1 < |loopValue 1 1 1 1 1| := by norm_num [loopValue]
+
+#print axioms six_bit_bound
+#print axioms cycle_bound
+end SignedChecks
