@@ -28,3 +28,5 @@ import OpenRecursionMath.GlueSharp
 import OpenRecursionMath.MoveExamples
 import OpenRecursionMath.LoopGates
 import OpenRecursionMath.LoopHolonomy
+import OpenRecursionMath.DebtShort
+import OpenRecursionMath.DebtExamples

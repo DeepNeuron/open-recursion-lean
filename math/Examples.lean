@@ -257,3 +257,26 @@ open OpenRecursion.Math.Loop
 #print axioms long_ring
 #print axioms sharp_ring
 end ClosingChecks
+
+section DebtChecks
+open OpenRecursion.Math.Debt
+#check short_ring
+#check opening_debt
+#check evenLayout
+#check oddLayout
+#check main_estimate
+#check cross_floor
+#check private_bonds
+#check residual
+#check share
+#check spoke_bound
+#check cross_tight
+#check private_control
+#print axioms short_ring
+#print axioms cross_floor
+#print axioms residual
+
+-- The two ends of a real seam must stay apart for each responding pair.
+example : ¬ Apart (0 : Fin 3) 1 0 1 := by simp [Apart]
+example : Apart (0 : Fin 3) 1 1 2 := by simp [Apart]
+end DebtChecks
