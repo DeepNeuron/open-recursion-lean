@@ -42,7 +42,7 @@ dependencies out of the default build.
 | --- | --- |
 | `OpenRecursion` | 19 modules covering accountability, resources, representation, allocation and evidence |
 | `Certificates` | Six computationally intensive finite experiments from PARALLAX-022 through 027 |
-| `OpenRecursionMath` | 23 Mathlib modules including Boolean influence and signed interactions, in the [math package](math) |
+| `OpenRecursionMath` | 24 Mathlib modules including Boolean influence and signed interactions, in the [math package](math) |
 
 For the Mathlib package use a separate dependency entry in your Lake project.
 
@@ -181,6 +181,15 @@ For all six-sign pair quadratics with a free offset, an
 [exact polytope traversal](research/recurrent-rings) gives 26 vertex orbits.
 Lean checks the load table and derives the floor given vertex coverage.
 The traversal is external. Larger rings are computational experiments.
+
+## Irreducible collective order
+
+For connected signed-transitive quadratic interactions the sharp scores
+are 864/343 on seven signs and 2 on eight. An asymmetric exclusion near
+the triangle applies with any number of extra signs. Weak bridges still
+let connected scores approach 16/9. The [proof guide and experiments](research/collective-order)
+distinguish exact enumerations, [Lean implications](math/OpenRecursionMath/Collective.lean)
+and searches. General asymmetric connected interactions remain open.
 
 ## Check a checkout
 
