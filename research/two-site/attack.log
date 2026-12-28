@@ -1,0 +1,6 @@
+Exact sweep: profiles 464 tests 539399 positive excess 77698 min score 2
+LP pages=2 sites=10 solves=216 max_L=3.000000000 min_score=1.777777778 max_violation=0.000000000
+LP pages=3 sites=14 solves=216 max_L=3.000000000 min_score=1.777777778 max_violation=0.000000000
+LP pages=6 sites=26 solves=216 max_L=3.000000000 min_score=1.777777778 max_violation=0.000000000
+LP pages=12 sites=50 solves=216 max_L=3.000000000 min_score=1.777777778 max_violation=0.000000000
+LP pages=24 sites=98 solves=216 max_L=3.000000000 min_score=1.777777778 max_violation=0.000000000
