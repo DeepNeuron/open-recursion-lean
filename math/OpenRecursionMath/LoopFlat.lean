@@ -50,7 +50,7 @@ theorem tri_entry {v} (hv : Six.Orbit 11 v) (j : Six.Col) :
     split <;> simpa using ih (Six.src g j)
 
 theorem small {w : Weight} (h : Low w) {x i} (a : mass x i = 1/4)
-    (b : (x (joint i))^2 ≤ 1/16) : term w x i ≤ 11/25 := by
+    (b : (x (joint i))^2 ≤ 1/16) : term w x i ≤ 2/5 := by
   rw [total] at a
   have t := fan_nn x i
   have e : (term w x i)^2 ≤ (2*w.a^2+w.c^2)*(fan x i/2 + x (joint i)^2) := by
@@ -65,7 +65,7 @@ theorem small {w : Weight} (h : Low w) {x i} (a : mass x i = 1/4)
   nlinarith only [d,e,a,b]
 
 theorem base_net {w} (hw : Cheap w) {v} (h : Six.Known v) :
-    net w (extend (Six.point v)) ≤ 147/50 := by
+    net w (extend (Six.point v)) ≤ 102/35 := by
   let x := extend (Six.point v)
   have z (i) : tilt x i = 0 := by
     simp only [tilt,(embed_flat (Six.point v)).1,(embed_flat (Six.point v)).2,
@@ -84,7 +84,7 @@ theorem base_net {w} (hw : Cheap w) {v} (h : Six.Known v) :
     have r (j) : term (w j) x j ≤ 1/2 :=
       (weak _ _ _).trans (by rw [a,Real.sqrt_le_iff];norm_num)
     have q := sum_le_sum (s := univ) (fun j _ =>
-      show term (w j) x j ≤ 1/2 - (if j=i then (3/50:ℝ) else 0) from by
+      show term (w j) x j ≤ 1/2 - (if j=i then (3/35:ℝ) else 0) from by
         by_cases d : j=i
         · subst j;rw [if_pos rfl];linarith
         rw [if_neg d,sub_zero];exact r _)
@@ -96,8 +96,8 @@ theorem base_net {w} (hw : Cheap w) {v} (h : Six.Known v) :
   apply sum_le_sum;intro i _
   rw [← mass_ext]; exact weak _ _ _
 
-theorem flat_support {w} (hw : Cheap w) {b : X}
-    (h : ∀ y, Flat y → ip b y ≤ (50/49)*net w y)
+theorem flat_scaled {w} (hw : Cheap w) {k : ℝ} (kp : 0 ≤ k) (ku : k ≤ 35/34) {b : X}
+    (h : ∀ y, Flat y → ip b y ≤ k*net w y)
     {x r} (hr : 0 < r) (hx : Budget r x) (e : Flat x) : ip b x ≤ 3*r := by
   have z : Six.Box Six.rows (r⁻¹ • project x) := by
     intro u hu
@@ -110,8 +110,14 @@ theorem flat_support {w} (hw : Cheap w) {b : X}
   have m := h (extend (Six.point v)) (embed_flat _)
   rw [pairing] at m
   rw [Six.ip_mul,← div_eq_inv_mul,div_le_iff₀ hr] at hmax
-  have a : Six.ip (project b) (Six.point v) ≤ 3 := by linarith [base_net hw hv]
+  have a : Six.ip (project b) (Six.point v) ≤ 3 := by
+    have m1 := mul_le_mul_of_nonneg_left (base_net hw hv) kp
+    linarith
   rw [← project_back e,pairing]
   exact hmax.trans (mul_le_mul_of_nonneg_right a hr.le)
+theorem flat_support {w} (hw : Cheap w) {b : X}
+    (h : ∀ y, Flat y → ip b y ≤ (50/49)*net w y)
+    {x r} (hr : 0 < r) (hx : Budget r x) (e : Flat x) : ip b x ≤ 3*r :=
+  flat_scaled hw (by norm_num) (by norm_num) h hr hx e
 end
 end OpenRecursion.Math.Loop

@@ -1,0 +1,9 @@
+16 full-cube oracle comparisons passed
+grid 3 cases 4096 minimum 16/9 minimizers 64 below_two 64
+grid 4 cases 65536 minimum 4 minimizers 20352 below_two 0
+grid 5 cases 1048576 minimum 64/25 minimizers 1024 below_two 0
+576 integer debt tests passed
+full 3 objectives 24 cuts 440 minimum 1.777777778
+full 4 objectives 24 cuts 530 minimum 2.0
+full 5 objectives 24 cuts 717 minimum 2.0
+full 6 objectives 24 cuts 992 minimum 2.0

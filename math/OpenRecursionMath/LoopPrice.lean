@@ -3,8 +3,18 @@ namespace OpenRecursion.Math.Loop
 open Move Finset
 noncomputable section
 
-theorem planeR (f : Bool) (g b w) (hw : Cheap w) (ag : onAxis g (axis f))
-    (h : ∀ x, x (axis (!f)) = 0 → side g x → ip b x ≤ 50/49 * net w x) :
+/-- The clipping proof works for any multiplier certified on the two
+finite lists, subject to the zero-tilt ceiling. -/
+structure Tariff (w : Site → Weight) (m : ℝ) : Prop where
+  cheap : Cheap w
+  nn : 0 ≤ m
+  top : m ≤ 35/34
+  full : ∀ {v}, Known v → Flat (liftZ v) ∨ m * net w (liftZ v) ≤ 3*S
+  face : ∀ f {v}, Glue.Known v → Flat (orient f (liftZ (padZ v))) ∨
+    m * net w (orient f (liftZ (padZ v))) ≤ 3*Glue.S
+
+theorem planeR (f : Bool) (g b w) {m} (hw : Tariff w m) (ag : onAxis g (axis f))
+    (h : ∀ x, x (axis (!f)) = 0 → side g x → ip b x ≤ m * net w x) :
     Good (fun x => x (axis (!f)) = 0 ∧ side g x) b := by
   have cl : Closed (fun x => x (axis (!f)) = 0) := by
     intro x y a c p q _ _;simp [a,c]
@@ -12,7 +22,7 @@ theorem planeR (f : Bool) (g b w) (hw : Cheap w) (ag : onAxis g (axis f))
   · intro x r hr hx e
     have u (y) (hy : Flat y) := h y (by cases f; exact hy.2; exact hy.1)
       (le_of_eq ((ag y).mpr (by cases f; exact hy.1; exact hy.2)).symm)
-    exact flat_support hw u hr hx (by
+    exact flat_scaled hw.cheap hw.nn hw.top u hr hx (by
       have a := (ag x).mp e.2
       cases f
       · exact ⟨a,e.1⟩
@@ -33,16 +43,16 @@ theorem planeR (f : Bool) (g b w) (hw : Cheap w) (ag : onAxis g (axis f))
     rcases lt_or_ge (ip g (orient f y)) 0 with t|t
     · exact neg _ _ (by norm_num [Glue.S]) (orient_budget f (face_budget hv)) e t
     apply le_trans (pos _ t)
-    rcases face_reserve w f hv with z|z
+    rcases hw.face f hv with z|z
     · have u (y) (hy : Flat y) := h y (by cases f;exact hy.2;exact hy.1)
         (le_of_eq ((ag y).mpr (by cases f;exact hy.1;exact hy.2)).symm)
-      exact flat_support hw u (by norm_num [Glue.S]) (orient_budget f (face_budget hv)) z
+      exact flat_scaled hw.cheap hw.nn hw.top u (by norm_num [Glue.S]) (orient_budget f (face_budget hv)) z
     apply le_trans (h _ e t); linarith
   rw [← orient_ip f d x]
   exact z _ _ hr (orient_budget f hx) ((axes f x).2.trans he)
 
-theorem quadrantR (b g k w) (hw : Cheap w) (ag : onAxis g 16) (ak : onAxis k 17)
-    (h : ∀ y, side g y → side k y → ip b y ≤ 50/49 * net w y) :
+theorem quadrantR (b g k w) {m} (hw : Tariff w m) (ag : onAxis g 16) (ak : onAxis k 17)
+    (h : ∀ y, side g y → side k y → ip b y ≤ m * net w y) :
     Good (fun x => side g x ∧ side k x) b := by
   have cl : Closed (side g) := by
     intro x y a d p q hp hq
@@ -71,14 +81,14 @@ theorem quadrantR (b g k w) (hw : Cheap w) (ag : onAxis g 16) (ak : onAxis k 17)
     rcases lt_or_ge (ip k (liftZ v)) 0 with t|t
     · exact nk _ _ r (known_budget hv) a t
     apply le_trans (pk _ t)
-    rcases reserve w (all_ok hv) (extra hv) with z|z
+    rcases hw.full hv with z|z
     · have u (y) (hy : Flat y) := h y (le_of_eq ((ag y).mpr hy.1).symm)
         (le_of_eq ((ak y).mpr hy.2).symm)
-      exact flat_support hw u r (known_budget hv) z
+      exact flat_scaled hw.cheap hw.nn hw.top u r (known_budget hv) z
     apply le_trans (h _ a t);linarith
   exact fun x r hr hx a => p _ _ hr hx ⟨trivial,a⟩
-theorem low_price {w : Site → Weight} (hw : Cheap w) {x r} (hr : 0 ≤ r) (hx : Budget r x) :
-    net w x ≤ 147/50*r := by
+theorem scaled_price {w : Site → Weight} {m} (hw : Tariff w m) {x r} (hr : 0 ≤ r) (hx : Budget r x) :
+    m * net w x ≤ 3*r := by
   obtain ⟨g,ag,gx,eg⟩ := direction x 16
   obtain ⟨k,ak,kx,ek⟩ := direction x 17
   choose a ae au using fan_minor x
@@ -116,15 +126,25 @@ theorem low_price {w : Site → Weight} (hw : Cheap w) {x r} (hr : 0 ≤ r) (hx 
     apply sum_congr rfl;intro i _
     rw [ae,term,dd _ _ (de _)]
   rw [← exactness]
-  have l := quadrantR ((50/49 : ℝ) • c) g k w hw ag ak (by
+  have l := quadrantR ((m : ℝ) • c) g k w hw ag ak (by
     intro y a1 a2
     rw [ip_symm,ip_mul,ip_symm]
-    exact mul_le_mul_of_nonneg_left (sub y a1 a2) (by norm_num))
+    exact mul_le_mul_of_nonneg_left (sub y a1 a2) hw.nn)
   by_contra! bad
-  let s := (50/49*ip c x+3*r)/6
+  let s := (m*ip c x+3*r)/6
   have h : Budget s x := fun a ha => (hx a ha).trans (by unfold s;linarith)
   have e := l x s (by unfold s;linarith) h ⟨gx,kx⟩
   rw [ip_symm,ip_mul,ip_symm] at e
   unfold s at e;linarith
+
+theorem low_price {w : Site → Weight} (hw : Cheap w) {x r} (hr : 0 ≤ r) (hx : Budget r x) :
+    net w x ≤ 147/50*r := by
+  have a : Tariff w (50/49) := by
+    refine ⟨hw,by norm_num,by norm_num,?_,?_⟩
+    · intro v hv
+      exact (reserve w (all_ok hv) (extra hv)).imp_right (fun h => by linarith)
+    intro f v hv
+    exact (face_reserve w f hv).imp_right (fun h => by linarith)
+  linarith [scaled_price a hr hx]
 end
 end OpenRecursion.Math.Loop

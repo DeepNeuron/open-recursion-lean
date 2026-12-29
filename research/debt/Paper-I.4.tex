@@ -1,0 +1,344 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{RGB}{22,72,92}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,pdftitle={Boundary debt and short cycles}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsf{OPEN RECURSION \quad / \quad PAPER I.4}}
+\fancyhead[R]{\small\textsf{Boundary debt and short cycles}}
+\fancyfoot[L]{\footnotesize\textsf{Research draft \quad 28 December 2026}}
+\fancyfoot[R]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Inf}{\operatorname{Inf}}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\noindent{\huge\bfseries\color{ink} Boundary debt, short cycles and the\\[3pt]
+geometry of irreducible frustration\par}
+\medskip
+\noindent{\large Open Recursion \quad\textbar\quad Parallax Mathematics}\par
+\begin{abstract}
+For a ring of $n\ge4$ sign pairs with arbitrary real $2\times2$
+interactions between neighbors, we prove a sharp score floor of $2$.
+The odd cycle proof couples the endpoints of one link by a signed
+permutation. It preserves every four-sign distribution used in the
+rest of the proof. For rings with additional private signs and
+within-pair terms we give necessary energy conditions for beating
+$16/9$ and lower the sufficient length in Paper I.3 from $400$ to
+$280$. The unrestricted problem at lengths $3$ through $279$ remains
+open.
+\end{abstract}
+
+\section{The model and the two bounds}
+For $n\ge3$ let $S_i,P_i$ be disjoint pairs of signs indexed cyclically.
+A page $g_i$ is a constant plus pair terms on $(S_i,S_{i+1},P_i)$.
+Write $f=\sum_i g_i$ and suppose $|f|\le1$ on all assignments.
+Combine repeated edges before measuring the coefficients $w_{jk}$. Set
+\[
+ m_j=\sum_{k\ne j}w_{jk}^2,\quad M=\max_j m_j,\quad
+ V=\sum_{j<k}w_{jk}^2>0,\quad \rho=4M/V^2 .
+\]
+Distinct pair monomials are orthogonal under independent uniform signs.
+Thus $V$ is the variance and $4m_j$ is the mean square change on
+flipping sign $j$. Let $X$ be the squared coefficient sum between
+neighboring $S$ pairs, and $Y$ the sum from private to shared signs.
+The remaining energy lies on the edges internal to single pairs.
+
+\begin{theorem}\label{th:two}
+For $n\ge4$, $X\le\sqrt{2M}$. For $n\ge3$, $Y\le\sqrt{2M}$.
+In particular, if $V=X$ or $V=Y$ in the respective length range,
+then $\rho\ge2$. If $\rho<16/9$ then each applicable energy is
+strictly less than $(2\sqrt2/3)V$.
+\end{theorem}
+The last assertion follows from $V>3\sqrt M/2$. The two tests
+apply separately. Adding their left sides under a single copy of
+the bound would require a further argument.
+
+\newpage
+\section{Getting the odd link back}
+An even cycle admits an alternating split into uniform pairs and
+responding pairs. On an odd cycle $n=2k+1$ use the cyclic order
+\[
+ U_0,A_0,U_1,A_1,\ldots,U_{k-1},A_{k-1},U_k .
+\]
+The remaining link goes from $U_k$ to $U_0$. If $k\ge2$, no $A_i$
+sees both ends of this link. This elementary fact is the reason for
+the length restriction.
+
+\begin{lemma}\label{lem:link}
+For a matrix $D=\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)$
+with squared row and column norms at most $M$, put
+$T=\max(|a|+|d|,|b|+|c|)$. Then $\|D\|_F^2\le\sqrt{2M}\,T$.
+There are two couplings of uniform sign pairs $s,t$ with
+$\mathbb E[s^\top Dt]=T$ and $-T$, respectively.
+\end{lemma}
+\begin{proof}
+Let $u=\max(|a|,|d|)$ and $v=\max(|b|,|c|)$. The two entries that
+realize these maxima share a row or column. Thus $u^2+v^2\le M$,
+and
+\[
+ \|D\|_F^2\le u(|a|+|d|)+v(|b|+|c|)\le(u+v)T\le\sqrt{2M}\,T .
+\]
+Choose the larger matching, break ties arbitrarily and assign $t$
+to a signed permutation of $s$ making the two matched terms
+nonnegative. The other terms have expectation zero. Negating both
+bits of $t$ gives the second coupling.
+\end{proof}
+
+\paragraph{The marginal law.}
+Start with independent uniform $U_0,\ldots,U_k$ and replace $U_k$
+using the corresponding signed permutation of $U_0$. Each endpoint
+stays uniform. In either coupling $(U_i,U_{i+1})$ consists of two
+independent uniform pairs for every $i<k$. The ordered neighbors
+of a responding pair therefore have the same law in both experiments.
+The law of all pairs together can differ. On an even cycle take all
+uniform pairs independent, with $T=0$ and the last response wrapping
+around to the first uniform pair.
+
+\paragraph{Example.}
+Take five pairs in order $U_0,A_0,U_1,A_1,U_2$ and
+$D=\left(\begin{smallmatrix}1&-3\\2&1\end{smallmatrix}\right)$
+from $U_0$ to $U_2$. The off-diagonal matching wins, $5$ to $2$.
+For $U_0=(s_1,s_2)$ set $U_2=(s_2,-s_1)$ or its negative. The link
+then contributes $5$ or $-5$. Both responses still see four independent
+signs because $U_1$ was sampled separately.
+
+\newpage
+\section{Paying for the remaining edges}
+For four coefficients $c$ define
+$A(c)=\mathbb E|\sum_{j=1}^4 c_j\varepsilon_j|$ for independent
+uniform signs. We use the Khintchine inequality
+$\|c\|_2^2\le2A(c)^2$, proved by the repository's
+\texttt{khintchine\_four}. In particular,
+\[
+ \|c\|_2^2\le\sqrt{2M}\,A(c)\qquad(\|c\|_2^2\le M).
+\]
+For clarity, setting $p_\pm=|c_1\pm c_2|$ and $q_\pm=|c_3\pm c_4|$
+gives $4A=\sum_{\sigma,\eta}\max(p_\sigma,q_\eta)$. If $p_+$ is
+largest and $B=\max(p_-,q_+)+\max(p_-,q_-)$, then $B\ge2p_-$
+and $p_+B\ge q_+^2+q_-^2$. Expanding $(2p_++B)^2$ proves the bound.
+The other cases follow by interchanging pairs or signs.
+
+\begin{proof}[Proof of Theorem~\ref{th:two}]
+First average out all private signs. For a responding pair $A_i$
+let $c_i,e_i$ be its two rows against the neighboring uniform pairs.
+In the positive experiment choose the signs of the two linear fields,
+taking $+1$ on a tie. In the negative experiment take the negatives
+of those choices for the fields in that experiment.
+
+Each responding pair contributes $2(A(c_i)+A(e_i))$ to the
+difference in expected cross terms. Its internal term has identical
+expectations by the marginal law and simultaneous negation. The
+internal terms on uniform pairs also cancel. The remaining link
+contributes $2T$. The total difference is at most two, hence
+\[
+ T+\sum_i(A(c_i)+A(e_i))\le1.
+\]
+Apply Lemma~\ref{lem:link} and the row bound. Each cross edge occurs
+exactly once, giving $X\le\sqrt{2M}$.
+
+For $Y$, sample all shared pairs independently. Use the private
+pairs as the responding pairs, each seeing its two adjacent shared
+pairs. Now the entire shared polynomial is identical in the two
+experiments. Apply the same row argument with no extra link.
+\end{proof}
+
+\newpage
+\section{What must a short counterexample pay?}
+For fixed shared signs $z$ on a page, write its private contribution as
+\[
+ h_i(z;s,t)=u_i(z)s+v_i(z)t+b_i st .
+\]
+Let $\alpha_i=\min_z\max_{s,t} h_i(z;s,t)$,
+$\beta_i=\min_z\max_{s,t}(-h_i(z;s,t))$ and
+$\Gamma=\tfrac12\sum_i(\alpha_i+\beta_i)$.
+Averaging over the two choices at fixed product $st$ gives
+$\alpha_i,\beta_i\ge|b_i|$. Each minimum involves just sixteen
+shared assignments.
+
+\begin{theorem}\label{th:debt}
+For $n\ge4$, the following inequalities hold.
+\[
+ X\le\sqrt{2M}\,(1-\Gamma),\qquad
+ \rho<16/9\ \Longrightarrow\
+ V-X>(3/2-\sqrt2)\sqrt M+\sqrt{2M}\,\Gamma .
+\]
+\end{theorem}
+\begin{proof}
+For each shared assignment choose all private pairs to maximize their
+contributions. They add at least $\sum_i\alpha_i$. Minimizing at
+another assignment subtracts at least $\sum_i\beta_i$. Thus the shared
+polynomial has width at most $2(1-\Gamma)$. Use this width in the two
+experiments and subtract the resulting bound from $V>3\sqrt M/2$ in
+the case of a violation.
+\end{proof}
+
+The share test from Theorem~\ref{th:two} forces more than
+$1-2\sqrt2/3$ of the total energy outside the cross terms,
+about $5.72\%$. The additional margin can exclude examples that pass
+this test. For instance, if the only other terms are private bonds,
+then $V-X=\sum b_i^2\le\sqrt M\,\Gamma$. In that case
+$V\le\sqrt{2M}$ and the stronger floor of two still holds.
+
+\paragraph{Sharpness and the exceptional length.}
+On a single link put $f=(ac+ad+bc-bd)/2$ for pairs $(a,b)$ and
+$(c,d)$. It always takes values $\pm1$, has $V=1$ and $M=1/2$.
+This proves sharpness allowing zero entries. The same example can
+be placed on a private-to-shared link.
+
+With three shared pairs the gate sum
+$\sum_i(a_i+b_i)(a_{i+1}-b_{i+1})/4$ has at most one active term
+and attains $16/9$ \cite{loop}. The unique response sees both linked
+endpoints, so its input law can change. Paper I \cite{six} already
+gives the floor $16/9$ for arbitrary pair terms on those six signs.
+Allowing a private pair also permits a six-sign extremizer inside a
+single page at any length. A floor of two for the full model is false.
+
+\newpage
+\section{The unrestricted length bound}
+We now allow every coefficient. Place each combined edge inside $S_i$
+on the preceding page. Let $d_i$ be the largest absolute change of
+page $i$ upon negating both incoming signs and $\delta=\min_i d_i$.
+Let $R_i$ be the maximum absolute value after opening before page $i$
+and keeping the same constant. Write $L=\sum_j\sqrt{m_j}$.
+
+\begin{theorem}\label{th:length}
+At every cut,
+\[
+ L+3n\delta/280\le3R_i\le3(1+d_i).
+\]
+Consequently $\rho\ge16/9$ for $n\ge280$, strictly when $n>280$
+and $\delta>0$. A strict violation requires $\delta>0$ and
+$R_i>1+n\delta/280$ at every cut.
+\end{theorem}
+
+We recall the proof mechanism from Papers I.2 and I.3
+\cite{path,loop}. Once the incoming edge has been moved, the first
+page is affine in the input pair at fixed remaining signs. Its
+largest change under any replacement is at most $d_i$. Matching
+the endpoints therefore proves the upper bound on $R_i$.
+
+On the opened path, condition each suffix on the product of its
+initial signs. Its center and half-range are affine in that product.
+Subtracting the centers and distributing the widths yields local
+allowances
+\[
+ |g+C+A s+D t|\le r+p s+q t,\qquad \sum r=R_i ,
+\]
+where $s,t$ are the incoming and outgoing products. Adjustments on
+the same pair cancel across each join. All four sector pairs occur,
+so $|p|+|q|\le r$. Reversal preserves $s,t$ and implies $4r\ge\delta$.
+
+For an adjusted row let $U$ be its squared load off the partner edge
+$e$, and let $\tau$ be the absolute tilt, $|p|$ or $|q|$, zero on
+the private pair. For $a,c\ge0$, $a^2+c^2\le1$, use the fee
+\[
+ F=a\sqrt U+c|e|+(1-2a^2-c^2)\tau/2 .
+\]
+Call a row marked when $2a^2+c^2\le1$. The improvement comes from
+using the location of the mark in the finite support proof.
+
+\newpage
+\section{One exceptional representative}
+\begin{lemma}
+If the first incoming or first outgoing row is marked, the sum
+of the six fees is at most $102r/35$.
+\end{lemma}
+\begin{proof}
+Use the clipped support argument of \cite{path,loop} with multiplier
+$35/34$. We give the additional bounds it needs. At zero tilts,
+normalize to $r=1$. The nontriangle representatives have sum at most
+$17/6$. On a triangle, $U+e^2=1/4$ and $e^2\le1/16$. The marked
+row gives at most $\sqrt{U/2+e^2}\le\sqrt{5/32}<2/5$, and the other
+five at most $1/2$ each.
+
+For each nonflat seed take the rounded estimate
+$K_j$ for $2F_j$ from \cite{loop}. With $u=U+e^2$ and
+$m=\max(1,\lfloor\sqrt{u}\rfloor-\lfloor3\tau/2\rfloor)$ in
+integer coordinates, completing squares gives
+\[
+ 2F_j\le m+\tau+\frac{u(m+\tau)+e^2\tau}{(m+\tau)(m+2\tau)}
+ \le K_j ,
+\]
+where $K_j$ is the ceiling of the middle expression.
+Of the 638 two-tilt
+and 234 one-tilt seeds, 82 are flat and 789 satisfy the new nonflat
+test $35\sum K_j\le204r$. The remaining seed is row 1, counting
+from zero, of the two-tilt list.
+
+On this orbit all four terminal rows have $U=r^2/2$, $e^2=r^2/4$,
+$\tau=r/2$, and $K_j\ge1.469r$. Put $z=2a^2+c^2\le1$ for a marked
+terminal. Cauchy--Schwarz gives
+\[
+ 2F_j/r\le\sqrt{2z}+(1-z)/2\le\sqrt2<1.415.
+\]
+Replace that row's bound in $\sum K_j\le147r/25$. Saving $0.054r$
+on the doubled sum suffices. The tests are invariant under the
+certified row permutations. The two axis cuts and the flat case
+therefore extend the estimate to every real page.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:length}]
+At a join use $h^2=U+U'+(e+e')^2$, $a=\sqrt U/h$,
+$a'=\sqrt{U'}/h$, $c=c'=|e+e'|/h$ for $h>0$, zero weights
+otherwise. The fees cover $h$ and at least one row is marked.
+Count one mark at the first sign of every join, including the open
+ends. At most two are charged to each page. The saving $3r/35$
+allows $3r/70\ge3\delta/280$ per mark. Unmarked pages use $3r$.
+Sum and cut at a minimizer of $d_i$. Since $2V\le\sqrt M L$,
+the score claims follow.
+\end{proof}
+
+\newpage
+\section{Tests, limits and replication}
+The direct grid varies all $4n$ between-pair coefficients over
+$\{-1,1\}$. It computes both extrema on the sign cube up to reversal.
+For width $W$ the score after optimal centering and scaling is
+$MW^2/V^2$ in the original coefficients.
+\begin{center}\small
+\begin{tabular}{rrrr}
+\hline
+Pairs & Assignments & Minimum & Minimizers\\
+\hline
+3 & 4,096 & $16/9$ & 64\\
+4 & 65,536 & $4$ & 20,352\\
+5 & 1,048,576 & $64/25$ & 1,024\\
+\hline
+\end{tabular}
+\end{center}
+A separate search on the full model adds violated width constraints
+to linear programs, using a four-state recurrence with backtracking.
+Six starts at each of lengths 3 to 6 use four successive objectives
+each, guided by the gradient of $V/\sqrt M$ with small random noise.
+The smallest scores were $16/9,2,2,2$ to numerical precision.
+At the last three lengths this misses known padded examples at
+$16/9$. The search cannot even recover every known minimum candidate.
+
+The recurrence also passed 16 direct cube checks and 576 integer
+coefficient tests of the margin inequality up to length 279.
+The separate integer check rechecks the seed split and the
+exceptional profile. These computations are evidence for the
+implementation, separate from the proofs.
+
+\paragraph{Formal boundary.}
+The \href{https://github.com/DeepNeuron/open-recursion-lean/tree/paper/boundary-debt/research/debt}{Lean project}
+proves the coupling and bounds for alternating layouts, constructs
+both layouts, and checks the length theorem on closed walks.
+Sections 1--4 identify the physical coefficients, layouts and moments.
+The coupling proof uses the standard Lean axioms. Finite checks for
+the length result and examples also use \texttt{Lean.ofReduceBool}.
+The unrestricted case $3\le n\le279$ remains open.
+
+\begingroup\small
+\begin{thebibliography}{3}
+\bibitem{six} Open Recursion. \href{https://github.com/DeepNeuron/open-recursion-lean/pull/10}{Paper I. Sharp influence bounds and stability for six-sign pair quadratics}, 2026.
+\bibitem{path} Open Recursion. \href{https://github.com/DeepNeuron/open-recursion-lean/pull/12}{Paper I.2. Moving separators, frustrated chains and the failure of local pricing}, 2026.
+\bibitem{loop} Open Recursion. \href{https://github.com/DeepNeuron/open-recursion-lean/pull/13}{Paper I.3. Closing the chain}, 2026.
+\end{thebibliography}
+\endgroup
+\noindent{\footnotesize OpenAI Codex assisted with mathematics, implementation, tests
+and drafting. Human review and priority assessment remain open.}
+\end{document}

@@ -399,7 +399,7 @@
     },
     {
       "path": "math/OpenRecursionMath/Interference.lean",
-      "packaged_sha256": "d7b616eba929bae63089294439728403c486e40812f867fa7633aa86f5080237"
+      "packaged_sha256": "41429132c0ae8c182b8c67e34cffb8f677d12aeecdd57e77a074b4a1b242cd2d"
     },
     {
       "path": "math/OpenRecursionMath/SharedTriangles.lean",
@@ -939,7 +939,7 @@
     },
     {
       "path": "math/OpenRecursionMath/LoopChain.lean",
-      "packaged_sha256": "cffccba70721cd88968ad98b94fa1d94fd4d5c2e1606846ccf11b5de125c5406"
+      "packaged_sha256": "8235ddfa0aa9c8664765b696cfab97c2b616a2de0baee56e4d3c56fe3803cd5c"
     },
     {
       "path": "math/OpenRecursionMath/LoopCut.lean",
@@ -947,7 +947,7 @@
     },
     {
       "path": "math/OpenRecursionMath/LoopFlat.lean",
-      "packaged_sha256": "7c7471b1d4e0bf6c35f792ee6c1f63dffdfd1f694039dab96ed5f1d8fcf9f757"
+      "packaged_sha256": "eff22f932277233aaac8ce728ec3f63c315eb410a1144986595e1e9f101a58d5"
     },
     {
       "path": "math/OpenRecursionMath/LoopGates.lean",
@@ -959,11 +959,11 @@
     },
     {
       "path": "math/OpenRecursionMath/LoopPage.lean",
-      "packaged_sha256": "10f3a315764a342f62a68ced8eba605bcbbc5ed2b997fa0bee4d32f65d926be4"
+      "packaged_sha256": "d25f20a73f42a091c7df9d56ebfb8ae31c02eae1e36dc01a9215385684ef6cd7"
     },
     {
       "path": "math/OpenRecursionMath/LoopPrice.lean",
-      "packaged_sha256": "d8c45544a68bda945992788d187dd17f8cd0208c906a5cd56ea165b436b0ee74"
+      "packaged_sha256": "a0e4a42a5e34d50f9698e9c525d589d6f93df5602da42c4009a30ee142283ca7"
     },
     {
       "path": "math/OpenRecursionMath/LoopReserve.lean",
@@ -972,6 +972,42 @@
     {
       "path": "math/OpenRecursionMath/LoopWitness.lean",
       "packaged_sha256": "908d444ac388ee45db5897c37a359d9e5a0e7eea1c339cb897a981ae16106b7a"
+    },
+    {
+      "path": "math/OpenRecursionMath/DebtCycle.lean",
+      "packaged_sha256": "e2df9bab50e799d681e0171180e4827ab56d28b8ecdf20665de99ae3a4214999"
+    },
+    {
+      "path": "math/OpenRecursionMath/DebtExamples.lean",
+      "packaged_sha256": "3f549ee511f2ae37023150938f66277712312022e3de29ac9e9f0e648da65948"
+    },
+    {
+      "path": "math/OpenRecursionMath/DebtFields.lean",
+      "packaged_sha256": "317b17fe61cbf22f5513aa92867898ab31d6b2f29f1a708d8a19eb54c7f3f7dd"
+    },
+    {
+      "path": "math/OpenRecursionMath/DebtLink.lean",
+      "packaged_sha256": "b641661af7f0749867ca9b84b42702d1cc04e363736a1be1c733b8391915bd16"
+    },
+    {
+      "path": "math/OpenRecursionMath/DebtPrivate.lean",
+      "packaged_sha256": "b108c57cbf33f74568df88cee662b8c3c5c06025b5e0bf26109437069e9bcc3c"
+    },
+    {
+      "path": "math/OpenRecursionMath/DebtReserve.lean",
+      "packaged_sha256": "eee9a221779a8ca725413c6b3f5f08866d2605ff5ca06f65cd2ed0ad6cde7dc4"
+    },
+    {
+      "path": "math/OpenRecursionMath/DebtSampling.lean",
+      "packaged_sha256": "cafe07a5367dc9ca2cf41bd311c6e66203972688844ba6996c111e242c603adf"
+    },
+    {
+      "path": "math/OpenRecursionMath/DebtShort.lean",
+      "packaged_sha256": "ca116f8a878f89b2fb7f37b10a804d67710c8290bde0ffeaa7716604d67d30cf"
+    },
+    {
+      "path": "math/OpenRecursionMath/DebtSpokes.lean",
+      "packaged_sha256": "22f85302dac11cc9ab12cbf7f7ea85ed34306984c76bbc3bbe385e2384ac9ca0"
     }
   ]
 }

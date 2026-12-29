@@ -210,6 +210,12 @@ every length ≥ 3. A three-page example doubles its maximum absolute
 value upon opening and attains 16/9 closed. The general short-ring
 problem remains open.
 
+[Paper I.4](research/debt) lowers the sufficient length from 400 to 280.
+For arbitrary interactions solely between neighboring pairs the sharp
+floor is 2 at every length ≥ 4. A signed permutation accounts for the
+extra link on an odd ring. The proof gives necessary energy conditions
+for mixed interactions. The general case at lengths 3–279 remains open.
+
 ## Irreducible collective order
 
 For connected signed-transitive quadratic interactions the sharp scores

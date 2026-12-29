@@ -298,7 +298,7 @@ private lemma maxima (p q r s : ℝ) (hp : 0 ≤ p) (hq : 0 ≤ q) (hr : 0 ≤ r
     · rw [max_eq_right e, max_le_iff] at h
       linarith only [largest s r p q hr hp hq h.1 h.2]
 
-private lemma pm (x y : ℝ) : |x+y| + |x-y| = 2 * max |x| |y| := by
+lemma pm (x y : ℝ) : |x+y| + |x-y| = 2 * max |x| |y| := by
   rcases le_total |y| |x| with e | e
   · rw [max_eq_left e]
     rcases le_total 0 x with h | h
