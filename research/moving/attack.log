@@ -1,0 +1,6 @@
+integer grid 4782968 min 2 live 3732480 live min 64/25
+LP pages=3 signs=14 solves=72 max_L=3.000000000 min_score=1.777777778
+LP pages=4 signs=18 solves=72 max_L=3.000000000 min_score=1.777777778
+LP pages=6 signs=26 solves=72 max_L=3.000000000 min_score=1.777777778
+LP pages=12 signs=50 solves=72 max_L=2.828427125 min_score=2.000000000
+LP pages=24 signs=98 solves=72 max_L=2.828427125 min_score=2.000000000

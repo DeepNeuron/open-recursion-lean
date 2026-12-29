@@ -222,3 +222,22 @@ example : trial 233 ("0 " ++ samplePage) = false := by native_decide
 example : (∀ t, |output gatePage t| ≤ 1) ∧ excess gatePage = 1 ∧
     L gatePage + gap * excess gatePage = 3 := penalty_sharp
 end TwoSiteChecks
+
+namespace MovingChecks
+open OpenRecursion.Math.Move
+
+#check obstruction
+#check quantitative
+#check no_escape
+#check unpriced_fails
+#check active_bounded
+#check active_score
+#check sharp
+
+-- Check the correct center and three separate corruptions.
+private def sample := batch11[178]?.getD ""
+example : trial 637 sample = true := by native_decide
+example : trial 636 sample = false := by native_decide
+example : trial 637 (sample.trim.dropRight 8) = false := by native_decide
+example : trial 637 ("0 " ++ sample) = false := by native_decide
+end MovingChecks

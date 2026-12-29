@@ -194,6 +194,14 @@ incompatible terminal parities. Lean proves the result on the physical
 cube, including the shared edge and constant. Changing separators and
 larger pages remain open here.
 
+## Moving separators
+
+[Paper I.2](research/moving) proves the same sharp floor on arbitrary finite
+paths of six-sign pages with disjoint incoming and outgoing pairs. Consecutive
+pages may both contribute to a shared edge. A variable price at each site
+yields a quantitative penalty for asymmetric conditional suffix ranges.
+Overlapping consecutive separators, loops and branching lie outside this proof.
+
 ## Irreducible collective order
 
 For connected signed-transitive quadratic interactions the sharp scores
