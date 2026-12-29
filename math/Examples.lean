@@ -241,3 +241,19 @@ example : trial 636 sample = false := by native_decide
 example : trial 637 (sample.trim.dropRight 8) = false := by native_decide
 example : trial 637 ("0 " ++ sample) = false := by native_decide
 end MovingChecks
+
+section ClosingChecks
+open OpenRecursion.Math.Loop
+#check lift_iff
+#check holonomy
+#check odd_twist
+#check ring_budget
+#check quantitative_ring
+#check long_ring
+#check escape_requires_gap
+#check Gates.directed
+#check sharp_ring
+#check open_trio
+#print axioms long_ring
+#print axioms sharp_ring
+end ClosingChecks

@@ -202,6 +202,14 @@ pages may both contribute to a shared edge. A variable price at each site
 yields a quantitative penalty for asymmetric conditional suffix ranges.
 Overlapping consecutive separators, loops and branching lie outside this proof.
 
+[Paper I.3](research/closing) closes the two-sign path into a ring. A
+single orientation bit decides whether a path with matching endpoint
+products lifts to a closed assignment. The score is at least 16/9 for
+arbitrary pages at lengths ≥ 400, and for weighted directed gates at
+every length ≥ 3. A three-page example doubles its maximum absolute
+value upon opening and attains 16/9 closed. The general short-ring
+problem remains open.
+
 ## Irreducible collective order
 
 For connected signed-transitive quadratic interactions the sharp scores
